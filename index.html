@@ -2225,6 +2225,10 @@ async function runStockInspection(){
 }
 function renderStockInspectionResult(x){
  const host=$("stockInspectionResult"),status=$("stockInspectionStatus");host.replaceChildren();
+ if(x?.quote?.status==='error'&&String(x.quote.reason||'').includes("Instrumenttikohtainen palvelu ei ole käytettävissä")){
+  status.textContent="Osakekohtainen Worker /instrument -palvelu ei vielä tue tätä hakua. Ominaisuus on kesken eikä luotettavaa kurssia tai osinkoanalyysiä näytetä.";
+  return;
+ }
  if(!x||x.status==='invalid'||x.status==='unsupported'||(x.status==='unavailable'&&!x.quote)){
   status.textContent=x?.reason||"Osaketta ei voitu tunnistaa.";return;
  }

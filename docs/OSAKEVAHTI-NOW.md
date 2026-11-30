@@ -78,7 +78,15 @@ seuraava toimenpide ja hyväksymiseste.
    Alpha-static-asset allowlist ja todellisten provider-yhteyksien erillinen tarkistus.
 2. **Käytännön Android-testi:** asennus, päivitys, 320/360/412 px, salkun talletus,
    vienti/palautus ja offline. Käytetään **vain kuvitteellista testisalkkua**.
-3. **Live-reitti:** Worker `/instrument` toimii oikealla tunnuksella ja erottaa
+3. **Live-reitti (30.11.2026 havainto):** GitHubin oikea
+   Alpha-originista tehty GET `NOKIA.HE` palautti **HTTP 200 + CORS OK**,
+   mutta ei uuden instrumenttisopimuksen version 1 mukaista yhtiö-/symbolivastausta.
+   Live-portti on **NO-GO**, kunnes Worker on päivitetty, käyttöehdot
+   hyväksytty ja uusi tarkistus läpäisty.
+   Todiste: https://github.com/naatti21/osakevahti/actions/runs/46374488443
+   Osakehaun UI näyttää nyt selkeän palveluversiovaroituksen eikä
+   näennäistä analyysikorttia.
+   Vasta sen jälkeen Worker `/instrument` toimii oikealla tunnuksella ja erottaa
    väärän tunnuksen/valuutan/viivästetyn kurssin; muuten osaketarkistus on poissa
    käyttöhyväksynnästä.
 4. **Virallisten tietojen käyttöoikeudet:** Yahoo/SEC/ESEF/IR-tuotteiden

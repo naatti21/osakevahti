@@ -70,3 +70,13 @@ test('bad listing does not reach server; contradictory quote and ETF fail closed
  expect(hits).toBe(2);
  await expect(page.locator('#stockInspectionResult')).toBeEmpty();
 });
+
+test('old Worker returning legacy HTTP-200 JSON never looks like a valid instrument report',async({page})=>{
+ await prepare(page,route=>route.fulfill({json:{generated_at:new Date().toISOString(),assets:{},status:'ok'}}));
+ const before=await page.evaluate(()=>JSON.stringify(state.holdings));
+ await page.locator('#stockInspectionSymbol').fill(symbol);
+ await page.locator('#stockInspectionRun').click();
+ await expect(page.locator('#stockInspectionStatus')).toContainText('Worker /instrument -palvelu ei vielä tue');
+ await expect(page.locator('#stockInspectionResult')).toBeEmpty();
+ expect(await page.evaluate(()=>JSON.stringify(state.holdings))).toBe(before);
+});
