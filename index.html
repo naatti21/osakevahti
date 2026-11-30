@@ -264,6 +264,13 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
 <section id="newsView" class="view">
   <div class="section"><h2>Markkinavahti</h2></div>
 
+  <details id="stockInspectionPanel" class="card stockInspection"><summary>Tutki osake · mikä tahansa tuettu pörssitunnus</summary><div class="detailsBody">
+    <p class="muted small">Haku käyttää nykyistä osakekohtaista tietoyhteyttä. Vain pörssitunnus lähetetään palveluun. Puuttuvia osinkoja ja talouslukuja ei arvata.</p>
+    <div class="watchForm"><input id="stockInspectionSymbol" aria-label="Tutkittavan osakkeen tarkka pörssitunnus" maxlength="20" autocapitalize="characters" autocomplete="off" placeholder="Esim. NOKIA.HE tai MSFT"><button type="button" id="stockInspectionRun">Tutki</button></div>
+    <p id="stockInspectionStatus" class="watchNote" role="status">Syötä tarkka listauksen tunnus.</p>
+    <div id="stockInspectionResult" class="stack" aria-live="polite"></div>
+  </div></details>
+
   <div class="insightTabs">
     <button class="insightTab active" data-panel="newsPanel">Uutiset</button>
     <button class="insightTab" data-panel="dividendPanel">Osinkokoneet</button>
@@ -273,19 +280,37 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
   <div id="newsPanel" class="insightPanel active">
     <div class="section"><div><div class="eyebrow">OMAT YHTIÖT</div><h2>Uutiset</h2></div><button id="newsBtn">Päivitä</button></div>
     <p class="muted introCompact">Vain salkun yhtiöiden uutiset.</p>
-    <div id="news" class="stack"></div><div id="newsEmpty" class="empty">Ei uutisia.</div>
+    <p id="privateNewsStatus" class="muted" role="status"></p><div id="news" class="stack"></div><div id="newsEmpty" class="empty">Ei uutisia.</div>
   </div>
 
   <div id="dividendPanel" class="insightPanel">
     <div class="section"><div><div class="eyebrow">SUOMI</div><h2>Osinkokoneet</h2></div><button id="insightsBtn">Päivitä</button></div>
     <p class="muted introCompact">Osinkokoneet pisteyttää tällä hetkellä <strong>10 valittua suomalaisyhtiötä</strong>, ei koko pörssiä. Vertailussa painavat osinkotuotto, maksuvuodet, kurssitrendi ja historiallinen pudotus. Ei ostosuositus.</p>
     <details class="learnHelp universeManager"><summary>Muokkaa seurattavia yhtiöitä</summary><div class="detailsBody">
-      <p>Voit piilottaa listan yhtiöitä tai lisätä oman seurattavan tunnuksen. <strong>Uusille tunnuksille ei vielä lasketa pisteitä</strong>; niiden analyysi edellyttää erillistä datankeruuta.</p>
+      <p>Voit piilottaa listan yhtiöitä tai lisätä oman seurattavan tunnuksen. Oman tunnuksen saatavilla oleva analyysi haetaan erikseen. Puuttuvia tietoja ei pisteytetä.</p>
       <div class="watchForm"><input id="dividendWatchInput" aria-label="Osinkoseurantaan lisättävä pörssitunnus" maxlength="20" placeholder="Esim. FSKRS.HE"><button type="button" data-watch-add="dividends">Lisää</button></div>
       <div id="dividendWatchFeedback" class="watchNote" role="status"></div>
       <div id="dividendWatchList" class="watchList"></div>
     </div></details>
     <details class="learnHelp"><summary>Selitä Osinkokoneiden luvut</summary><div class="detailsBody"><p><strong>TTM</strong> tarkoittaa viimeisiä 12 kuukautta. <strong>Osinkotuotto</strong> vertaa viimeisen 365 päivän aikana maksettuja osinkoja käytettyyn kurssiin. Tuleva osinko voi muuttua.</p><p><strong>Osinkovuosia</strong> kertoo, monenako viidestä tarkastellusta kalenterivuodesta osinkoa maksettiin.</p><p><strong>12 kk</strong> kuvaa osakekurssin muutosta, ei osingot sisältävää kokonaistuottoa.</p><p><strong>Max pudotus</strong> kertoo suurimman historiallisen huipusta pohjaan -laskun tarkastelujaksolla. Ei tulevan tappion ylärajaa.</p><p><strong>Pisteet</strong> ovat säännöillä laskettu seulontaluku, eivät nousutodennäköisyys tai arvio osingon kestävyydestä. Lista koskee ennalta valittuja yhtiöitä.</p></div></details>
+    <details class="card accountComparison" id="accountComparison"><summary>OST / AOT — vertaa oletuksia</summary><div class="detailsBody">
+      <p>Uuden suomalaisen listayhtiösijoituksen havainnollistava vertailu. Ei henkilökohtainen vero- tai tilisuositus. Oletukset eivät ole ennusteita.</p>
+      <label>Sijoitus (€)<input id="taxPrincipal" type="number" min="1" max="100000" inputmode="decimal"></label>
+      <label>Vuotuinen osinko-oletus (%)<input id="taxYield" type="number" min="0" max="30" step="0.1" inputmode="decimal"></label>
+      <label>Vuotuinen kurssimuutosoletus (%)<input id="taxGrowth" type="number" min="-89" max="100" step="0.1" inputmode="decimal"></label>
+      <label>Aikahorisontti<select id="taxYears"><option value="3">3 vuotta</option><option value="5">5 vuotta</option><option value="10">10 vuotta</option></select></label>
+      <label>Osingot<select id="taxReinvest"><option value="">Valitse</option><option value="yes">Sijoitan uudelleen</option><option value="no">Nostan käyttöön</option></select></label>
+      <label>Helsingin listaustunnus (valinnainen)<input id="taxListing" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Esim. KESKO-B.HE"></label>
+      <div id="taxAccountFit" class="statusBox muted" role="status">Näet suunnitellun oston vaikutuksen omiin OST/AOT-omistuksiisi syöttämällä listaustunnuksen.</div>
+      <button id="taxCompare" type="button">Vertaa molemmat verokannat</button>
+      <div id="taxResult" role="status"></div>
+      <p>Vertailu olettaa uuden erillisen OST:n, ei kuluja eikä väliaikaisia myyntejä. Lopussa sijoitus myydään ja varat nostetaan. Todellinen OST-nostovero riippuu koko tilistä. Ulkomainen lähdevero ja tappioiden vähennykset eivät sisälly. Tilille sopivuus: tieto ei riitä.</p>
+    </div></details>
+    <div class="section"><div><div class="eyebrow">YHTIÖIDEN JULKAISUT · 7.11.2026</div><h3>Lähteistetyt osinkopäätökset</h3></div></div>
+    <p class="muted small">Kolmen suomalaisyhtiön yhtiökokouspäätökset. Ei automaattisesti päivittyvä markkinasyöte. Päätetty osinko, tuleva erä ja erikseen vahvistettu maksu pidetään erillään.</p>
+    <p id="fiDividendStatus" class="muted small" role="status">Ladataan tarkistettua lähdeaineistoa…</p>
+    <div id="fiDividendIssuerList" class="stack"></div>
+    <div id="dividendPrivate" class="stack"></div>
     <div id="dividendUpdated" class="insightUpdated"></div>
     <div id="dividendList" class="stack"></div>
     <div id="dividendEmpty" class="empty">Osinkodata ei ole vielä saatavilla.</div>
@@ -295,12 +320,13 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
     <div class="section"><div><div class="eyebrow">GLOBAL MOMENTUM</div><h2>Rocket Radar</h2></div></div>
     <p class="muted introCompact">Rocket Radar pisteyttää tällä hetkellä <strong>30 valittua kansainvälistä yhtiötä</strong>, ei koko markkinaa. Mittareita ovat kurssitrendi, osakevaihto ja heilunta; pisteet eivät ole nousun todennäköisyys.</p>
     <details class="learnHelp universeManager"><summary>Muokkaa seurattavia yhtiöitä</summary><div class="detailsBody">
-      <p>Voit piilottaa listan yhtiöitä tai lisätä oman seurattavan tunnuksen. <strong>Uusille tunnuksille ei vielä lasketa pisteitä</strong>; niiden analyysi edellyttää erillistä datankeruuta.</p>
+      <p>Voit piilottaa listan yhtiöitä tai lisätä oman seurattavan tunnuksen. Oman tunnuksen saatavilla oleva analyysi haetaan erikseen. Puuttuvia tietoja ei pisteytetä.</p>
       <div class="watchForm"><input id="rocketWatchInput" aria-label="Rocket Radariin lisättävä pörssitunnus" maxlength="20" placeholder="Esim. TSLA"><button type="button" data-watch-add="rockets">Lisää</button></div>
       <div id="rocketWatchFeedback" class="watchNote" role="status"></div>
       <div id="rocketWatchList" class="watchList"></div>
     </div></details>
     <details class="learnHelp"><summary>Selitä Rocket Radarin luvut</summary><div class="detailsBody"><p><strong>1/3/6 kk</strong> ovat osakekurssin historiallisia muutoksia eri ajanjaksoilla.</p><p><strong>Volyymi 1,6×</strong> tarkoittaa, että viimeisten viiden kaupankäyntipäivän keskimääräinen vaihto oli 1,6-kertainen edeltäviin 20 päivään nähden.</p><p><strong>Volatiliteetti</strong> mittaa päivittäisten prosenttimuutosten hajontaa noin 20 kaupankäyntipäivältä. Se kuvaa mennyttä heiluntaa, ei ennusta tulevia päiviä.</p><p><strong>52 viikon huippu</strong> on vertailu aiemman noin vuoden korkeimpaan kurssiin.</p><p><strong>Radar-pisteet</strong> järjestävät ennalta valittuja osakkeita kurssitrendin, vaihdon ja heilunnan perusteella. Pisteet eivät ole nousun todennäköisyys.</p></div></details>
+    <div id="rocketPrivate" class="stack"></div>
     <div id="rocketUpdated" class="insightUpdated"></div>
     <div id="rocketList" class="stack"></div>
     <div id="rocketEmpty" class="empty">Rocket Radar -data ei ole vielä saatavilla.</div>
@@ -319,7 +345,7 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
     <label class="txt">Finnhub API -avain</label>
     <input id="apiKey" type="password" placeholder="Tallentuu vain tämän selaimen localStorageen">
     <p class="muted small">Avainta käytetään vielä uutis- ja historiatoimintoihin tässä versiossa. Kurssipäivitys ei enää riipu puhelimen Finnhub-yhteydestä.</p>
-    <p class="muted small">Osakekurssien ensisijainen lähde on Cloudflare Worker: Helsinki Yahoo intradaysta ja AMD Finnhubista. GitHub market-data.json toimii automaattisena varalähteenä ja rahastojen NAV-lähteenä.</p>
+    <p class="muted small">Osakekurssien ensisijainen lähde on Cloudflare Worker: valittu listaus Yahoo-lähteestä, vanhoille listauksille myös rajattu varasyöte. GitHub market-data.json toimii automaattisena varalähteenä ja rahastojen NAV-lähteenä.</p>
     <div class="actions" style="margin-top:8px">
       <button id="testApiBtn" type="button">Testaa Finnhub-uutisyhteys</button>
       <button id="testNordnetBtn" type="button">Testaa kurssipalvelu</button>
@@ -1876,22 +1902,13 @@ function renderMarketContext(){
     <p><strong>SOX</strong> = puolijohdeyhtiöiden sektori-indeksi. Se auttaa erottamaan esimerkiksi AMD:n oman liikkeen koko sirusektorin liikkeestä.</p>
   </div></details>`;
 }
-function thesisFocus(h){
-  const s=(h.symbol||"").toUpperCase();
-  const map={
-    "AMD":"AI/datakeskus-kasvu, marginaalit, kilpailuasema",
-    "FORTUM":"osingon kestävyys, sähköhinta, suojaus, investoinnit",
-    "NDA-FI":"luottotappiot, korkokate, CET1, osinko/pääomanpalautus",
-    "METSO":"tilaukset, marginaalit, kaivos-/teollisuussykli",
-    "VERK":"kannattavuus, liikevaihto, kassavirta, turnaround",
-    "FRAMERY":"kasvu, tilauskehitys, marginaalit, kassavirta",
-    "IQMX":"rahoitus/kassa, tilaukset, kaupalliset virstanpylväät, diluutio"
-  };
-  return map[s]||"tulos, ohjeistus, kassavirta ja kilpailuasema";
-}
+function thesisFocus(h){return "tulos, ohjeistus, kassavirta ja kilpailuasema";}
 function thesisSignal(h){
   const sym=(h.symbol||"").toUpperCase();
-  const items=(portfolioNews?.items||[]).filter(x=>(x.symbol||"").toUpperCase()===sym).slice(0,3);
+  const news=privateInstrumentData.get(privateListing(h))?.news;
+  const items=(news?.status==='ok'?news.items:(portfolioNews?.items||[]))
+    .filter(x=>[sym,privateListing(h)].includes(tickerCode(x.symbol))&&
+      Number.isFinite(x.datetime)&&x.datetime*1000<=Date.now()&&Date.now()-x.datetime*1000<7*86400000).slice(0,3);
   if(!items.length) return {level:"NONE",label:"ei uutistriggeriä",reason:"Ei havaittua olennaista uutistriggeriä syötteessä."};
   const text=items.map(x=>`${x.headline||""} ${x.summary||""}`.toLowerCase()).join(" ");
   const neg=["profit warning","cuts guidance","cut guidance","lowers guidance","misses estimates","dividend cut","cuts dividend","liquidity","bankruptcy","capital raise","share offering","downgrade","tulosvaroitus","alentaa ohjeistusta","laskee ohjeistusta","heikentää näkymiä","leikkaa osinkoa","osinkoa leikataan","maksuvalmius","rahoitustarve"];
@@ -1902,16 +1919,16 @@ function thesisSignal(h){
 }
 function ownerDecision(row,r,portfolioValue,budgetUse,overweightTarget){
   const h=row.h, thesis=thesisSignal(h);
-  const mins=new Date().getHours()*60+new Date().getMinutes();
-  const isAMD=(h.symbol||"").toUpperCase()==="AMD";
-  const sectorBench=isAMD?mcAsset("SOX"):null;
-  const bench=sectorBench || (isAMD ? (mins>=990 ? mcAsset("NASDAQ") : mcAsset("NQ_FUT")) : mcAsset("HELSINKI"));
-  const benchPct=bench?n(bench.day_change_pct):null;
-  const stockPct=n(h.dayChangePct);
-  const rel=benchPct==null?null:stockPct-benchPct;
+  const mic=normalizedIdText(h.instrument?.mic);
+  const exchange=String(h.instrument?.exchange||'').toLowerCase();
+  const bench=isHelsinkiHolding(h)?mcAsset('HELSINKI'):
+    (['XNAS','XNYS'].includes(mic)||/nasdaq|new york|nyse/.test(exchange))?mcAsset('SP_FUT'):null;
+  const benchPct=Number.isFinite(bench?.day_change_pct)?bench.day_change_pct:null;
+  const stockPct=Number.isFinite(h.dayChangePct)?h.dayChangePct:null;
+  const rel=benchPct==null||stockPct==null?null:stockPct-benchPct;
   const broadDown=n(mcAsset("HELSINKI")?.day_change_pct)<=-1 && n(mcAsset("EUROPE")?.day_change_pct)<=-.5;
-  const compareWord=sectorBench?"sirusektoria":"markkinaa";
-  const marketLabel=benchPct==null?"konteksti puuttuu"
+  const compareWord="markkinaa";
+  const marketLabel=rel==null?"konteksti puuttuu"
     : rel<=-2?`${compareWord} heikompi (${rel.toFixed(1)} %-yks.)`
     : rel>=2?`${compareWord} vahvempi (+${rel.toFixed(1)} %-yks.)`
     : `lähellä ${compareWord} (${rel>=0?"+":""}${rel.toFixed(1)} %-yks.)`;
@@ -2065,7 +2082,7 @@ function evaluateRisk(h,portfolioValue,fxRate){
   const ageMs=h.quoteTimestamp?Date.now()-n(h.quoteTimestamp):null;
   const yahooDelayed=["HELSINKI_CACHE","WORKER"].includes(h.quoteSource) && /Yahoo/i.test(h.quoteProvider||"");
   const staleLimitMs=yahooDelayed?45*60*1000:60*60*1000;
-  const dataStale=ageMs!=null && ageMs>staleLimitMs;
+  const dataStale=!validQuoteTime(h.quoteTimestamp) || ageMs>staleLimitMs;
   const quoteAge=h.quoteTimestamp?quoteAgeShort(h):"";
   const delayNote=yahooDelayed?"Yahoo ~15 min viive":"";
 
@@ -2120,10 +2137,10 @@ async function loadSharedStatus(force=false){
       const key=(h.symbol||"").toUpperCase();
       const a=assets[key];
       if(!a) continue;
-      const sharedTs=n(a.quote_timestamp)||(sharedStatus?.generated_at?Date.parse(sharedStatus.generated_at):0);
+      const sharedTs=validQuoteTime(a.quote_timestamp)?Number(a.quote_timestamp):0;
       const localTs=n(h.quoteTimestamp);
       // portfolio-status täydentää analytiikkaa, mutta ei saa ylikirjoittaa tuoreempaa Worker-kurssia.
-      if(n(a.price)>0 && (!n(h.currentPrice) || (sharedTs>0 && sharedTs>localTs))){
+      if(validPositive(a.price)&&sharedTs&&a.currency&&quotedCurrencyMatches(a,h) && (!n(h.currentPrice) || sharedTs>localTs)){
         h.currentPrice=n(a.price);
         h.dayChangePct=n(a.day_change_pct);
         h.quoteTimestamp=sharedTs||h.quoteTimestamp;
@@ -2184,39 +2201,166 @@ async function loadRiskData(force=false){
     if(force) alert(`Riskidata ei latautunut: ${err.message||err}`);
   }
 }
+
+// On-demand analysis of a previously unknown listing. No hard-coded companies,
+// portfolio writes, broker account uploads or fabricated issuer fundamentals.
+let stockInspectionSequence=0;
+async function runStockInspection(){
+ const status=$("stockInspectionStatus"),host=$("stockInspectionResult");
+ const symbol=tickerCode($("stockInspectionSymbol").value);
+ const token=++stockInspectionSequence;
+ host.replaceChildren();
+ if(!symbol){status.textContent="Anna oikea pörssitunnus (esim. NOKIA.HE tai MSFT).";return}
+ status.textContent="Haetaan "+symbol+" · vain tunnus lähetetään palveluun.";
+ try{
+  const client=await getPrivateClient();
+  const observation=await client.lookup(symbol,{force:true});
+  const {inspectStock}=await import("./engine/stock-inspection.mjs");
+  const result=inspectStock({symbol,observation,now:Date.now()});
+  if(token!==stockInspectionSequence)return;
+  renderStockInspectionResult(result);
+ }catch(e){
+  if(token===stockInspectionSequence)status.textContent="Haku epäonnistui: "+String(e?.message||e);
+ }
+}
+function renderStockInspectionResult(x){
+ const host=$("stockInspectionResult"),status=$("stockInspectionStatus");host.replaceChildren();
+ if(x?.quote?.status==='error'&&String(x.quote.reason||'').includes("Instrumenttikohtainen palvelu ei ole käytettävissä")){
+  status.textContent="Osakekohtainen Worker /instrument -palvelu ei vielä tue tätä hakua. Ominaisuus on kesken eikä luotettavaa kurssia tai osinkoanalyysiä näytetä.";
+  return;
+ }
+ if(!x||x.status==='invalid'||x.status==='unsupported'||(x.status==='unavailable'&&!x.quote)){
+  status.textContent=x?.reason||"Osaketta ei voitu tunnistaa.";return;
+ }
+ status.textContent=x.status==='partial'
+  ?"Osittainen analyysi · tarkista lähteet, päivämäärät ja puutteet."
+  :"Riittävää kurssihavaintoa ei ole; tietoja ei täytetä arvauksilla.";
+ const card=document.createElement("div");card.className="card";card.dataset.stockInspection=x.symbol;
+ const h=document.createElement("strong");h.textContent=x.symbol+(x.name?" · "+x.name:"");card.append(h);
+ function line(title,value){
+  const p=document.createElement("p"),label=document.createElement("strong");label.textContent=title+": ";
+  p.append(label,document.createTextNode(value));card.append(p);
+ }
+ const observed=stamp=>{
+  try{return new Intl.DateTimeFormat("fi-FI",{dateStyle:"short",timeStyle:"short",
+    timeZone:"Europe/Helsinki"}).format(new Date(stamp));}catch{return "päivämäärä puuttuu"}
+ };
+ const q=x.quote;
+ line("Kurssi",['ok','stale'].includes(q.status)
+  ?q.price.toLocaleString("fi-FI",{maximumFractionDigits:4})+" "+q.currency+
+    " · "+(q.status==="stale"?"VANHA havainto · ":"")+observed(q.observedAt)+
+    " · lähde "+q.source+(q.delayed?" · viiveellinen":"")
+  :"Ei luotettavaa kurssia ("+q.status+").");
+ const m=x.momentum;
+ line("Kurssikehitys",['ok','stale'].includes(m.status)
+  ?"1 kk "+m.m1.toFixed(1)+" % · 3 kk "+m.m3.toFixed(1)+" % · 6 kk "+
+    m.m6.toFixed(1)+" % · "+m.samples+" päiväkohtaista havaintoa · "+
+    (m.status==="stale"?"VANHA · ":"")+"lähde "+m.source+" · "+observed(m.observedAt)
+  :"Ei vertailukelpoista 1/3/6 kk historiaa ("+m.status+").");
+ const d=x.dividends;
+ line("Osingot",['ok','stale'].includes(d.status)
+  ?"Lähteen ilmoittamat 12 kk tapahtumat: "+d.amount.toFixed(2)+" "+d.currency+
+    "/osake · laskennallinen historiallinen tuotto "+d.yieldPct.toFixed(2)+" % · "+
+    d.eventCount+" erää · "+(d.status==="stale"?"VANHA · ":"")+
+    "lähde "+d.source+" · "+observed(d.observedAt)+". Ei vahvistettu yhtiökokoushistoria."
+  :"Lähteen 12 kk osinkotietoa ei voida vahvistaa ("+d.status+"). Ei tarkoita nollaosinkoa.");
+ const gap=document.createElement("details");gap.className="stockInspectionGaps";
+ const summary=document.createElement("summary");summary.textContent="Puutteet ja jatkoselvitykset ("+x.gaps.length+")";
+ gap.append(summary);
+ const list=document.createElement("ul");
+ for(const text of x.gaps){const li=document.createElement("li");li.textContent=text;list.append(li)}
+ gap.append(list);card.append(gap);
+ const warning=document.createElement("p");warning.className="muted small";
+ warning.textContent="Osinkolaatu ja kassavirtapohjainen analyysi: tieto ei riitä. "+
+   "Tilisuositus: "+x.recommendation+". "+x.warning;
+ card.append(warning);host.append(card);
+}
+$("stockInspectionRun").addEventListener("click",()=>runStockInspection());
+$("stockInspectionSymbol").addEventListener("keydown",e=>{
+ if(e.key==="Enter"){e.preventDefault();runStockInspection()}
+});
+
+let privateInstrumentClient=null;
+const privateInstrumentData=new Map();
+let screeningFetchStatus="unavailable";
+function privateListing(h){
+  const nested=tickerCode(h.instrument?.providerSymbol),direct=tickerCode(h.providerSymbol);
+  if(nested&&direct&&nested!==direct)return '';
+  if(h.instrument?.currency&&h.currency&&normalizedIdText(h.instrument.currency)!==normalizedIdText(h.currency))return '';
+  return nested||direct||tickerCode(finnhubSymbol(h)||h.symbol);
+}
+function dataStatus(status){return {ok:"Haettu",stale:"Vanha data",unavailable:"Puuttuva data",error:"Hakuvirhe"}[status]||"Ei vielä haettu"}
+async function getPrivateClient(){
+  privateInstrumentClient??=import("./engine/instrument-client.mjs").then(m=>m.createInstrumentClient({origin:MARKET_WORKER_URL}));
+  return privateInstrumentClient;
+}
+async function loadPrivateInstruments(force=false){
+  const symbols=[...new Set([...state.holdings.filter(h=>h.assetType!=="fund").map(privateListing),
+    ...watchPrefs.dividends.added,...watchPrefs.rockets.added].filter(Boolean))];
+  const client=await getPrivateClient();
+  await Promise.all(symbols.map(async symbol=>{privateInstrumentData.set(symbol,await client.lookup(symbol,{force}));}));
+  renderNews();renderInsights();
+}
 function renderNews(){
   $("news").innerHTML="";
-  const raw=portfolioNews?.items?.length?portfolioNews.items:(state.news||[]);
-  const items=[...raw].sort((a,b)=>n(b.datetime)-n(a.datetime)).slice(0,14);
+  const held=new Map(state.holdings.filter(h=>h.assetType!=="fund").map(h=>[privateListing(h),h]).filter(([symbol])=>symbol));
+  const publicItems=[...(portfolioNews?.items||[]),...(state.news||[])];
+  const raw=[];const counts={ok:0,stale:0,unavailable:0,error:0};
+  for(const [symbol,h] of held){
+    const news=privateInstrumentData.get(symbol)?.news;
+    counts[news?.status||'unavailable']++;
+    if(news)raw.push(...news.items);
+    if(!news||news.status==='error'||news.status==='unavailable')raw.push(...publicItems.filter(x=>
+      tickerCode(x.symbol)===symbol||tickerCode(x.symbol)===tickerCode(h.symbol)));
+  }
+  $("privateNewsStatus").textContent=held.size?
+    `Omistukset: ${held.size} · haettu ${counts.ok} · vanha ${counts.stale} · puuttuu ${counts.unavailable} · virhe ${counts.error}. Julkinen varasyöte voi olla vanha.`:
+    "Lisää omistus nähdäksesi siihen kohdistetut uutiset.";
+  const seen=new Set();
+  const items=raw.filter(x=>{
+    try{if(!['https:','http:'].includes(new URL(x.url).protocol))return false}catch{return false}
+    if(!x.headline||!Number.isFinite(x.datetime)||x.datetime<=0||x.datetime*1000>Date.now()+300000||seen.has(x.url))return false;
+    seen.add(x.url);return true;
+  }).sort((a,b)=>b.datetime-a.datetime).slice(0,20);
   $("newsEmpty").classList.toggle("hidden",items.length>0);
   items.forEach(x=>{
-    const a=document.createElement(x.url?"a":"div");a.className="card news";
-    if(x.url){a.href=x.url;a.target="_blank";a.rel="noopener"}
-    const rel=x.relevance>=8?'<span class="newsBadge">OLENNAINEN</span>':"";
-    a.innerHTML=`<div class="newsMeta">${esc(x.symbol)} · ${esc(x.source||"Lähde")} · ${x.datetime?ago(n(x.datetime)*1000):""}${rel}</div><div class="newsTitle">${esc(x.headline)}</div>${x.summary?`<div class="newsSummary">${esc(x.summary.slice(0,220))}</div>`:""}`;
+    const a=document.createElement("a");a.className="card news";a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";
+    const stale=Date.now()-x.datetime*1000>7*86400000?' · VANHA':'';
+    a.innerHTML=`<div class="newsMeta">${esc(x.symbol)} · ${esc(x.source||"Lähde")} · ${ago(x.datetime*1000)}${stale}</div><div class="newsTitle">${esc(x.headline)}</div>${x.summary?`<div class="newsSummary">${esc(x.summary.slice(0,220))}</div>`:""}`;
     $("news").appendChild(a);
   });
 }
 async function loadPortfolioNews(force=false){
-  try{
-    const r=await fetch(publicFeedUrl("news-data.json"),{cache:"no-store"});
-    if(!r.ok) throw new Error(`news-data.json HTTP ${r.status}`);
-    portfolioNews=await r.json();
-    renderNews();
-    render();
-  }catch(err){
-    if(force) alert(`Omistusuutiset eivät latautuneet: ${err.message||err}`);
-    if(!portfolioNews) renderNews();
-  }
+  await Promise.allSettled([loadPrivateInstruments(force),(async()=>{
+    const response=await fetch(publicFeedUrl("news-data.json"),{cache:"no-store"});
+    if(!response.ok)throw Error('News fallback unavailable');portfolioNews=await response.json();
+  })()]);
+  renderNews();
 }
 async function loadInsights(force=false){
-  try{
-    const r=await fetch(publicFeedUrl("insights.json"),{cache:"no-store"});
-    if(!r.ok) throw new Error(`insights.json HTTP ${r.status}`);
-    insights=await r.json();
-    renderInsights();
-  }catch(err){
-    if(force) alert(`Radar-data ei latautunut: ${err.message||err}`);
+  await Promise.allSettled([loadPrivateInstruments(force),(async()=>{
+    const response=await fetch(publicFeedUrl("insights.json"),{cache:"no-store"});
+    if(!response.ok)throw Error('Screening unavailable');
+    const data=await response.json();
+    if(!Array.isArray(data?.dividends)||!Array.isArray(data?.rockets))throw Error('Invalid screening payload');
+    insights=data;screeningFetchStatus='ok';
+  })().catch(()=>{screeningFetchStatus='error';})]);
+  renderInsights();
+}
+function renderPrivateAnalysis(kind){
+  const key=kind==='dividends'?'dividend':'rocket',host=$(key+'Private');host.replaceChildren();
+  const symbols=[...new Set([...state.holdings.filter(h=>h.assetType!=="fund").map(privateListing),...watchPrefs[kind].added].filter(Boolean))];
+  if(symbols.length){const title=document.createElement('h3');title.textContent='Omat omistukset ja seuranta';host.append(title);}
+  for(const symbol of symbols){
+    const data=privateInstrumentData.get(symbol),value=kind==='dividends'?data?.dividends:data?.momentum;
+    const card=document.createElement('div');card.className='card';card.dataset.instrument=symbol;
+    const usable=['ok','stale'].includes(value?.status);
+    const date=usable?new Date(value.observedAt).toLocaleDateString('fi-FI'):'';
+    const details=!usable?'Ei vielä analyysiä: lähde ei toimittanut kelvollisia tietoja.':kind==='dividends'
+      ?`Lähteen raportoimat 12 kk osingot ${value.amount.toFixed(2)} ${esc(value.currency)} · tuotto ${value.yieldPct.toFixed(2)} %. Ei ennuste tai arvio osingon kestävyydestä.`
+      :`1 kk ${pct(value.m1)} · 3 kk ${pct(value.m3)} · 6 kk ${pct(value.m6)}. Kurssimuutos ilman osinkoja.`;
+    card.innerHTML=`<strong>${esc(symbol)}</strong><div class="name">${dataStatus(value?.status)}${date?' · '+date:''}</div><p>${details}</p>`;
+    host.append(card);
   }
 }
 function pct(v,d=1){
@@ -2258,11 +2402,11 @@ function watchUniverse(k){return k==="dividends"?(insights?.dividends||[]):(insi
 function renderWatch(k){
  const el=$(k==="dividends"?"dividendWatchList":"rocketWatchList");if(!el)return;
  const known=new Set(watchUniverse(k).map(x=>tickerCode(x.ticker)));
- const add=watchPrefs[k].added.filter(x=>!known.has(x));
+ const add=watchPrefs[k].added;
  const hidden=watchPrefs[k].hidden.filter(x=>known.has(x));
  const button=(ticker,action,title)=>'<button type="button" class="watchAction" data-watch-action="'+action+'" data-watch-kind="'+k+'" data-watch-ticker="'+esc(ticker)+'">'+title+'</button>';
- let html='<p class="watchNote">Omat seurattavat tallentuvat vain tähän selaimeen. Lisäyksille ei lasketa pisteitä ilman datapalvelun tukea.</p>';
- if(add.length)html+='<strong>Omat lisäykset – ei vielä analyysiä</strong>'+add.map(t=>'<div class="watchItem"><span>'+esc(t)+'</span>'+button(t,"remove","Poista")+'</div>').join('');
+ let html='<p class="watchNote">Lista tallentuu tähän selaimeen. Vain tunnus lähetetään datapalveluun; ei määriä, hankintahintoja tai tilejä.</p>';
+ if(add.length)html+='<strong>Omat lisäykset – analyysi omissa korteissa, tai ei vielä analyysiä</strong>'+add.map(t=>'<div class="watchItem"><span>'+esc(t)+'</span>'+button(t,"remove","Poista")+'</div>').join('');
  if(hidden.length)html+='<strong>Piilotetut yhtiöt</strong>'+hidden.map(t=>'<div class="watchItem"><span>'+esc(t)+'</span>'+button(t,"restore","Palauta")+'</div>').join('');
  if(!add.length&&!hidden.length)html+='<p class="watchNote">Ei omia lisäyksiä tai piilotettuja yhtiöitä.</p>';
  el.innerHTML=html;
@@ -2270,17 +2414,19 @@ function renderWatch(k){
 function editWatch(k,action,x){
  if(!["dividends","rockets"].includes(k))return false;
  const t=tickerCode(x);if(!t)return false;
- const pref=watchPrefs[k],known=watchUniverse(k).some(y=>tickerCode(y.ticker)===t);
+ const next=JSON.parse(JSON.stringify(watchPrefs));
+ const pref=next[k],known=watchUniverse(k).some(y=>tickerCode(y.ticker)===t);
  if(action==="add"){
   if(known)pref.hidden=pref.hidden.filter(y=>y!==t);
-  else if(!pref.added.includes(t)){if(pref.added.length>=30)return false;pref.added.push(t)}
+  if(!pref.added.includes(t)){if(pref.added.length>=30)return false;pref.added.push(t)}
  }else if(action==="hide"){
   if(!known)return false;pref.hidden=[...new Set([...pref.hidden,t])];
  }else if(action==="restore")pref.hidden=pref.hidden.filter(y=>y!==t);
  else if(action==="remove")pref.added=pref.added.filter(y=>y!==t);
  else return false;
- try{localStorage.setItem(WATCH_KEY,JSON.stringify(watchPrefs))}catch{return false}
- renderInsights();return true;
+ try{localStorage.setItem(WATCH_KEY,JSON.stringify(next))}catch{return false}
+ watchPrefs=next;
+ renderInsights();loadPrivateInstruments(false).catch(()=>{});return true;
 }
 document.addEventListener("click",e=>{
  const help=e.target.closest("[data-metric-help]");
@@ -2292,28 +2438,40 @@ document.addEventListener("click",e=>{
   const k=add.dataset.watchAdd,input=$(k==="dividends"?"dividendWatchInput":"rocketWatchInput"),note=$(k==="dividends"?"dividendWatchFeedback":"rocketWatchFeedback"),t=tickerCode(input?.value);
   if(!t){note.textContent="Anna pörssitunnus, esimerkiksi FSKRS.HE.";return}
   if(!editWatch(k,"add",t)){note.textContent="Lisäys ei onnistunut tai lista on täynnä.";return}
-  input.value="";note.textContent="Lisätty omaan seurantaan. Uudelle tunnukselle ei vielä ole pisteytystä.";return
+  input.value="";note.textContent="Lisätty omaan seurantaan. Haetaan saatavilla oleva analyysi.";return
  }
  const action=e.target.closest("[data-watch-action]");
  if(action)editWatch(action.dataset.watchKind,action.dataset.watchAction,action.dataset.watchTicker);
 });
 
+function screenObservationLabel(row){
+  const time=Date.parse(row.observed_at||'');
+  if(!validQuoteTime(time))return 'Havaintopäivä puuttuu';
+  return new Date(time).toLocaleDateString('fi-FI')+(Date.now()-time>72*3600000?' · VANHA DATA':'');
+}
+function validScreenRow(row,kind){
+  const fields=kind==='dividends'?['score','yield_pct','dividend_years','return_12m','max_drawdown']:['score','m1','m3','m6','volume_ratio'];
+  return !!tickerCode(row?.ticker)&&fields.every(key=>typeof row[key]==='number'&&Number.isFinite(row[key]))&&
+    row.score>=0&&row.score<=100&&(kind!=='dividends'||(row.yield_pct>=0&&Number.isInteger(row.dividend_years)&&row.dividend_years>=0&&row.dividend_years<=5&&row.max_drawdown<=0))&&
+    (kind!=='rockets'||row.volume_ratio>=0);
+}
 function renderInsights(){
   const divList=$("dividendList"),rocketList=$("rocketList");
   if(!divList||!rocketList) return;
   divList.innerHTML="";rocketList.innerHTML="";
-  const dividends=(insights?.dividends||[]).filter(x=>!watchPrefs.dividends.hidden.includes(tickerCode(x.ticker)));
-  const rockets=(insights?.rockets||[]).filter(x=>!watchPrefs.rockets.hidden.includes(tickerCode(x.ticker)));
+  const dividends=(Array.isArray(insights?.dividends)?insights.dividends:[]).filter(x=>validScreenRow(x,"dividends")).filter(x=>!watchPrefs.dividends.hidden.includes(tickerCode(x.ticker)));
+  const rockets=(Array.isArray(insights?.rockets)?insights.rockets:[]).filter(x=>validScreenRow(x,"rockets")).filter(x=>!watchPrefs.rockets.hidden.includes(tickerCode(x.ticker)));
   renderWatch("dividends");renderWatch("rockets");
+  renderPrivateAnalysis("dividends");renderPrivateAnalysis("rockets");
   $("dividendEmpty").classList.toggle("hidden",dividends.length>0);
   $("rocketEmpty").classList.toggle("hidden",rockets.length>0);
   const updated=insights?.generated_at?ago(Date.parse(insights.generated_at)):"";
-  $("dividendUpdated").textContent=updated?`Analyysi päivitetty ${updated}.`:"";
-  $("rocketUpdated").textContent=updated?`Analyysi päivitetty ${updated} · seulottu ${insights?.rocket_universe_count||0} yhtiötä.`:"";
+  $("dividendUpdated").textContent=updated?`Seulontahaku: ${dataStatus(screeningFetchStatus)} · osinkoseulonta päivitetty ${updated}${Date.now()-Date.parse(insights.generated_at)>24*3600000?' · VANHA DATA':''}. Virheelliset tai puuttuvat mittarit eivät saa pisteitä.`:"Osinkoseulonnan päiväys puuttuu; tietoja ei ole varmennettu tuoreiksi.";
+  $("rocketUpdated").textContent=updated?`Seulontahaku: ${dataStatus(screeningFetchStatus)} · rajattu seulonta: ${insights?.rocket_universe_count||0} yhtiötä · näkyvissä ${rockets.length} · virheitä ${Object.keys(insights?.errors?.rockets||{}).length} · päivitetty ${updated}${Date.now()-Date.parse(insights.generated_at)>24*3600000?' · VANHA DATA':''}. Ei koko markkina.`:"Rajattu markkinaseulonta ei ole saatavilla.";
 
   dividends.forEach((x,i)=>{
     const d=document.createElement("div");d.className="card";
-    d.innerHTML=`<div class="insightHead"><div><div class="insightTitle"><span class="rank">${i+1}</span>${esc(x.name)}</div><div class="name">${esc(x.ticker)} · ${esc(x.label||"")}</div></div><div class="score ${scoreClass(x.score)}">${metricHelpHtml("dividendScore","Pisteet")}<br>${Math.round(n(x.score))}</div></div>
+    d.innerHTML=`<div class="insightHead"><div><div class="insightTitle"><span class="rank">${i+1}</span>${esc(x.name)}</div><div class="name">${esc(x.ticker)} · ${esc(x.label||"")} · ${screenObservationLabel(x)}</div></div><div class="score ${scoreClass(x.score)}">${metricHelpHtml("dividendScore","Pisteet")}<br>${Math.round(n(x.score))}</div></div>
       <div class="metricGrid">
         <div class="metricBox"><span>${metricHelpHtml("yield","Osinkotuotto")}</span><strong>${n(x.yield_pct).toFixed(1)} %</strong></div>
         <div class="metricBox"><span>${metricHelpHtml("years","Osinkovuosia")}</span><strong>${n(x.dividend_years)}/5</strong></div>
@@ -2326,7 +2484,7 @@ function renderInsights(){
 
   rockets.forEach((x,i)=>{
     const d=document.createElement("div");d.className="card";
-    d.innerHTML=`<div class="insightHead"><div><div class="insightTitle"><span class="rank">${i+1}</span>${esc(x.name)}</div><div class="name">${esc(x.ticker)} · ${esc(x.market||"")}</div></div><div class="score ${scoreClass(x.score)}">${metricHelpHtml("radarScore","Pisteet")}<br>${Math.round(n(x.score))}</div></div>
+    d.innerHTML=`<div class="insightHead"><div><div class="insightTitle"><span class="rank">${i+1}</span>${esc(x.name)}</div><div class="name">${esc(x.ticker)} · ${esc(x.market||"")} · ${screenObservationLabel(x)}</div></div><div class="score ${scoreClass(x.score)}">${metricHelpHtml("radarScore","Pisteet")}<br>${Math.round(n(x.score))}</div></div>
       <div class="metricGrid">
         <div class="metricBox"><span>${metricHelpHtml("momentum","1 kk")}</span><strong class="${n(x.m1)>=0?"pos":"neg"}">${pct(x.m1)}</strong></div>
         <div class="metricBox"><span>${metricHelpHtml("momentum","3 kk")}</span><strong class="${n(x.m3)>=0?"pos":"neg"}">${pct(x.m3)}</strong></div>
@@ -2734,7 +2892,8 @@ async function runMarketRefresh(showErrors=false){
 
   const [workerResult, githubResult]=await Promise.allSettled([
     loadWorkerData(showErrors,2),
-    loadHelsinkiData(2)
+    loadHelsinkiData(2),
+    loadPrivateInstruments(showErrors)
   ]);
 
   if(workerResult.status==="fulfilled") workerData=workerResult.value;
@@ -2813,8 +2972,8 @@ async function runMarketRefresh(showErrors=false){
 
       const wq=workerData?.assets?.[key];
       let workerQuote=null;
-      const wTime=wq?quoteTime(wq.quote_timestamp,workerData?.generated_at):null;
-      if(wq&&validPositive(wq.price)&&quotedCurrencyMatches(wq,h)&&wTime){
+      const wTime=wq&&validQuoteTime(wq.quote_timestamp)?Number(wq.quote_timestamp):null;
+      if(wq&&wq.currency&&validPositive(wq.price)&&quotedCurrencyMatches(wq,h)&&wTime){
         workerQuote={
           price:Number(wq.price),
           timestamp:wTime,
@@ -2827,8 +2986,8 @@ async function runMarketRefresh(showErrors=false){
 
       let fallback=null;
       const gq=marketData?.quotes?.[key];
-      const gTime=gq?quoteTime(gq.timestamp,marketData?.generated_at):null;
-      if(gq&&validPositive(gq.price)&&quotedCurrencyMatches(gq,h)&&gTime){
+      const gTime=gq&&validQuoteTime(gq.timestamp)?Number(gq.timestamp):null;
+      if(gq&&gq.currency&&validPositive(gq.price)&&quotedCurrencyMatches(gq,h)&&gTime){
         fallback={
           price:Number(gq.price),
           timestamp:gTime,
@@ -2840,7 +2999,15 @@ async function runMarketRefresh(showErrors=false){
       }
 
       // Freshest valid quote wins. Worker is primary when timestamps are equal.
-      const candidates=[workerQuote,fallback]
+      const listing=privateListing(h);
+      if(!listing)throw new Error('Instrumentin tunnisteet tai valuutat ovat ristiriidassa; tarkista omistus.');
+      const privateData=await (await getPrivateClient()).lookup(listing,{currency:h.currency});
+      const observation=privateData.quote;
+      const q=observation?.value;
+      const direct=['ok','stale'].includes(observation?.status)&&q?{
+        price:q.price,timestamp:q.observedAt,changePct:null,provider:q.source,
+        realtime:false,source:'INSTRUMENT',status:observation.status}:null;
+      const candidates=[direct,workerQuote,fallback]
         .filter(Boolean)
         .sort((a,b)=>{
           const dt=n(b.timestamp)-n(a.timestamp);
@@ -2851,13 +3018,19 @@ async function runMarketRefresh(showErrors=false){
       const best=candidates[0];
       if(!best) throw new Error(`ei kurssia symbolille ${key}`);
 
+      // A delayed response must not rewind a good stored observation.
+      if(validQuoteTime(h.quoteTimestamp)&&Number(h.quoteTimestamp)>best.timestamp&&validPositive(h.currentPrice)){
+        h.quoteHealth={status:'stale',checkedAt:Date.now(),observedAt:best.timestamp,
+          reason:'Lähde palautti aiempaa vanhemman kurssin; uudempi havainto säilytettiin.'};
+        stockOk++;continue;
+      }
       h.currentPrice=best.price;
       h.quoteTimestamp=best.timestamp;
       h.dayChangePct=best.changePct;
       h.quoteSource=best.source;
       h.quoteProvider=best.provider;
       h.quoteRealtime=best.realtime;
-      h.quoteHealth={status:best.source==="HELSINKI_CACHE"?"fallback":"ok",
+      h.quoteHealth={status:best.status==="stale"?"stale":best.source==="HELSINKI_CACHE"?"fallback":"ok",
         provider:best.provider,checkedAt:Date.now(),observedAt:best.timestamp};
       h.highWatermark=Math.max(n(h.highWatermark),n(h.currentPrice));
       stockOk++;
@@ -2962,11 +3135,6 @@ async function runMarketRefresh(showErrors=false){
 
   loadSharedStatus(false).catch(()=>{});
   loadRiskData(false).catch(()=>{});
-}
-async function refreshNews(){
-  if(!state.apiKey)return alert("Lisää Finnhub API -avain Asetuksissa.");$("newsBtn").disabled=true;const out=[],seen=new Set();
-  for(const h of state.holdings){try{const arr=await companyNews(h.providerSymbol||h.symbol);for(const x of arr){const k=x.url||x.headline;if(seen.has(k))continue;seen.add(k);out.push({symbol:h.symbol,headline:x.headline||"Uutinen",summary:x.summary||"",source:x.source||"",url:x.url||"",datetime:n(x.datetime)})}}catch{}}
-  state.news=out.sort((a,b)=>b.datetime-a.datetime).slice(0,50);save();renderNews();$("newsBtn").disabled=false
 }
 async function quote(s){
   const r=await fetch(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(s)}&token=${encodeURIComponent(state.apiKey)}`);
@@ -3086,9 +3254,6 @@ async function testFinnhub(){
     box.textContent=`Finnhub-testissä ongelma: ${err.message||err}`;
   }
 }
-async function candle(s){const to=Math.floor(Date.now()/1000),from=to-100*86400;const r=await fetch(`https://finnhub.io/api/v1/stock/candle?symbol=${encodeURIComponent(s)}&resolution=D&from=${from}&to=${to}&token=${encodeURIComponent(state.apiKey)}`);const j=await r.json();if(j.s!=="ok")return[];return j.c.map((c,i)=>({close:n(c),high:n(j.h[i]),low:n(j.l[i])}))}
-function atr(c,p=14){if(c.length<p+1)return null;const tr=[];for(let i=1;i<c.length;i++){const pc=c[i-1].close;tr.push(Math.max(c[i].high-c[i].low,Math.abs(c[i].high-pc),Math.abs(c[i].low-pc)))}const t=tr.slice(-p);return t.length===p?t.reduce((a,b)=>a+b,0)/p:null}
-async function companyNews(s){const to=new Date(),from=new Date(Date.now()-14*86400000),d=x=>x.toISOString().slice(0,10);const r=await fetch(`https://finnhub.io/api/v1/company-news?symbol=${encodeURIComponent(s)}&from=${d(from)}&to=${d(to)}&token=${encodeURIComponent(state.apiKey)}`);return await r.json()}
 async function fxRate(from,to){
   const src=String(from||"").trim().toUpperCase();
   const dst=String(to||"").trim().toUpperCase();
@@ -4440,7 +4605,107 @@ if("serviceWorker" in navigator){
 }
 updateInstallStatus();
 render();
+
+// Read-only snapshot display: no third-party fetch, no account mutations.
+async function renderFiIssuerDividends(){
+ const host=$("fiDividendIssuerList"),status=$("fiDividendStatus");
+ if(!host||!status)return;
+ host.replaceChildren();
+ try{
+  const {FI_ISSUER_DIVIDENDS,assessFiIssuerDecision}=await import("./engine/fi-dividend-decisions.mjs");
+  const localDay=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Helsinki",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const eur=x=>Number(x).toLocaleString("fi-FI",{minimumFractionDigits:2,maximumFractionDigits:2});
+  let valid=0;
+  for(const source of FI_ISSUER_DIVIDENDS){
+   const item=assessFiIssuerDecision(source,localDay);
+   if(item.status!=="ok"){
+    const p=document.createElement("p");p.className="statusBox statusBad";p.textContent=source.issuer+": lähdeaineisto hylätty ("+item.reason+")";
+    host.append(p);continue;
+   }
+   valid++;
+   const card=document.createElement("div");card.className="card";card.dataset.fiIssuer=item.listing;
+   const heading=document.createElement("strong");heading.textContent=item.issuer+" · "+item.listing;card.append(heading);
+   const main=document.createElement("p");main.textContent="Tilikaudelta 2025 päätetty: "+eur(item.decision.amount)+" €/osake · "+
+     item.installments.length+" maksuerä"+(item.installments.length>1?"ä":"")+
+     ". "+(item.needsReview?"Lähdetarkistus VANHENTUNUT.":"Aineisto tarkistettu "+item.reviewedAt+".");
+   card.append(main);
+   const history=document.createElement("p");history.className="muted small";
+   history.textContent=(item.fullFive?"Tilikausien 2021–2025 päätökset: ":"Puutteellinen historia: ")+
+     item.history.map(x=>x.year+" "+eur(x.amount)+" €").join(" · ")+
+     (item.changeSince2024===null?"":" · 2025 vs 2024 "+(item.changeSince2024>0?"+":"")+eur(item.changeSince2024)+" €");
+   card.append(history);
+   const detail=document.createElement("details");detail.className="fiIssuerDetails";
+   const summary=document.createElement("summary");summary.textContent="Maksuerät ja alkuperäislähteet";detail.append(summary);
+   const body=document.createElement("div");body.className="detailsBody";
+   for(const event of item.installments){
+    const text=document.createElement("p");text.className="muted small";
+    const label=event.state==="payment-confirmed"?"Maksettu – vahvistettu yhtiön toisessa julkaisussa":
+      event.state==="approved-future"?"Tuleva päätetty maksuerä":
+      "Päätetty maksupäivä; toteutunutta maksua ei vahvistettu erikseen";
+    text.textContent=eur(event.amount)+" €/osake · täsmäytys "+event.recordDate+
+      " · maksupäivä "+event.payDate+" · "+label;
+    body.append(text);
+    const a=document.createElement("a");a.href=event.paidProofUrl||event.sourceUrl;
+    a.target="_blank";a.rel="noopener noreferrer";a.textContent="Avaa yhtiön lähdetiedote";body.append(a);
+   }
+   const historyHeader=document.createElement("p");historyHeader.className="muted small";
+   historyHeader.textContent="Tilikausihistorian alkuperäiset vuosilähteet:";body.append(historyHeader);
+   for(const old of item.history){
+    const line=document.createElement("p");line.className="muted small";const link=document.createElement("a");
+    link.href=old.sourceUrl;link.target="_blank";link.rel="noopener noreferrer";
+    link.textContent=old.year+" · yhtiön oma lähde";line.append(link);body.append(line);
+   }
+   const sourceLine=document.createElement("p");const sourceLink=document.createElement("a");
+   sourceLink.href=item.decision.sourceUrl;sourceLink.target="_blank";sourceLink.rel="noopener noreferrer";
+   sourceLink.textContent="Yhtiökokouksen päätös";sourceLine.append(sourceLink);body.append(sourceLine);
+   const caution=document.createElement("p");caution.className="muted small";
+   caution.textContent=item.sustainability+" Historiavuodet ovat tilikausia, eivät kalenterivuoden maksuja. Ilman nykykurssia ei lasketa osinkotuottoa.";
+   body.append(caution);detail.append(body);card.append(detail);
+   const action=document.createElement("button");action.type="button";action.className="watchAction";
+   action.textContent="Vertaa OST / AOT";action.addEventListener("click",()=>{
+    $("accountComparison").open=true;$("taxListing").value=item.listing;
+    $("accountComparison").scrollIntoView({block:"start",behavior:"auto"});
+   });card.append(action);host.append(card);
+  }
+  status.textContent=valid+" / "+FI_ISSUER_DIVIDENDS.length+" yhtiön lähdeaineistoa tarkistettu. Ei live-päivitystä, yhtiöiden laatupisteitä eikä automaattista ostosuositusta.";
+ }catch(error){status.textContent="Yhtiöiden lähdeaineisto ei latautunut: "+String(error?.message||error);}
+}
+
 loadInsights(false).catch(()=>{});
+renderFiIssuerDividends().catch(()=>{});
+$("taxCompare").addEventListener("click",async()=>{
+  const out=$("taxResult");out.textContent="";
+  try {
+    if(["taxPrincipal","taxYield","taxGrowth","taxReinvest"].some(id=>!$(id).value.trim()))throw Error("missing");
+    const {compareScenario,localAccountPlacement}=await import("./engine/account-tax.mjs");
+    const input={principal:Number($("taxPrincipal").value),years:Number($("taxYears").value),dividendYield:Number($("taxYield").value)/100,priceGrowth:Number($("taxGrowth").value)/100,reinvest:$("taxReinvest").value==='yes'};
+    for(const rate of [.30,.34]){
+      const r=compareScenario({...input,rate});const p=document.createElement("p");
+      p.textContent=`${rate*100} % skenaario: AOT ≈ ${Math.round(r.aot)} € · OST ≈ ${Math.round(r.ost)} €. Verot: AOT osingot ${Math.round(r.aotDividendTaxes)} €, myynti ${Math.round(r.aotSaleTax)} €; OST nostot ${Math.round(r.ostTax)} €.`;out.append(p);
+    }
+    const box=$("taxAccountFit");box.replaceChildren();
+    if($("taxListing").value.trim()){
+      const fit=localAccountPlacement({holdings:state.holdings,listing:$("taxListing").value,
+        investmentEur:input.principal,baseCurrency:state.baseCurrency});
+      if(fit.status==="unavailable")box.textContent=fit.reason;
+      else {
+        const head=document.createElement("p");head.textContent="Omat tilit · tallennetut omistukset, ei käteistä:";box.append(head);
+        for(const type of ["OST","AOT"]){
+          const a=fit.accounts[type],p=document.createElement("p");
+          p.textContent=type+": "+a.count+" vahvistettua omistusta · "+
+            (a.complete?"≈ "+Math.round(a.value)+" € · listauksen osuus uuden oston jälkeen ≈ "+
+              a.newListingWeightPct.toFixed(1)+" %"+(a.highSingleListingShare?" · suuri tilikohtainen keskittymä":""):
+              "arvostus puutteellinen ("+a.missing+" omistusta)")+
+            (a.approximate?" · "+a.approximate+" hinta-arviota":"");
+          box.append(p);
+        }
+        const note=document.createElement("p");
+        note.textContent=(fit.unconfirmed?fit.unconfirmed+" tiliä vahvistamatta. ":"")+
+          "Sijoituspaikkasuositus: tieto ei riitä. "+fit.warning;box.append(note);
+      }
+    }else box.textContent="Lisää täsmällinen .HE-tunnus nähdäksesi omien tilien keskittymän.";
+  } catch {out.textContent="Täydennä kelvolliset oletukset. Sijoitus 1–100 000 €, osinko 0–30 %, kurssimuutos −89–100 %.";$("taxAccountFit").textContent="Tilivertailua ei päivitetty virheellisillä oletuksilla.";}
+});
 loadPortfolioNews(false).catch(()=>{});
 loadMarketContext(false).catch(()=>{});
 loadSharedStatus(false).catch(()=>{});

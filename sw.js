@@ -1,4 +1,4 @@
-const CACHE = "osakevahti-shell-v2.17.9-alpha-fund-onboard1";
+const CACHE = "osakevahti-shell-v2.17.9-alpha-inspection4";
 const SHELL = [
   "./",
   "./index.html",
@@ -11,6 +11,11 @@ const SHELL = [
   "./engine/public-nav-backup.mjs",
   "./engine/public-nav-backup.mjs?nav-reader=2",
   "./engine/nav-consent.mjs",
+  "./engine/instrument-data.mjs",
+  "./engine/instrument-client.mjs",
+  "./engine/account-tax.mjs",
+  "./engine/fi-dividend-decisions.mjs",
+  "./engine/stock-inspection.mjs",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png"

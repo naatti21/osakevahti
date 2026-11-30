@@ -9,7 +9,7 @@ import { readFile } from 'node:fs/promises';
 test.use({ serviceWorkers: 'allow' });
 
 const KEY = 'osakevahti.single.v1';
-const CACHE = 'osakevahti-shell-v2.17.9-alpha-fund-onboard1';
+const CACHE = 'osakevahti-shell-v2.17.9-alpha-inspection4';
 const assetTypes = {
   'sw.js': 'text/javascript; charset=utf-8',
   'index.html': 'text/html; charset=utf-8',
@@ -20,6 +20,11 @@ const assetTypes = {
   'engine/csv.mjs': 'text/javascript; charset=utf-8',
   'engine/holdings.mjs': 'text/javascript; charset=utf-8',
   'engine/public-nav-backup.mjs': 'text/javascript; charset=utf-8',
+  'engine/instrument-data.mjs': 'text/javascript; charset=utf-8',
+  'engine/instrument-client.mjs': 'text/javascript; charset=utf-8',
+  'engine/account-tax.mjs': 'text/javascript; charset=utf-8',
+  'engine/fi-dividend-decisions.mjs': 'text/javascript; charset=utf-8',
+  'engine/stock-inspection.mjs': 'text/javascript; charset=utf-8',
   'engine/nav-consent.mjs': 'text/javascript; charset=utf-8',
   'manifest.webmanifest': 'application/manifest+json',
   'icon-192.png': 'image/png',
