@@ -2,6 +2,25 @@
 
 Kevyt henkilökohtainen PWA salkun, stop-tasojen ja omistuskohtaisten uutisten seurantaan.
 
+## Kehityksen yksi tilannekuva (30.11.2026)
+
+**[Osakevahdin kehitystilanne ja julkaisuportit](docs/OSAKEVAHTI-NOW.md)** on
+kaiken keskeneräisen työn virallinen työkartta. Älä aloita uutta
+ketjutettua PR:ää ennen kuin selvität, kuuluuko työ yhteiseen
+Alpha-integraatioon vai erilliseen rahasto-/NAV-korjausjonoon.
+
+- `main`: nykyinen GitHub Pages -tuotanto (ei automaattista Alpha-mergeä).
+- `deploy/osakevahti-alpha-20261013`: erillinen, myöhemmin hyväksyttävä Alpha-julkaisu.
+- [PR #105](https://github.com/naatti21/osakevahti/pull/105): yhteinen
+  Osinkovahti + OST/AOT + yleinen osakehaku -integraatioehdokas.
+  Se sisältää myös #98–104:n työn, joita ei julkaistu erikseen.
+- Rahastojen ISIN/NAV, luvitettu lähdekattavuus ja vanhat OCR/valuutta-PR:t
+  säilyvät seurattuina, mutta niitä ei yhdistetä sokkona.
+- GitHub Actionsin vihreä tulos on **tekninen testi, ei julkaisulupa
+  eikä riippumattoman talousdatan oikeellisuuden todistus**.
+
+
+
 ## Miksi tämä rakenne
 
 - Ei Streamlitiä eikä backend-pakkoa.
