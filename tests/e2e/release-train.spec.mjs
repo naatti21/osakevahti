@@ -20,6 +20,7 @@ test('one Alpha session exposes new-stock inspection, issuer evidence and local 
  await page.locator('#taxPrincipal').fill('1500');
  await page.locator('#taxYield').fill('5');
  await page.locator('#taxGrowth').fill('0');
+ await page.locator('#taxReinvest').selectOption('yes');
  await page.locator('#taxCompare').click();
  await expect(page.locator('#taxResult')).toContainText('30 % skenaario');
  await expect(page.locator('#taxResult')).toContainText('34 % skenaario');
