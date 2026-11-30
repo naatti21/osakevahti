@@ -1,0 +1,80 @@
+# Osakevahti – yksi kehitysjono / tilanne 30.11.2026
+
+> **Tämä on sovelluksen kehityksen kanoninen tilannekuva.**
+> Tavoite: ei enää ketjutettuja väliaikaisia PR:iä, joiden sisältö unohtuu.
+> Päivitä tämä tiedosto aina, kun julkaisuportti, päähaara tai keskeneräisen työn tila muuttuu.
+
+## Sovelluksen nykyiset kanavat
+
+| Kanava | Haara / osoite | Käyttötarkoitus |
+| --- | --- | --- |
+| Käytössä oleva Osakevahti | `main` / https://naatti21.github.io/osakevahti/ | Ei saa periä alpha-kokeiluja vahingossa |
+| Erillinen testi-PWA | `deploy/osakevahti-alpha-20261013` / https://osakevahti-alpha-naatti21.pages.dev/ | Ainoa sallittu myöhemmän erikseen hyväksytyn Alpha-julkaisun kohde |
+| **Yhdistetty ehdokas** | **PR #105**, vertailuhaara `deploy/osakevahti-alpha-20261013` | Kaikki #98–105:n **kumulatiivinen** lähdekoodi, ei julkaisu |
+| Vanha rakennushistoria | PR #98–104 | Korvataan #105:llä, ei muutoksia poisteta Git-historiasta |
+
+HUOM: vanhoja työhaaroja ei tarvitse enää jatkokehittää. Kun yhdistetty ehdokas on tarkastettu, vanhat PR:t suljetaan merkinnällä `superseded by #105`. Haarojen automaattinen poisto ei ole osa tätä työvaihetta.
+
+## Mitä #105 sisältää – oikeasti käytettävissä vs vasta tutkittu
+
+| Osa | Toteutettu koodi | Käyttäjälle käyttövalmis? | Julkaisun este |
+| --- | --- | --- | --- |
+| AOT/OST oletusvertailu ja salkun keskittymäkuva | #98, selainlaskenta ja testit | **Alpha-esikatselussa vasta testattava**; ei henkilökohtainen verosuositus | Mobiilitesti; viimeisin Vero-ohje ja tilikohtainen kelpoisuus |
+| Fortum/Kesko B/Metso viralliset osinkopäätökset | #99, lähteistetyt valikoidut yhtiöt | Lähteistetty **staattinen historiallinen** tietonäkymä | Datan päivitys ja maksujen todentaminen; ei universaali syöte |
+| Mielivaltaisen pörssitunnuksen osaketarkistus | #100, symbolikohtainen UI + Worker-client | **Riippuvainen Worker `/instrument` -reitistä**; ei luvata toimivaksi asennetussa Alphassa | Worker-yhteys, CORS, lisenssi ja live-kattavuus |
+| SEC/ESEF/10-K yleinen tilinpäätösten poiminta | #101–103 | **EI PWA:n UI-ominaisuus**; käytettävissä vain tutkimuskoodeissa ja GitHub CI:ssä | Lisää yhtiöitä, oikaisut ja riippumaton laskentatarkistus |
+| Lähteen ja tilikauden todisteketju | #104 | **Tutkimusmoottori**, ei sijoitusluokitus | 38 rakenteellista / 37 HTML-lukua, ei yhtään riippumattomasti auditoitua |
+| HTML-raporttien yksikkökerroin (dollarit/tuhannet/miljoonat) | #105 | **Tutkimusmoottori**, ei vielä käyttäjän Osinkovahti | 37/37 mittakaavaa lähdekontekstista; täydet yksikkö-, valuutta- ja konsernitarkistukset jatkossa |
+| Osingon kestävyys / ennusteet / FactSet-vertailu | Ei universaalina tuotantokoodina | **EI VALMIS** | Virallinen osinkohistoria + kassavirta, velat, päätökset, ennusteet ja tarvittavat käyttöoikeudet |
+
+Toteutetut tutkimusnäytöt neljällä yhtiöllä: Nokia 20/20, Elisa 18/20,
+Microsoft 17/20, Apple 20/20 poimittua talouslukua viideltä tilikaudelta.
+Yhteensä 75/80. Tämä ei todista oikeellisuutta tai markkinakattavuutta.
+Laadunportin jaottelu on 38 lähteeseen rakenteellisesti täsmäävää,
+37 lisää riippumatonta arviota vaativaa HTML-arvoa ja 5 puuttuvaa.
+HTML:n mittakaavatodiste 37/37 ei tarkoita kirjanpidollista varmennusta.
+**Riippumattomasti tarkastettu 0/80** tämän tutkimusmatriisin merkinnöissä.
+
+## Muut avoimet kehityskokonaisuudet – ei hiljaista hautaamista
+
+| Kokonaisuus | PR:t | Tilanne ja päätös |
+| --- | --- | --- |
+| Rahastojen ISIN, NAV ja offline-PWA:n elinkaari | #86–90, #95–96 ja aiemmat rahastokorjaukset | **Eristä seuraavaksi tarkastettavaksi työjonoksi.** Ei saa yhdistää #105:een sokkona: samat `index.html`, `sw.js`, NAV-sääntö- ja välimuistitiedostot voivat riidellä. |
+| Laskennan valuuttaturva ja OCR:n tiedon oikeellisuus | #37, #53, #79 sekä vanhat QA-PR:t | Pidä testit ja korjaukset erillisinä kunnes vertailtu nykyiseen Alphaan; ei ole automaattista näyttöä että vanha PR:n `RED` on edelleen aktiivinen. |
+| Aiemmat lähde-, rahasto- ja Alpha-kokeilut | #59, #61, #67 ja vanhemmat lokakuun luonnokset | Käy läpi rajatut tiedostoerot; jos jo katettu, sulje perustelun ja korvaavan SHA:n kanssa; jos ei, erillinen riskiluokiteltu korjaus. |
+| PWA julkaisu-/QA-historian vanhat luonnokset | #1–36, #48, #50 | Käsittele arkistoluokkana, **ei uusina julkaisuhaaroina**. Testitason tai dokumentin tulosta ei yhdistetä sokkona. |
+
+Vanhat avoimet PR:t eivät ole sama asia kuin toimivat ja julkaistut ominaisuudet.
+**Älä rakenna lisää pinottuja PR:iä tämän #105:n päälle.** Uusia töitä käsitellään
+järjestyksessä: yksi integroitava kokonaisuus kerrallaan, yksi CI-portti ja
+selkeä päätös mitä säilytetään, mitä korvataan, mitä ei vielä saa käyttää.
+
+## Julkaisuportti (NO-GO toistaiseksi)
+
+1. **Kumulatiivinen CI:** Playwright, Node-yksikkötestit, QA8, PWA/offline/update,
+   Alpha-static-asset allowlist ja todellisten provider-yhteyksien erillinen tarkistus.
+2. **Käytännön Android-testi:** asennus, päivitys, 320/360/412 px, salkun talletus,
+   vienti/palautus ja offline. Käytetään **vain kuvitteellista testisalkkua**.
+3. **Live-reitti:** Worker `/instrument` toimii oikealla tunnuksella ja erottaa
+   väärän tunnuksen/valuutan/viivästetyn kurssin; muuten osaketarkistus on poissa
+   käyttöhyväksynnästä.
+4. **Virallisten tietojen käyttöoikeudet:** Yahoo/SEC/ESEF/IR-tuotteiden
+   hakemisen ja uudelleenkäytön sallittavuus, lähteet ja rajat lähdekohtaisesti.
+   Ennen tätä ei julkaista yleistä automatisoitua yhtiöanalyysiä.
+5. **Talouslaskenta:** käsin vahvistettujen osinkopäätösten ja automaattisten
+   tunnuslukujen ero näkyy aina; EI yleistä osingon laatupistettä vielä.
+6. **Julkaisulupa:** erillinen käyttäjän hyväksyntä päähaaraan/Alpha-deployhin.
+   Tutkimuksen vihreä GitHub-ajo ei ole julkaisuvaltuutus.
+
+## Pysyvä työtapa tästä eteenpäin
+
+- **Yksi aktiivinen integraatio-PR.** Sen base on Alpha, ei toisen keskeneräisen PR:n haara.
+- Määritä jokaiselle PR:lle: *käytössä / toimii esikatselussa /
+  valmis mutta odottaa lähdevarmennusta / tutkimus / hylätty*.
+- Samaa ominaisuutta varten ei tehdä uutta haaraa vain uuden testin ajamiseksi;
+  lisätestit liitetään olemassa olevaan integraatio-PR:ään.
+- Vasta kaikkien olennaisten hyväksymisehtojen jälkeen Alpha-julkaisu,
+  sen jälkeen erillinen päätös varsinaisesta Osakevahdista.
+- Vanhoista PR:istä jätetään aina linkki korvaavaan PR:ään ennen sulkemista.
+- Koko repositoryn vanhoja haara- tai PR-viittauksia ei saa poistaa ilman
+  sisältövertailua ja turvallista palautusreittiä.
