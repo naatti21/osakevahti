@@ -54,6 +54,24 @@ Vanhat avoimet PR:t eivät ole sama asia kuin toimivat ja julkaistut ominaisuude
 järjestyksessä: yksi integroitava kokonaisuus kerrallaan, yksi CI-portti ja
 selkeä päätös mitä säilytetään, mitä korvataan, mitä ei vielä saa käyttää.
 
+## Avoin backlog: kaikki 31 PR:ää (30.11.2026)
+
+Tämä luettelo on **yksittäiset PR-numerot kattava tilannekuva**.
+Vertailimme jäljelle jääneitä haaroja #105:n HEADiin. Kaikki muut 30
+poikkeavat ehdokkaasta: niitä ei saa sulkea vain sen perusteella, että
+ne ovat vanhoja. Pidä dokumentissa ilmoitettuna aina yksilöity PR,
+seuraava toimenpide ja hyväksymiseste.
+
+| PR:t | Lukumäärä | Käsittely |
+| --- | ---: | --- |
+| **#105** | **1** | **Aktiivinen, yksi yhdistetty Alpha-integraatio-PR**. Älä tee uutta pinottua PR:ää. |
+| **#86, #87, #88, #89, #90, #95, #96** | **7** | Seuraava varsinainen ominaisuusintegraatio: rahastojen NAV/ISIN ja luotettu markkinadataväylä. PWA-versiot, lähteet, lisenssit ja paikallisen datan muutokset testattava. |
+| **#28, #30, #37, #53, #59, #67, #79** | **7** | Riskiluokiteltu korjaus- ja evidenssijono: valuutat, OCR, NAV, markkinadatatesti ja Issue #77 -auditointi. Poimi vain testissä edelleen todistettu virhe tai hyödyllinen orakkeli. |
+| **#2, #6, #9, #10, #11, #12, #13, #14, #21, #22, #26, #33, #34, #36, #48, #50** | **16** | Vanha QA-/dokumentti-/julkaisuhistoria. Jokaisen muutos verrattava nykyiseen Alphaan; korvattu suljetaan perustellusti, eriävä korjaus siirretään ensin yhteiseen testijonoon. |
+| **Yhteensä** | **31** | Seurannassa; 20 muuta päällekkäistä suljettu ja säilytetty Gitissä. |
+
+**Ajantasainen GitHub-lista:** https://github.com/naatti21/osakevahti/pulls?q=is%3Apr+is%3Aopen
+
 ## Julkaisuportti (NO-GO toistaiseksi)
 
 1. **Kumulatiivinen CI:** Playwright, Node-yksikkötestit, QA8, PWA/offline/update,
