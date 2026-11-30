@@ -11,9 +11,14 @@
 | Käytössä oleva Osakevahti | `main` / https://naatti21.github.io/osakevahti/ | Ei saa periä alpha-kokeiluja vahingossa |
 | Erillinen testi-PWA | `deploy/osakevahti-alpha-20261013` / https://osakevahti-alpha-naatti21.pages.dev/ | Ainoa sallittu myöhemmän erikseen hyväksytyn Alpha-julkaisun kohde |
 | **Yhdistetty ehdokas** | **PR #105**, vertailuhaara `deploy/osakevahti-alpha-20261013` | Kaikki #98–105:n **kumulatiivinen** lähdekoodi, ei julkaisu |
-| Vanha rakennushistoria | PR #98–104 | Korvataan #105:llä, ei muutoksia poisteta Git-historiasta |
+| Vanha rakennushistoria | PR #98–104 | **Suljettu korvattuina #105:llä**, kaikki commitit yhä säilyvät |
 
-HUOM: vanhoja työhaaroja ei tarvitse enää jatkokehittää. Kun yhdistetty ehdokas on tarkastettu, vanhat PR:t suljetaan merkinnällä `superseded by #105`. Haarojen automaattinen poisto ei ole osa tätä työvaihetta.
+HUOM: 30.11.2026 suljettiin **20 todistetusti sisältynyttä vanhaa PR:ää**:
+#98–104, #61, #25, #23, #20, #19, #18, #17, #16, #15, #7, #4,
+#3 ja #1. Jokaisessa on linkki korvaavaan PR #105:een. Git-historiaa
+tai haaroja ei poistettu; PR:t eivät ole mergettyjä tai julkaistuja.
+**Avoimia PR:iä jäi 31** tämän siivouksen jälkeen. Näistä muita
+divergoituneita haaroja ei suljeta ennen sisältövertailua.
 
 ## Mitä #105 sisältää – oikeasti käytettävissä vs vasta tutkittu
 
@@ -39,7 +44,7 @@ HTML:n mittakaavatodiste 37/37 ei tarkoita kirjanpidollista varmennusta.
 
 | Kokonaisuus | PR:t | Tilanne ja päätös |
 | --- | --- | --- |
-| Rahastojen ISIN, NAV ja offline-PWA:n elinkaari | #86–90, #95–96 ja aiemmat rahastokorjaukset | **Eristä seuraavaksi tarkastettavaksi työjonoksi.** Ei saa yhdistää #105:een sokkona: samat `index.html`, `sw.js`, NAV-sääntö- ja välimuistitiedostot voivat riidellä. |
+| Rahastojen ISIN, NAV ja offline-PWA:n elinkaari | #86–90, #95–96 ja aiemmat rahastokorjaukset | **Seuraava konkreettinen integrointikohde.** PR #95:n SW:n install-only/cache-match-korjaus on jo #105:n nykyisessä SW:ssä; otimme sen eläköityneen cachen regressiotestin yhteiseen testisarjaan. Muut #95–96:n rahasto- ja PWA-muutokset ovat erillisissä, verrattuna #105:een divergoituneissa haaroissa. Niitä ei saa kopioida sokkona. |
 | Laskennan valuuttaturva ja OCR:n tiedon oikeellisuus | #37, #53, #79 sekä vanhat QA-PR:t | Pidä testit ja korjaukset erillisinä kunnes vertailtu nykyiseen Alphaan; ei ole automaattista näyttöä että vanha PR:n `RED` on edelleen aktiivinen. |
 | Aiemmat lähde-, rahasto- ja Alpha-kokeilut | #59, #61, #67 ja vanhemmat lokakuun luonnokset | Käy läpi rajatut tiedostoerot; jos jo katettu, sulje perustelun ja korvaavan SHA:n kanssa; jos ei, erillinen riskiluokiteltu korjaus. |
 | PWA julkaisu-/QA-historian vanhat luonnokset | #1–36, #48, #50 | Käsittele arkistoluokkana, **ei uusina julkaisuhaaroina**. Testitason tai dokumentin tulosta ei yhdistetä sokkona. |
