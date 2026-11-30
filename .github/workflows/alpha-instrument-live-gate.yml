@@ -1,0 +1,26 @@
+name: Alpha exact instrument live readiness (NO DEPLOY)
+on:
+  pull_request:
+    branches: ["deploy/osakevahti-alpha-20261013"]
+    paths:
+      - "scripts/qa/check-alpha-instrument-route.mjs"
+      - "tests/alpha-instrument-live-gate.test.mjs"
+      - ".github/workflows/alpha-instrument-live-gate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  instrument-live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify read-only route checker before live request
+        run: node --test tests/alpha-instrument-live-gate.test.mjs
+      - name: Verify actual Worker route, exact listing and CORS from Alpha origin
+        run: node scripts/qa/check-alpha-instrument-route.mjs
