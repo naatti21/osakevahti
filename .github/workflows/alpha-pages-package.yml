@@ -12,6 +12,8 @@ on:
       - "icon-192.png"
       - "icon-512.png"
       - ".github/workflows/alpha-pages-package.yml"
+      - "tests/release-train-package.test.mjs"
+      - "tests/e2e/release-train.spec.mjs"
   workflow_dispatch:
 
 permissions:
@@ -39,7 +41,7 @@ jobs:
         run: node scripts/build-alpha-pages.mjs
 
       - name: Verify exact file allowlist and test identity
-        run: node --test tests/alpha-pages-package.test.mjs
+        run: node --test tests/alpha-pages-package.test.mjs tests/release-train-package.test.mjs
 
       - name: Retain reviewed Alpha package for manual evidence only
         uses: actions/upload-artifact@v4
