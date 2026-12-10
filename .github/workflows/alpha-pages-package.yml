@@ -24,7 +24,7 @@ concurrency:
 jobs:
   package-test:
     name: Build and verify isolated Alpha static files (NO DEPLOY)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Checkout PR source
