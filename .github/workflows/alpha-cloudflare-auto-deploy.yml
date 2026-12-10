@@ -18,7 +18,7 @@ jobs:
   verify:
     name: Full Alpha quality and live-data gate (NO DEPLOY)
     if: ${{ github.repository == 'naatti21/osakevahti' && github.ref == 'refs/heads/deploy/osakevahti-alpha-20261013' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - name: Checkout exact candidate SHA
@@ -70,7 +70,7 @@ jobs:
     name: Deploy only Osakevahti Alpha Pages site
     needs: verify
     if: ${{ success() && github.repository == 'naatti21/osakevahti' && github.ref == 'refs/heads/deploy/osakevahti-alpha-20261013' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Require dedicated Cloudflare secrets

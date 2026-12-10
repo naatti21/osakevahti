@@ -14,7 +14,7 @@ jobs:
     name: Check Cloudflare Pages token without revealing it (NO DEPLOY)
     # Never grant forked PRs access to secrets.
     if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:
       - name: Verify credentials exist and can read the existing Alpha Pages project
