@@ -37,7 +37,7 @@ Repository skills for Codex are in `.agents/skills/`:
 Run what your change touches before asking for review, and list the results in the pull request:
 
 ```
-npm ci
+npm install --no-audit --no-fund   # no lockfile in the repo, same as CI
 npx playwright test --grep-invert @ocr-stress   # npm test, same as quality.yml
 ```
 
