@@ -22,6 +22,13 @@ Owner: Teemu (`naatti21`). **Codi** is the designated Codex coordination role: i
 
 The change author cannot be the only reviewer of the same change. A Codi/Codex implementation requires an independent reviewer in a separate session (Claude only by explicit invitation); if none is available, mark review PENDING and request Teemu's decision. Never claim independent review when it did not occur. Keep the existing repository-specific tests, security and quality gates below.
 
+### Native Codex teamwork by default
+
+- Codi leads as soon as the task starts. For substantive work with independent parts, Codi starts real native Codex subagents without waiting for Teemu to ask again. Start with the smallest useful team, typically two or three agents. Handle small, clearly contained tasks directly unless a required review or test gate calls for another agent.
+- Split responsibilities deliberately: an implementer owns the change, a tester prepares checks and tests the resulting change, and an independent reviewer examines the final diff at the exact PR head. Run independent work in parallel (for example implementation and test design); run checks that depend on the diff after it exists. Do not assign multiple agents to edit the same files or share a writable branch.
+- Use the named project roles where the current client actually loads them. Otherwise, use built-in native agents with explicit, separate tasks. If delegation is unavailable, state that plainly and leave required independent review pending. Never report a simulated role as an agent run. Claude joins only when explicitly invited and has no merge or release authority.
+- Codi checks the evidence and records in the existing GitHub issue or PR who did what, the exact commit, tests actually run or skipped, and unresolved findings. This default does not expand permissions or replace any existing review, CI, merge, or release approval.
+
 ### Issue-to-PR handoff protocol
 
 1. **Codi scopes an issue** before nontrivial work: desired outcome, links to project context, intended base branch, in-scope/out-of-scope paths, acceptance criteria, risk, verification commands, responsible agent, and current status (`BACKLOG / READY / IN PROGRESS / REVIEW / BLOCKED / DONE`).
