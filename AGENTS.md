@@ -14,13 +14,13 @@ Owner: Teemu (`naatti21`). **Codi** is the designated Codex coordination role: i
 
 | Participant | Responsibility | Branch |
 | --- | --- | --- |
-| **Codi** (designated Codex coordinator) | Owns issue plan, scope, routing, state, handoffs, integration summary and checks acceptance evidence; may implement only with separate review | `codex/codi-...` |
+| **Codi** (designated Codex coordinator) | Owns scope, task routing, acceptance evidence and gated merge decisions; may implement only with separate review and may not merge its own work | `codex/codi-...` |
 | **Codex implementer / tester** (separate task session when possible) | Targeted coding, tests, bug fixes, UI prototypes and repeatable verification | `codex/...` |
-| **Claude Code** | Welcome as a visiting implementer, independent reviewer, architect or release/integration operator; it follows the same issue/PR protocol, not an alternate master plan | `claude/...` |
+| **Claude Code** | Invited only: scoped implementer or independent reviewer. No standing assignment, leadership, merge, or release authority. | `claude/...` |
 | **Kimi Code** (optional) | Large bounded mechanical changes, migrations, tests, translations and source-backed tables; may require Teemu to start a local session | `kimi/...` |
 | **Teemu** | Product decisions, sensitive approvals, stopping work and final say | — |
 
-The change author cannot be the only reviewer of the same change. A Codi/Codex implementation requires an independent Claude or separate reviewer; if none is available, mark review PENDING and request Teemu's decision. Never claim independent review when it did not occur. Keep the existing repository-specific tests, security and quality gates below.
+The change author cannot be the only reviewer of the same change. A Codi/Codex implementation requires an independent reviewer in a separate session (Claude only by explicit invitation); if none is available, mark review PENDING and request Teemu's decision. Never claim independent review when it did not occur. Keep the existing repository-specific tests, security and quality gates below.
 
 ### Issue-to-PR handoff protocol
 
@@ -29,13 +29,13 @@ The change author cannot be the only reviewer of the same change. A Codi/Codex i
 3. **Implementer opens a PR** against the issue's correct base branch. PR body links `Closes #N` when appropriate and states scope, tests actually run, screenshots if UI, risks, and work left undone.
 4. **Review and discussion stay on GitHub** in PR reviews/comments. Respond to findings with a fix or one reasoned response; if there is a dispute after one round, involve Teemu rather than looping. If a mention such as `@codex review` is used, verify that an actual review arrived.
 5. **Codi tracks the outcome** in the issue: PR link, latest verified CI/test state, accepted or unresolved findings, and next owner/action. It never describes an unrun test as passing. Use `PROJECT_STATE.md` where present for durable project state, not as a chat log.
-6. **Merge authority is NOT expanded by this new coordinator role.** Preserve this repository's current branch, merge and release rules (including the existing Claude squash-merge operator where configured). Codi coordinates readiness but does not self-approve, bypass CI, or merge production/release changes without applicable approval. No direct pushes to protected/default/release branches, force-pushes to shared branches or unauthorized deployments.
+6. **Codi owns merge decisions and is the only agent authorized to perform a gated squash merge.** Do not merge your own change; if Codi authored it, leave the merge to Teemu after independent review. Use the repository's authorized target branch. Before merging, verify a genuinely independent review of the exact current head, no unresolved findings, all review threads addressed, required CI green, and project-specific tests, security, and approval gates satisfied. Any new push invalidates the previous review. If automated CI is absent, record the required local/manual checks and wait for Teemu's explicit exception; missing CI is not green. If a distinct review, required check, or approval is missing, or Teemu says stop, do not merge. No direct pushes to protected/default/release branches, force-pushes to shared branches, deletion of others' branches, or unauthorized deployments. An instruction file does not grant GitHub permissions or production approval.
 
 PRs, issues and review conversation are written in Finnish for Teemu. Preserve the project's existing code/UI language and local validation rules.
 
 ### Handoff when an agent cannot be started directly
 
-Codi posts a complete issue comment and gives Teemu one copyable prompt with repository, base, issue URL, assigned agent, allowed files, acceptance checks and instruction to return a PR. Claude can participate whenever Teemu starts it or a supported integration grants access; it does not need to be continuously online. GitHub comments are the shared record, **not** a guarantee that another agent has read them.
+Codi posts a complete issue comment and gives Teemu one copyable prompt with repository, base, issue URL, assigned agent, allowed files, acceptance checks and instruction to return a PR. Claude participates only when Teemu or Codi explicitly requests a scoped visit; starting it still requires a supported connection or session. GitHub comments are the shared record, **not** a guarantee that another agent has read them.
 
 ### Images and mockups
 
