@@ -53,7 +53,7 @@ Mockups that are not shipped go in `docs/design/`. Keep images small (icons unde
 Repository skills for Codex are in `.agents/skills/`:
 
 - `pr-review`: how to review a pull request here (P1/P2, suggestion blocks).
-- `ui-mockup`: sketch or screenshot to a clickable HTML mockup at phone and desktop widths, before Claude implements it.
+- `ui-mockup`: sketch or screenshot to a clickable HTML mockup at phone and desktop widths, before implementation.
 - `video-bug-report`: Teemu's screen recording to a GitHub issue with steps to reproduce.
 
 ## Tests

@@ -17,4 +17,4 @@ description: Review a pull request in this repository against AGENTS.md. Use for
    ````
 
 5. If the change can only be confirmed on a real phone (GPS, camera, install, offline), add the label `needs-phone-test` and list what Teemu should check.
-6. Do not comment on style the surrounding code already uses. Do not approve or merge; Claude merges when your latest review has no open findings.
+6. Do not comment on style the surrounding code already uses. Reviewers do not approve or merge. Follow the merge and release gates in `AGENTS.md`.
