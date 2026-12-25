@@ -164,6 +164,16 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
 .watchList{margin-top:9px;display:grid;gap:5px}
 .watchItem{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;padding:5px 0;border-bottom:1px solid var(--line)}
 .watchItem span{overflow-wrap:anywhere}
+.watchResults{display:grid;gap:6px}.watchResults:not(:empty){margin:4px 0 10px}
+.watchPick{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;min-height:44px;font-size:13px}.watchPick small{color:var(--muted);font-weight:600;text-align:right}
+.marketChips{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}.marketChips::-webkit-scrollbar{display:none}
+.marketChip{flex:none;min-height:36px;padding:6px 12px;border-radius:999px;font-size:12px;background:#0e1216;color:var(--muted)}.marketChip[aria-pressed="true"]{background:var(--panel2);color:var(--text);border-color:#3a4652}
+.listMore{width:100%;margin-top:10px;min-height:44px}
+.cardFound{border-color:var(--accent)}
+.compareList{display:grid;gap:8px;margin-top:8px}
+.compareHead{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.compareHead strong{overflow-wrap:anywhere}.compareHead span{color:var(--muted);font-size:12px;text-align:right;flex:none}
+.compareBar{height:6px;border-radius:3px;background:#0e1216;margin:8px 0;overflow:hidden}.compareBar i{display:block;height:100%;background:#9aa7b4}
+.compareFacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:13px}.compareFacts span{display:block;color:var(--muted);font-size:11px}
 .watchNote{font-size:11px;color:var(--muted);line-height:1.4}
 .insightCardActions{display:flex;justify-content:flex-end;margin-top:7px}
 @media(max-width:480px){#dividendPanel .metricGrid,#rocketPanel .metricGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#dividendPanel .metricBox span,#rocketPanel .metricBox span{font-size:11px;white-space:normal;overflow:visible;text-overflow:unset}#dividendPanel .metricBox strong,#rocketPanel .metricBox strong{font-size:13px}}
@@ -197,7 +207,7 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
 </head>
 <body>
 <header class="top">
-  <div><div class="eyebrow">ALPHA · v2.18.0</div><h1>Osakevahti Alpha</h1></div>
+  <div><div class="eyebrow">ALPHA · v2.19.0</div><h1>Osakevahti Alpha</h1></div>
   <button id="refreshBtn" title="Päivitä">↻</button>
 </header>
 
@@ -261,6 +271,12 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
   <details class="learnHelp"><summary>Mitä suojataso, trailing ja ATR tarkoittavat?</summary><div class="detailsBody"><p><strong>Suojataso</strong> on laskennallinen kurssiraja, jonka lähestymistä sovellus seuraa. Se ei tee myyntitoimeksiantoja.</p><p><strong>Trailing</strong> seuraa aiempaa huippua valitun prosenttiosuuden päässä. Esimerkiksi huipusta 100 € ja trailing 12 % syntyy 88 €:n vertailutaso.</p><p><strong>ATR(14)</strong> kertoo 14 kaupankäyntipäivän keskimääräisen hintavaihtelun osakkeen valuutassa. ATR-suojataso on 20 päivän huippu miinus 2,5 × ATR, joten se ei laske kurssin mukana. Se ei ennusta hinnan suuntaa.</p><p>Arvioitu stop-riski kuvaa nykykurssin ja valitun suojatason välistä altistusta, ei pahinta mahdollista tappiota.</p></div></details>
   <div id="riskSummary" class="riskSummary"></div>
   <div id="risks" class="stack"></div><div id="riskEmpty" class="empty">Lisää ensin osakeomistuksia.</div>
+  <div class="section"><div><div class="eyebrow">OMAT JA SEURATTAVAT</div><h2>Riskivertailu</h2></div></div>
+  <p class="muted introCompact">Eniten heiluva yhtiö on ylimpänä. Vertailukohtana on maailman osakemarkkinaa seuraava ETF. Voit lisätä myös yhtiön, jota et omista.</p>
+  <form class="watchForm" data-watch-form="risk"><input id="riskWatchInput" aria-label="Riskivahtiin lisättävä yhtiö tai pörssitunnus" maxlength="40" autocomplete="off" placeholder="Yhtiön nimi tai tunnus, esim. Nokia"><button type="submit" data-watch-add="risk">Hae ja lisää</button></form>
+  <div id="riskWatchFeedback" class="watchNote" role="status"></div>
+  <div id="riskWatchResults" class="watchResults"></div>
+  <div id="riskCompare" class="compareList"></div>
 </section>
 
 <section id="newsView" class="view">
@@ -279,32 +295,36 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
   </div>
 
   <div id="dividendPanel" class="insightPanel">
-    <div class="section"><div><div class="eyebrow">SUOMI</div><h2>Osinkokoneet</h2></div><button id="insightsBtn">Päivitä</button></div>
-    <p class="muted introCompact">Osinkokoneet pisteyttää tällä hetkellä <strong>10 valittua suomalaisyhtiötä</strong>, ei koko pörssiä. Vertailussa painavat osinkotuotto, maksuvuodet, kurssitrendi ja historiallinen pudotus. Ei ostosuositus.</p>
-    <details class="learnHelp universeManager"><summary>Muokkaa seurattavia yhtiöitä</summary><div class="detailsBody">
-      <p>Voit piilottaa listan yhtiöitä tai lisätä oman seurattavan tunnuksen. Oma lisäys saa samat pisteet kuin listan muut yhtiöt. Käytä pörssipäätettä, esim. .HE = Helsinki ja .ST = Tukholma.</p>
-      <div class="watchForm"><input id="dividendWatchInput" aria-label="Osinkoseurantaan lisättävä pörssitunnus" maxlength="20" placeholder="Esim. FSKRS.HE"><button type="button" data-watch-add="dividends">Lisää</button></div>
-      <div id="dividendWatchFeedback" class="watchNote" role="status"></div>
+    <div class="section"><div><div class="eyebrow">POHJOISMAAT</div><h2>Osinkokoneet</h2></div><button id="insightsBtn">Päivitä</button></div>
+    <p class="muted introCompact"><span id="dividendScope">Parhaat pisteet saaneet osinkoyhtiöt.</span> Vertailussa painavat osinkotuotto, maksuvuodet, kurssitrendi ja historiallinen pudotus. Ei ostosuositus.</p>
+    <form class="watchForm" data-watch-form="dividends"><input id="dividendWatchInput" aria-label="Osinkoseurantaan lisättävä yhtiö tai pörssitunnus" maxlength="40" autocomplete="off" placeholder="Yhtiön nimi tai tunnus, esim. Elisa"><button type="submit" data-watch-add="dividends">Hae ja lisää</button></form>
+    <div id="dividendWatchFeedback" class="watchNote" role="status"></div>
+    <div id="dividendWatchResults" class="watchResults"></div>
+    <details class="learnHelp universeManager"><summary>Omat lisäykset ja piilotetut</summary><div class="detailsBody">
       <div id="dividendWatchList" class="watchList"></div>
     </div></details>
     <details class="learnHelp"><summary>Selitä Osinkokoneiden luvut</summary><div class="detailsBody"><p><strong>TTM</strong> tarkoittaa viimeisiä 12 kuukautta. <strong>Osinkotuotto</strong> vertaa viimeisen 365 päivän aikana maksettuja osinkoja käytettyyn kurssiin. Tuleva osinko voi muuttua.</p><p><strong>Osinkovuosia</strong> kertoo, monenako viidestä tarkastellusta kalenterivuodesta osinkoa maksettiin.</p><p><strong>12 kk</strong> kuvaa osakekurssin muutosta, ei osingot sisältävää kokonaistuottoa.</p><p><strong>Max pudotus</strong> kertoo suurimman historiallisen huipusta pohjaan -laskun tarkastelujaksolla. Ei tulevan tappion ylärajaa.</p><p><strong>Pisteet</strong> ovat säännöillä laskettu seulontaluku, eivät nousutodennäköisyys tai arvio osingon kestävyydestä. Lista koskee ennalta valittuja yhtiöitä.</p></div></details>
     <div id="dividendUpdated" class="insightUpdated"></div>
+    <div id="dividendMarkets" class="marketChips" role="group" aria-label="Rajaa osinkolista markkinan mukaan"></div>
     <div id="dividendList" class="stack"></div>
+    <button type="button" id="dividendMore" class="listMore hidden" data-list-more="dividends">Näytä lisää</button>
     <div id="dividendEmpty" class="empty">Osinkodata ei ole vielä saatavilla.</div>
   </div>
 
   <div id="rocketPanel" class="insightPanel">
     <div class="section"><div><div class="eyebrow">GLOBAL MOMENTUM</div><h2>Rocket Radar</h2></div></div>
-    <p class="muted introCompact">Rocket Radar pisteyttää tällä hetkellä <strong>30 valittua kansainvälistä yhtiötä</strong>, ei koko markkinaa. Mittareita ovat kurssitrendi, osakevaihto ja heilunta; pisteet eivät ole nousun todennäköisyys.</p>
-    <details class="learnHelp universeManager"><summary>Muokkaa seurattavia yhtiöitä</summary><div class="detailsBody">
-      <p>Voit piilottaa listan yhtiöitä tai lisätä oman seurattavan tunnuksen. Oma lisäys saa samat pisteet kuin listan muut yhtiöt. Käytä pörssipäätettä, esim. .HE = Helsinki ja .ST = Tukholma.</p>
-      <div class="watchForm"><input id="rocketWatchInput" aria-label="Rocket Radariin lisättävä pörssitunnus" maxlength="20" placeholder="Esim. TSLA"><button type="button" data-watch-add="rockets">Lisää</button></div>
-      <div id="rocketWatchFeedback" class="watchNote" role="status"></div>
+    <p class="muted introCompact"><span id="rocketScope">Vahvimmassa nousussa olevat yhtiöt.</span> Mittareita ovat kurssitrendi, osakevaihto ja heilunta; pisteet eivät ole nousun todennäköisyys.</p>
+    <form class="watchForm" data-watch-form="rockets"><input id="rocketWatchInput" aria-label="Rocket Radariin lisättävä yhtiö tai pörssitunnus" maxlength="40" autocomplete="off" placeholder="Yhtiön nimi tai tunnus, esim. Tesla"><button type="submit" data-watch-add="rockets">Hae ja lisää</button></form>
+    <div id="rocketWatchFeedback" class="watchNote" role="status"></div>
+    <div id="rocketWatchResults" class="watchResults"></div>
+    <details class="learnHelp universeManager"><summary>Omat lisäykset ja piilotetut</summary><div class="detailsBody">
       <div id="rocketWatchList" class="watchList"></div>
     </div></details>
     <details class="learnHelp"><summary>Selitä Rocket Radarin luvut</summary><div class="detailsBody"><p><strong>1/3/6 kk</strong> ovat osakekurssin historiallisia muutoksia eri ajanjaksoilla.</p><p><strong>Volyymi 1,6×</strong> tarkoittaa, että viimeisten viiden kaupankäyntipäivän keskimääräinen vaihto oli 1,6-kertainen edeltäviin 20 päivään nähden.</p><p><strong>Volatiliteetti</strong> mittaa päivittäisten prosenttimuutosten hajontaa noin 20 kaupankäyntipäivältä. Se kuvaa mennyttä heiluntaa, ei ennusta tulevia päiviä.</p><p><strong>52 viikon huippu</strong> on vertailu aiemman noin vuoden korkeimpaan kurssiin.</p><p><strong>Radar-pisteet</strong> järjestävät ennalta valittuja osakkeita kurssitrendin, vaihdon ja heilunnan perusteella. Pisteet eivät ole nousun todennäköisyys.</p></div></details>
     <div id="rocketUpdated" class="insightUpdated"></div>
+    <div id="rocketMarkets" class="marketChips" role="group" aria-label="Rajaa Radar-lista markkinan mukaan"></div>
     <div id="rocketList" class="stack"></div>
+    <button type="button" id="rocketMore" class="listMore hidden" data-list-more="rockets">Näytä lisää</button>
     <div id="rocketEmpty" class="empty">Rocket Radar -data ei ole vielä saatavilla.</div>
   </div>
 </section>
@@ -429,7 +449,7 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
     <summary>Huolto</summary>
     <div class="detailsBody">
       <button id="resetBtn" class="danger">Tyhjennä kaikki paikallinen data</button>
-      <p class="muted small" style="margin:12px 0 0">Osakevahti Alpha · v2.18.0 · pikanäkymä näyttää aina viimeisimmän kurssin, myös markkinoiden ollessa kiinni. Tarkemmat luvut voi avata erikseen.</p>
+      <p class="muted small" style="margin:12px 0 0">Osakevahti Alpha · v2.19.0 · pikanäkymä näyttää aina viimeisimmän kurssin, myös markkinoiden ollessa kiinni. Tarkemmat luvut voi avata erikseen.</p>
     </div>
   </details>
 </section>
@@ -2314,8 +2334,8 @@ const METRIC_GLOSSARY={
  years:["Osinkovuosia","Monenako viimeisestä viidestä kalenterivuodesta osinkoa on kirjautunut lähdetietoihin. Se ei takaa tulevia maksuja."],
  ret12:["12 kk kurssimuutos","Osakekurssin muutos noin 252 kaupankäyntipäivän aikana. Osingot eivät sisälly tähän kurssimuutokseen."],
  drawdown:["Max pudotus","Suurin havaittu kurssilasku aiemmasta huipusta sitä seuranneeseen pohjaan noin 252 kaupankäyntipäivän aikana. Ei tulevien tappioiden yläraja."],
- dividendScore:["Osinkokoneen pisteet","Sääntöpohjainen 0–100 pisteytys valituista yhtiöistä: osinkotuotto, maksuvuodet, kurssikehitys ja historiallinen pudotus. Ei mittaa kassavirran perusteella osingon kestävyyttä."],
- radarScore:["Rocket Radarin pisteet","Valittujen yhtiöiden vertailupisteet eivät ole nousun todennäköisyys tai osto-ohje."],
+ dividendScore:["Osinkokoneen pisteet","Sääntöpohjainen 0–100 pisteytys haun yhtiöistä: osinkotuotto, maksuvuodet, kurssikehitys ja historiallinen pudotus. Ei mittaa kassavirran perusteella osingon kestävyyttä."],
+ radarScore:["Rocket Radarin pisteet","Haun yhtiöiden vertailupisteet eivät ole nousun todennäköisyys tai osto-ohje."],
  momentum:["1/3/6 kk kurssimuutos","Kurssin historiallinen muutos valitulla ajanjaksolla. Menneestä kehityksestä ei voi suoraan ennustaa tulevaa."],
  volume:["Volyymikerroin","Viiden kaupankäyntipäivän keskimääräinen vaihto suhteessa aiempiin 20 päivään. Esimerkiksi 1,6× tarkoittaa 60 % vilkkaampaa kaupankäyntiä."],
  volatility:["Volatiliteetti","Päivittäisten prosentuaalisten kurssimuutosten historiallinen hajonta noin 20 kaupankäyntipäivän aikana. Ei tulevan heilunnan ennuste."]
@@ -2328,7 +2348,7 @@ function tickerCode(x){const t=String(x??"").trim().toUpperCase();return /^[A-Z0
 function loadWatch(){
  let raw={};try{raw=JSON.parse(localStorage.getItem(WATCH_KEY)||"{}")||{}}catch{}
  const out={};
- for(const k of ["dividends","rockets"]){
+ for(const k of ["dividends","rockets","risk"]){
   const v=raw[k]||{};
   out[k]={hidden:Array.isArray(v.hidden)?[...new Set(v.hidden.map(tickerCode).filter(Boolean))].slice(0,100):[],
     added:Array.isArray(v.added)?[...new Set(v.added.map(tickerCode).filter(Boolean))].slice(0,30):[]};
@@ -2336,9 +2356,11 @@ function loadWatch(){
  return out;
 }
 let watchPrefs=loadWatch();
-function watchUniverse(k){return k==="dividends"?(insights?.dividends||[]):(insights?.rockets||[])}
+function watchUniverse(k){return k==="risk"?[]:[...(insights?.[k]||[]),...(insights?.[k+"_more"]||[])]}
+const watchId=k=>({dividends:"dividend",rockets:"rocket",risk:"risk"})[k];
+const heldListings=()=>new Set(state.holdings.map(instrumentListing).filter(Boolean));
 function renderWatch(k){
- const el=$(k==="dividends"?"dividendWatchList":"rocketWatchList");if(!el)return;
+ const el=$(watchId(k)+"WatchList");if(!el)return;
  const known=new Set(watchUniverse(k).map(x=>tickerCode(x.ticker)));
  const add=watchPrefs[k].added.filter(x=>!known.has(x));
  const hidden=watchPrefs[k].hidden.filter(x=>known.has(x));
@@ -2350,7 +2372,7 @@ function renderWatch(k){
  el.innerHTML=html;
 }
 function editWatch(k,action,x){
- if(!["dividends","rockets"].includes(k))return false;
+ if(!["dividends","rockets","risk"].includes(k))return false;
  const t=tickerCode(x);if(!t)return false;
  const pref=watchPrefs[k],known=watchUniverse(k).some(y=>tickerCode(y.ticker)===t);
  if(action==="add"){
@@ -2363,61 +2385,168 @@ function editWatch(k,action,x){
  else return false;
  try{localStorage.setItem(WATCH_KEY,JSON.stringify(watchPrefs))}catch{return false}
  renderInsights();
- if(action==="add")loadInstruments(false).then(()=>{
-  const q=instrumentClient?.peek(t)?.quote;
-  // Do not overwrite feedback about a later addition.
-  const note=$(k==="dividends"?"dividendWatchFeedback":"rocketWatchFeedback");
-  if(q&&note.dataset.ticker===t)note.textContent=["ok","stale"].includes(q.status)?t+" lisätty listalle.":t+": "+instrumentProblem(q)+".";
-  renderInsights();
- }).catch(()=>{});
  return true;
 }
+// Helsinki first, then the main US and Nordic exchanges: the same company trades in many places.
+function companyMarketRank(c){
+ const x=String(c.exchange||"").toUpperCase();
+ return x==="HEL"?0:["NMS","NYQ","NGM","NCM","ASE"].includes(x)?1:["STO","CPH","OSL"].includes(x)?2:["GER","PAR","AMS"].includes(x)?3:4;
+}
+async function searchCompanies(text){
+ const url=new URL(MARKET_WORKER_URL+"/resolve");url.searchParams.set("q",text);
+ const res=await fetch(url,{credentials:"omit",cache:"no-store",headers:{Accept:"application/json"},signal:AbortSignal.timeout(10000)});
+ if(!res.ok)throw new Error("Haku HTTP "+res.status);
+ const list=(await res.json()).candidates;
+ return (Array.isArray(list)?list:[]).filter(c=>tickerCode(c.symbol)&&["EQUITY","ETF"].includes(String(c.quote_type||"").toUpperCase()))
+  .map((c,i)=>({c,i})).sort((a,b)=>companyMarketRank(a.c)-companyMarketRank(b.c)||a.i-b.i).map(x=>x.c);
+}
+async function findCompany(k,text){
+ const note=$(watchId(k)+"WatchFeedback"),box=$(watchId(k)+"WatchResults"),q=String(text||"").trim(),t=tickerCode(q);
+ box.innerHTML="";
+ if(!/^[\p{L}\p{N}][\p{L}\p{N} .&'-]{0,39}$/u.test(q)){note.textContent="Anna pörssitunnus tai yhtiön nimi, esimerkiksi FSKRS.HE tai Elisa.";return}
+ const listed=x=>x&&(watchPrefs[k].added.includes(x)||watchUniverse(k).some(y=>tickerCode(y.ticker)===x));
+ if(listed(t))return addCompany(k,t);
+ const run=note.dataset.run=String(Date.now()+Math.random());
+ note.textContent="Haetaan: "+q+"…";
+ let found=[];
+ try{found=await searchCompanies(q)}
+ catch(err){if(note.dataset.run!==run)return;if(!t){note.textContent="Haku ei onnistunut: "+String(err?.message||err)+". Yritä hetken päästä uudelleen.";return}}
+ if(note.dataset.run!==run)return;
+ const exact=found.find(c=>tickerCode(c.symbol)===t);
+ if(exact||(!found.length&&t))return addCompany(k,t);
+ if(!found.length){note.textContent="Yhtiötä \""+q+"\" ei löytynyt. Kokeile koko nimeä tai pörssitunnusta.";return}
+ note.textContent="Valitse oikea yhtiö:";
+ box.innerHTML=found.slice(0,6).map(c=>'<button type="button" class="watchPick" data-watch-pick="'+esc(tickerCode(c.symbol))+'" data-watch-kind="'+k+'"><span>'+
+  esc(c.longname||c.shortname||c.symbol)+'</span><small>'+esc(c.symbol)+'<br>'+esc(c.full_exchange_name||c.exchange_display||c.exchange||"")+'</small></button>').join("");
+}
+async function addCompany(k,t){
+ const note=$(watchId(k)+"WatchFeedback"),input=$(watchId(k)+"WatchInput"),run=note.dataset.run=String(Date.now()+Math.random());
+ $(watchId(k)+"WatchResults").innerHTML="";
+ const inList=()=>watchUniverse(k).some(x=>tickerCode(x.ticker)===t),before=inList()||watchPrefs[k].added.includes(t)||(k==="risk"&&heldListings().has(t));
+ if(!before){
+  note.textContent="Haetaan tunnuksen "+t+" tietoja…";
+  const q=(await (await instrumentClientReady)?.lookup(t))?.quote;
+  if(note.dataset.run!==run)return;
+  // A wrong ticker is not saved; a temporary failure is, because the next refresh retries it.
+  if(q?.reason==="unknown-symbol"||q?.reason==="unsupported-instrument-type"||q?.reason==="unsupported-currency"){note.textContent=t+": "+instrumentProblem(q)+".";return}
+ }
+ if(!(k==="risk"&&before)&&!editWatch(k,"add",t)){note.textContent="Lisäys ei onnistunut tai lista on täynnä.";return}
+ input.value="";
+ if(k!=="risk"){insightView[k].market="";const x=insightRows(k).find(y=>tickerCode(y.ticker)===t);if(x&&!x.own)insightView[k].limit=Math.max(insightView[k].limit,x.place)}
+ renderInsights();
+ const card=[...$(k==="risk"?"riskCompare":watchId(k)+"List").children].find(x=>x.dataset.ticker===t);
+ const name=card?.dataset.name||t,place=n(card?.dataset.rank)?" sijalla "+card.dataset.rank:"",below=card?.dataset.rank==="–"?" Pisteet eivät riitä haun "+SCAN_PLACES+" parhaan joukkoon.":"";
+ note.textContent=name+(before?" on jo listalla"+place+".":" lisätty listalle"+place+".")+(card?.dataset.pending?" "+card.dataset.pending:below);
+ if(card){card.classList.add("cardFound");card.scrollIntoView({block:"center"})}
+}
+document.addEventListener("submit",e=>{
+ const k=e.target.dataset?.watchForm;if(!k)return;
+ e.preventDefault();findCompany(k,$(watchId(k)+"WatchInput").value);
+});
 document.addEventListener("click",e=>{
  const help=e.target.closest("[data-metric-help]");
  if(help){const data=METRIC_GLOSSARY[help.dataset.metricHelp];if(data){
   $("metricHelpTitle").textContent=data[0];$("metricHelpBody").textContent=data[1];$("metricHelpDlg").showModal();
  }return}
- const add=e.target.closest("[data-watch-add]");
- if(add){
-  const k=add.dataset.watchAdd,input=$(k==="dividends"?"dividendWatchInput":"rocketWatchInput"),note=$(k==="dividends"?"dividendWatchFeedback":"rocketWatchFeedback"),t=tickerCode(input?.value);
-  if(!t){note.textContent="Anna pörssitunnus, esimerkiksi FSKRS.HE.";return}
-  if(!editWatch(k,"add",t)){note.textContent="Lisäys ei onnistunut tai lista on täynnä.";return}
-  input.value="";note.dataset.ticker=t;note.textContent="Haetaan tunnuksen "+t+" tietoja…";return
+ const pick=e.target.closest("[data-watch-pick]");
+ if(pick)return void addCompany(pick.dataset.watchKind,pick.dataset.watchPick);
+ const again=e.target.closest("[data-watch-search]");
+ if(again){
+  const k=again.dataset.watchKind,t=again.dataset.watchSearch;editWatch(k,"remove",t);
+  $(watchId(k)+"WatchInput").scrollIntoView({block:"center"});return void findCompany(k,t);
  }
+ const chip=e.target.closest("[data-market-chip]");
+ if(chip){insightView[chip.dataset.watchKind]={market:chip.dataset.marketChip,limit:INSIGHT_PAGE};renderInsights();return}
+ const more=e.target.closest("[data-list-more]");
+ if(more){insightView[more.dataset.listMore].limit+=INSIGHT_PAGE;renderInsights();return}
  const action=e.target.closest("[data-watch-action]");
  if(action)editWatch(action.dataset.watchKind,action.dataset.watchAction,action.dataset.watchTicker);
 });
 
+// The scan publishes its 75 best companies, so a place below that is not known.
+const SCAN_PLACES=75,INSIGHT_PAGE=15,insightView={dividends:{market:"",limit:INSIGHT_PAGE},rockets:{market:"",limit:INSIGHT_PAGE}};
+// The scanned companies and the user's own additions in one ranking.
+function insightRows(kind){
+  const base=watchUniverse(kind),known=new Set(base.map(x=>tickerCode(x.ticker)));
+  const own=watchPrefs[kind].added.filter(t=>!known.has(t)).map(t=>{
+    const d=instrumentClient?.peek(t),a=d?.[kind==="dividends"?"dividends":"radar"];
+    return {own:true,ticker:t,name:d?.name||t,market:d?.quote?.value?.exchange||"",unknown:a?.reason==="unknown-symbol",
+      ...(a?.status==="ok"?a:{pending:d?"Pisteitä ei voi laskea: "+instrumentProblem(a)+".":"Haetaan tietoja…"})};
+  });
+  return [...base.filter(x=>!watchPrefs[kind].hidden.includes(tickerCode(x.ticker))),...own]
+    .filter(x=>!insightView[kind].market||x.market===insightView[kind].market)
+    .sort((a,b)=>(a.pending?1:0)-(b.pending?1:0)||n(b.score)-n(a.score)).map((x,i)=>({...x,place:i+1,rank:i<SCAN_PLACES?i+1:"–"}));
+}
+// Comparison of owned and followed shares by their typical daily range.
+const RISK_BENCHMARK="EUNL.DE";
+function riskCompareRows(){
+  const held=heldListings();
+  const row=t=>{
+    const d=instrumentClient?.peek(t),price=d?.quote?.value?.price,atr=d?.risk?.status==="ok"?d.risk.atr14:null;
+    const base={ticker:t,name:t===RISK_BENCHMARK?"Maailman osakemarkkina":d?.name||t,held:held.has(t)};
+    if(!validPositive(price)||!validPositive(atr))return {...base,unknown:d?.quote?.reason==="unknown-symbol",pending:d?"Vertailua ei voi laskea: "+instrumentProblem(validPositive(price)?d.risk:d.quote)+".":"Haetaan tietoja…"};
+    const level=Math.max(n(d.risk.high20),price)-2.5*atr;
+    return {...base,range:atr/price*100,toLevel:(price-level)/price*100,
+      fromHigh:d.radar?.status==="ok"?d.radar.distance_high:null,m3:d.radar?.status==="ok"?d.radar.m3:null};
+  };
+  const rows=[...new Set([...held,...watchPrefs.risk.added])].map(row).sort((a,b)=>(a.pending?1:0)-(b.pending?1:0)||n(b.range)-n(a.range));
+  const benchmark=row(RISK_BENCHMARK);
+  return {rows,benchmark:benchmark.pending?null:benchmark};
+}
+function renderRiskCompare(){
+  const box=$("riskCompare");if(!box)return;
+  const {rows,benchmark}=riskCompareRows(),top=Math.max(...rows.map(x=>n(x.range)),n(benchmark?.range),.01);
+  const fact=(label,v,red)=>`<div><span>${label}</span><strong class="${red?"neg":""}">${v==null?"—":pct(v)}</strong></div>`;
+  box.innerHTML=[...rows.map((x,i)=>({...x,rank:i+1})),...(rows.length&&benchmark?[{...benchmark,market:true}]:[])].map(x=>{
+    const badge=x.market?' <span class="newsBadge">VERTAILU</span>':x.held?' <span class="newsBadge">SALKUSSA</span>':' <span class="newsBadge">SEURANNASSA</span>';
+    const remove=x.market||!watchPrefs.risk.added.includes(x.ticker)?"":'<div class="insightCardActions">'+(x.unknown?`<button type="button" class="watchAction" data-watch-search="${esc(x.ticker)}" data-watch-kind="risk">Etsi nimellä</button> `:"")+
+      `<button type="button" class="watchAction" data-watch-action="remove" data-watch-kind="risk" data-watch-ticker="${esc(x.ticker)}">Poista seurannasta</button></div>`;
+    const head=`<div class="card" data-ticker="${esc(x.ticker)}" data-name="${esc(x.name)}" ${x.pending?`data-pending="${esc(x.pending)}"`:x.rank?`data-rank="${x.rank}"`:""}>`;
+    if(x.pending)return head+`<div class="compareHead"><strong>${esc(x.name)}${badge}</strong></div><div class="insightReason">${esc(x.pending)}</div>${remove}</div>`;
+    const ratio=benchmark&&!x.market?` · ${(x.range/benchmark.range).toFixed(1).replace(".",",")}× markkina`:"";
+    return head+`<div class="compareHead"><strong>${x.rank?x.rank+". ":""}${esc(x.name)}${badge}</strong><span>${x.range.toFixed(1).replace(".",",")} % päivässä${ratio}</span></div>
+      <div class="compareBar"><i style="width:${Math.max(2,x.range/top*100).toFixed(0)}%"></i></div>
+      <div class="compareFacts">${fact("ATR-tasoon",-x.toLevel,x.toLevel<=0)}${fact("Vuoden huipusta",x.fromHigh)}${fact("3 kk",x.m3)}</div>${remove}</div>`;
+  }).join("");
+}
+function renderMarketChips(kind){
+  const all=watchUniverse(kind),markets=[...new Set(all.map(x=>x.market).filter(Boolean))].sort((a,b)=>(b==="Suomi")-(a==="Suomi")||a.localeCompare(b,"fi"));
+  $(watchId(kind)+"Markets").innerHTML=markets.length<2?"":["",...markets].map(m=>
+    `<button type="button" class="marketChip" data-market-chip="${esc(m)}" data-watch-kind="${kind}" aria-pressed="${insightView[kind].market===m}">${esc(m||"Kaikki")}</button>`).join("");
+}
 function renderInsights(){
+  renderRiskCompare();
   const divList=$("dividendList"),rocketList=$("rocketList");
   if(!divList||!rocketList) return;
   divList.innerHTML="";rocketList.innerHTML="";
-  const withOwn=(kind,part)=>{
-    const base=watchUniverse(kind),known=new Set(base.map(x=>tickerCode(x.ticker)));
-    const own=watchPrefs[kind].added.filter(t=>!known.has(t)).map(t=>{
-      const d=instrumentClient?.peek(t),a=d?.[part];
-      return {own:true,ticker:t,name:d?.name||t,market:d?.quote?.value?.exchange||"",
-        ...(a?.status==="ok"?a:{pending:d?"Pisteitä ei voi laskea: "+instrumentProblem(a)+".":"Haetaan tietoja…"})};
-    });
-    return [...base.filter(x=>!watchPrefs[kind].hidden.includes(tickerCode(x.ticker))),...own]
-      .sort((a,b)=>(a.pending?1:0)-(b.pending?1:0)||n(b.score)-n(a.score));
+  const visible=kind=>{
+    const rows=insightRows(kind),limit=insightView[kind].limit;
+    $(watchId(kind)+"More").classList.toggle("hidden",rows.filter(x=>!x.own).length<=limit);
+    renderMarketChips(kind);
+    return rows.filter(x=>x.own||x.place<=limit);
   };
-  const dividends=withOwn("dividends","dividends"),rockets=withOwn("rockets","radar");
-  const ownBadge=x=>x.own?' <span class="newsBadge">OMA</span>':"";
-  const cardAction=(x,kind)=>`<div class="insightCardActions"><button type="button" class="watchAction" data-watch-action="${x.own?"remove":"hide"}" data-watch-kind="${kind}" data-watch-ticker="${esc(x.ticker)}">${x.own?"Poista omista":"Piilota listalta"}</button></div>`;
+  const dividends=visible("dividends"),rockets=visible("rockets"),held=heldListings();
+  const isNew=x=>Date.now()-Date.parse(x.listed_since)<7*86400000;
+  const ownBadge=x=>(x.own?' <span class="newsBadge">OMA</span>':"")+(held.has(tickerCode(x.ticker))?' <span class="newsBadge">SALKUSSA</span>':"")+(isNew(x)?' <span class="newsBadge">UUSI</span>':"");
+  const cardAction=(x,kind)=>`<div class="insightCardActions"><button type="button" class="watchAction" data-watch-action="${x.own?"remove":"hide"}" data-watch-kind="${kind}" data-watch-ticker="${esc(x.ticker)}">${x.own?"Poista omista":"Piilota listalta"}</button>${x.unknown?` <button type="button" class="watchAction" data-watch-search="${esc(x.ticker)}" data-watch-kind="${kind}">Etsi nimellä</button>`:""}</div>`;
   const pendingCard=(x,kind)=>`<div class="insightTitle">${esc(x.name)}${ownBadge(x)}</div><div class="name">${esc(x.ticker)}</div><div class="insightReason">${esc(x.pending)}</div>${cardAction(x,kind)}`;
   renderWatch("dividends");renderWatch("rockets");
   $("dividendEmpty").classList.toggle("hidden",dividends.length>0);
   $("rocketEmpty").classList.toggle("hidden",rockets.length>0);
   const updated=insights?.generated_at?ago(Date.parse(insights.generated_at)):"";
-  $("dividendUpdated").textContent=updated?`Analyysi päivitetty ${updated}.`:"";
-  $("rocketUpdated").textContent=updated?`Analyysi päivitetty ${updated} · seulottu ${insights?.rocket_universe_count||0} yhtiötä.`:"";
+  $("dividendUpdated").textContent=$("rocketUpdated").textContent=updated?`Haku tehty ${updated}.`:"";
+  // Feeds made before the market scan have no market list and cover a fixed set of companies.
+  const scope=(id,count,markets,best)=>{if(count)$(id).textContent=markets?.length
+    ?`Haku vertaa ${count.toLocaleString("fi-FI")} yhtiötä (${markets.join(", ")}) ja nostaa listalle ${best}.`
+    :`Lista vertaa ${count} valittua yhtiötä, ei koko markkinaa.`};
+  scope("dividendScope",insights?.dividend_universe_count,insights?.dividend_markets,"parhaat pisteet saaneet");
+  scope("rocketScope",insights?.rocket_universe_count,insights?.rocket_markets,"vahvimmassa nousussa olevat");
 
-  dividends.forEach((x,i)=>{
-    const d=document.createElement("div");d.className="card";d.dataset.ticker=x.ticker;
+  dividends.forEach(x=>{
+    const d=document.createElement("div");d.className="card";Object.assign(d.dataset,{ticker:x.ticker,name:x.name},x.pending?{pending:x.pending}:{rank:x.rank});
     if(x.pending){d.innerHTML=pendingCard(x,"dividends");divList.appendChild(d);return}
     if(x.own)x.reason=`TTM-osinko ${n(x.yield_pct).toFixed(1)} %, osinkoa ${x.dividend_years}/5 viime vuodesta, 12 kk ${pct(x.return_12m)}.`;
-    d.innerHTML=`<div class="insightHead"><div><div class="insightTitle"><span class="rank">${i+1}</span>${esc(x.name)}${ownBadge(x)}</div><div class="name">${esc(x.ticker)} · ${esc(x.label||"")}</div></div><div class="score ${scoreClass(x.score)}">${metricHelpHtml("dividendScore","Pisteet")}<br>${Math.round(n(x.score))}</div></div>
+    d.innerHTML=`<div class="insightHead"><div><div class="insightTitle"><span class="rank">${x.rank}</span>${esc(x.name)}${ownBadge(x)}</div><div class="name">${esc([x.ticker,x.market,x.label].filter(Boolean).join(" · "))}</div></div><div class="score ${scoreClass(x.score)}">${metricHelpHtml("dividendScore","Pisteet")}<br>${Math.round(n(x.score))}</div></div>
       <div class="metricGrid">
         <div class="metricBox"><span>${metricHelpHtml("yield","Osinkotuotto")}</span><strong>${n(x.yield_pct).toFixed(1)} %</strong></div>
         <div class="metricBox"><span>${metricHelpHtml("years","Osinkovuosia")}</span><strong>${n(x.dividend_years)}/5</strong></div>
@@ -2428,11 +2557,11 @@ function renderInsights(){
     divList.appendChild(d);
   });
 
-  rockets.forEach((x,i)=>{
-    const d=document.createElement("div");d.className="card";d.dataset.ticker=x.ticker;
+  rockets.forEach(x=>{
+    const d=document.createElement("div");d.className="card";Object.assign(d.dataset,{ticker:x.ticker,name:x.name},x.pending?{pending:x.pending}:{rank:x.rank});
     if(x.pending){d.innerHTML=pendingCard(x,"rockets");rocketList.appendChild(d);return}
     if(x.own)x.reason=`52v huippuun ${n(x.distance_high).toFixed(1)} %, 20 pv volatiliteetti ${n(x.volatility).toFixed(1)} %, volyymi ${n(x.volume_ratio).toFixed(1)}×.`;
-    d.innerHTML=`<div class="insightHead"><div><div class="insightTitle"><span class="rank">${i+1}</span>${esc(x.name)}${ownBadge(x)}</div><div class="name">${esc(x.ticker)} · ${esc(x.market||"")}</div></div><div class="score ${scoreClass(x.score)}">${metricHelpHtml("radarScore","Pisteet")}<br>${Math.round(n(x.score))}</div></div>
+    d.innerHTML=`<div class="insightHead"><div><div class="insightTitle"><span class="rank">${x.rank}</span>${esc(x.name)}${ownBadge(x)}</div><div class="name">${esc(x.ticker)} · ${esc(x.market||"")}</div></div><div class="score ${scoreClass(x.score)}">${metricHelpHtml("radarScore","Pisteet")}<br>${Math.round(n(x.score))}</div></div>
       <div class="metricGrid">
         <div class="metricBox"><span>${metricHelpHtml("momentum","1 kk")}</span><strong class="${n(x.m1)>=0?"pos":"neg"}">${pct(x.m1)}</strong></div>
         <div class="metricBox"><span>${metricHelpHtml("momentum","3 kk")}</span><strong class="${n(x.m3)>=0?"pos":"neg"}">${pct(x.m3)}</strong></div>
@@ -2838,7 +2967,7 @@ async function loadInstruments(force=false){
   const client=await instrumentClientReady;
   if(!client)return;
   const held=state.holdings.map(instrumentListing);
-  const symbols=[...new Set([...held,...watchPrefs.dividends.added,...watchPrefs.rockets.added].filter(Boolean))];
+  const symbols=[...new Set([...held,...watchPrefs.dividends.added,...watchPrefs.rockets.added,...watchPrefs.risk.added,RISK_BENCHMARK].filter(Boolean))];
   await Promise.all(symbols.map(symbol=>client.lookup(symbol,{force})));
 }
 function applyInstrumentRisk(h,instrument){

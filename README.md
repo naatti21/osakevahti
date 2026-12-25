@@ -20,7 +20,8 @@ jos `worker/` muuttui, kurssipalvelun, jota molemmat kanavat käyttävät.
 - **Osakkeet ja ETF:t:** Cloudflare Workerin `GET /instrument?symbol=KNEBV.HE` palauttaa yhden listauksen kurssin,
   ATR(14):n, 20 päivän huipun ja pohjan, Rocket Radar- ja osinkopisteet sekä uutiset (lähde Yahoo Finance).
   Palveluun lähtee vain tunnus. Käyttäjä ei tarvitse API-avainta.
-- **Yhteiset syötteet** (GitHub Pages): markkinakonteksti, osinko- ja Radar-listat sekä rahastojen NAV-arvot.
+- **Yhteiset syötteet** (GitHub Pages): markkinakonteksti, rahastojen NAV-arvot sekä Osinkokoneet- ja Rocket Radar
+  -listat, jotka haetaan koko markkinasta (Pohjoismaat, Radarissa myös USA, Amsterdam, Pariisi ja Saksa).
 - **Valuutat:** Frankfurter. Jos kurssia ei saada, viimeisin onnistunut säilyy ja luku merkitään arvioksi.
 - **Käsin syötetty kurssi** on voimassa, kunnes markkinadatasta saadaan sitä uudempi kauppa.
 
