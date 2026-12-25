@@ -1,0 +1,28 @@
+name: Market scan check
+
+# Runs the real scan on GitHub's network without publishing anything.
+on:
+  pull_request:
+    paths:
+      - "scripts/build-insights.mjs"
+      - "worker/instrument-data.mjs"
+      - "tests/build-insights.test.mjs"
+      - ".github/workflows/market-scan-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - run: node --test tests/build-insights.test.mjs tests/instrument-worker.test.mjs
+      - run: node scripts/build-insights.mjs insights.json --force --strict
+      - uses: actions/upload-artifact@v4
+        with:
+          name: insights
+          path: insights.json
+          retention-days: 7
