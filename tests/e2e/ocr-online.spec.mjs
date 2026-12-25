@@ -136,9 +136,12 @@ test('@ocr-stress @ocr-online PR7 real CDN image → browser OCR → import → 
     // PR #7 migrates the persisted account schema on reload by materializing
     // legacyAccount and nordnetSymbol. Whitelist only those two derived fields:
     // do not relax quantity, price, original account, source ISIN/MIC or IDs.
+    // The price refresh that follows an import may also record its outcome in
+    // quoteHealth and fxRateStatus before or after the reload.
     expect(observations.afterReload).toHaveLength(1);
+    const withoutRefreshStatus = ({ quoteHealth, fxRateStatus, ...holding }) => holding;
     const { nordnetSymbol, legacyAccount, ...persisted } = observations.afterReload[0];
-    expect(persisted).toEqual(observations.beforeReload[0]);
+    expect(withoutRefreshStatus(persisted)).toEqual(withoutRefreshStatus(observations.beforeReload[0]));
     expect(legacyAccount).toBe(observations.beforeReload[0].account);
     expect(nordnetSymbol).toBe(observations.afterReload[0].instrument.dataKey);
     expect(observations.externalResponses.length,
