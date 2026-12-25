@@ -42,6 +42,12 @@ test('a company that enters the list later carries its own date',()=>{
   assert.deepEqual(rows.map(x=>[x.ticker,x.listed_since]),[['C',now.toISOString()],['B',old],['A',null]]);
 });
 
+test('home market companies stay available for the market filter below the general cut',()=>{
+  const rows=[...Array.from({length:200},(_,i)=>({ticker:'S'+i,market:'Ruotsi',score:50})),{ticker:'F.HE',market:'Suomi',score:1}];
+  const kept=rank(rows,null,new Date());
+  assert.equal(kept.length,76);assert.equal(kept.at(-1).ticker,'F.HE');
+});
+
 test('an empty market or mostly failing histories stop the scan instead of publishing a thin list',async()=>{
   await assert.rejects(buildInsights({yahoo:market({list:async()=>[]}),log:()=>{}}),/Empty list/);
   await assert.rejects(buildInsights({yahoo:market({listing:async()=>{throw new Error('HTTP 429')}}),log:()=>{}}),/could be scored/);

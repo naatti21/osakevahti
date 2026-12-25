@@ -103,7 +103,8 @@ export function rocketRow(q, data) {
 export function rank(rows, previousRows, now) {
   const before = new Map((previousRows || []).map((x) => [x.ticker, x.listed_since ?? null]));
   const since = (ticker) => (!previousRows ? null : before.has(ticker) ? before.get(ticker) : now.toISOString());
-  return rows.filter(Boolean).sort((a, b) => b.score - a.score).slice(0, LIST_SIZE + MORE_SIZE)
+  return rows.filter(Boolean).sort((a, b) => b.score - a.score)
+    .filter((x, i) => i < LIST_SIZE + MORE_SIZE || x.market === HOME_MARKET)
     .map((x) => ({ ...x, listed_since: since(x.ticker) }));
 }
 
