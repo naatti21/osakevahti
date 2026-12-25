@@ -5,3 +5,11 @@ workers_dev = true
 
 [secrets]
 required = ["FINNHUB_API_KEY"]
+
+[[durable_objects.bindings]]
+name = "ALERTS"
+class_name = "AlertBox"
+
+[[migrations]]
+tag = "alerts-v1"
+new_sqlite_classes = ["AlertBox"]
