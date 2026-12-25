@@ -114,7 +114,7 @@ jobs:
              !/const CACHE = "osakevahti-shell-[^"]+";/.test(sw) ||
              !sw.includes('caches.match(') ||
              sw.includes('await cache.put(') ||
-             !sw.includes('osakevahti-shell-v2.19.0-alpha-market-scan1') ||
+             !sw.includes('osakevahti-shell-v2.20.0-alpha-alerts1') ||
              !sw.includes('k.startsWith("osakevahti-shell-")')) {
             throw Error('Missing Alpha release marker, live feed URL or service-worker safety guards');
           }

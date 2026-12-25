@@ -4,18 +4,22 @@ Päivitetty 2026-12-25. Lue tämä ensin ja päivitä samassa PR:ssä, kun jokin
 
 ## Nykytila
 
-- Alpha v2.19.0 on kehityskanava ja selvästi tuotantoa (`main`) edellä. Kanavat: [README](README.md#kanavat).
+- Alpha v2.20.0 on kehityskanava ja selvästi tuotantoa (`main`) edellä. Kanavat: [README](README.md#kanavat).
 - Alpha hakee minkä tahansa osakkeen tai ETF:n Workerin reitiltä `/instrument`. Worker julkaistaan vain `main`ista.
   Vanha Worker vastaa joka polkuun kiinteällä listalla; Alpha tunnistaa sen ja kertoo, ettei hakua vielä tueta.
 
 - Osinkokoneet ja Rocket Radar tulevat koko markkinan hausta (`scripts/build-insights.mjs` `main`issa, enintään 4 h välein).
   Haku julkaisee 75 parasta sekä kaikki pisteytetyt suomalaiset. Riskivertailu lasketaan selaimessa `/instrument`-vastauksista.
 
+- Hälytykset: Workerin Durable Object `AlertBox` tarkistaa kurssit 5 min välein ja lähettää push-ilmoitukset.
+  Palvelimella on vain tunnukset, nimet, rajat ja push-osoite. Laitteen tunniste on `localStorage`ssa (`osakevahti.alpha.alerts.v1`).
+
 ## Tärkeät tiedostot
 
 - `index.html`: koko käyttöliittymä ja laskenta. `engine/*.mjs`: erikseen testattavat moduulit.
 - `engine/instrument-client.mjs`: osakekohtaiset haut (3 rinnakkain, välimuisti 5 min).
 - `worker/instrument-data.mjs`: kurssi-, riski- ja pistelaskenta. Workerin ja markkinahaun yhteinen, joten kaava on yhdessä paikassa.
+- `worker/alerts.mjs`: hälytyssäännöt ja ajastus. `worker/webpush.mjs`: ilmoituksen salaus ja allekirjoitus.
 - Uusi moduuli on lisättävä kolmeen paikkaan: `sw.js`, `scripts/build-alpha-pages.mjs` ja
   `alpha-cloudflare-auto-deploy.yml`. `sw.js`:n välimuistin nimi vaihtuu joka julkaisussa.
 
@@ -32,6 +36,5 @@ Päivitetty 2026-12-25. Lue tämä ensin ja päivitä samassa PR:ssä, kun jokin
 
 ## Avoimet
 
-- Push-hälytykset vaativat taustapalvelun.
 - Tuotto ei erottele valuuttakurssin vaikutusta, koska ostohetken kurssia ei tallenneta.
 - Draft-PR #105 (suuri tutkimushaara) ja noin 30 muuta vanhaa PR:ää odottavat päätöstä.
