@@ -1,0 +1,32 @@
+# Osakevahdin tila
+
+Päivitetty 2026-12-25. Lue tämä ensin ja päivitä samassa PR:ssä, kun jokin alla oleva muuttuu.
+
+## Nykytila
+
+- Alpha v2.18.0 on kehityskanava ja selvästi tuotantoa (`main`) edellä. Kanavat: [README](README.md#kanavat).
+- Alpha hakee minkä tahansa osakkeen tai ETF:n Workerin reitiltä `/instrument`. Worker julkaistaan vain `main`ista.
+  Vanha Worker vastaa joka polkuun kiinteällä listalla; Alpha tunnistaa sen ja kertoo, ettei hakua vielä tueta.
+
+## Tärkeät tiedostot
+
+- `index.html`: koko käyttöliittymä ja laskenta. `engine/*.mjs`: erikseen testattavat moduulit.
+- `engine/instrument-client.mjs`: osakekohtaiset haut (3 rinnakkain, välimuisti 5 min).
+- `worker/instrument-data.mjs`: kurssi-, riski- ja pistelaskenta samoilla kaavoilla kuin `.github/workflows/pages.yml`.
+  Jos muutat kaavaa toisessa, muuta molemmat.
+- Uusi moduuli on lisättävä kolmeen paikkaan: `sw.js`, `scripts/build-alpha-pages.mjs` ja
+  `alpha-cloudflare-auto-deploy.yml`. `sw.js`:n välimuistin nimi vaihtuu joka julkaisussa.
+
+## Havainnot
+
+- Yahoon uutishaku ei löydä Helsingin osakkeita tunnuksella, mutta yhtiön nimellä löytää.
+- `ubuntu-latest` on 26.04, johon Playwright 1.57 ei asennu. Työnkulut käyttävät `ubuntu-24.04`ää.
+- `portfolio-status.json` sisältää usein tyhjän `market_context`-olion. Se ei saa korvata oikeaa markkinakontekstia.
+- Pörssipyhät lasketaan säännöillä (Helsinki ja New York); poikkeukselliset sulkupäivät jäävät huomaamatta.
+- `tests/phase1/` ei ole Alphan portissa. Siellä on kolme testiä, jotka odottavat vanhaa NAV-päivän käsittelyä.
+
+## Avoimet
+
+- Push-hälytykset vaativat taustapalvelun.
+- Tuotto ei erottele valuuttakurssin vaikutusta, koska ostohetken kurssia ei tallenneta.
+- Draft-PR #105 (suuri tutkimushaara) ja noin 30 muuta vanhaa PR:ää odottavat päätöstä.

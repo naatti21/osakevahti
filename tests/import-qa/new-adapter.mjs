@@ -37,7 +37,7 @@ export function newAdapter(source) {
       vm.runInContext('state.holdings=__existing; pendingImport={rows:__rows};\n'+
         'globalThis.__saved=null; globalThis.__alert=null;\n'+
         'localStorage={setItem(key,value){globalThis.__saved=JSON.parse(value).holdings}};\n'+
-        'render=function(){}; $=function(){return {close(){}}};\n'+
+        'render=function(){}; refreshAfterChange=function(){}; $=function(){return {close(){}}};\n'+
         'alert=function(message){globalThis.__alert=message};\n'+
         'commitPendingImport();',context);
       return JSON.parse(vm.runInContext('JSON.stringify({holdings:state.holdings,saved:__saved,alert:__alert,pending:!!pendingImport})',context));

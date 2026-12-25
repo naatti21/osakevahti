@@ -1,5 +1,8 @@
+import { chartInstrumentData, instrumentNews, listingSymbol } from "./instrument-data.mjs";
+
 const CACHE_TTL_SECONDS = 60;
 const RESOLVER_CACHE_SECONDS = 300;
+const INSTRUMENT_CACHE_SECONDS = 300;
 
 const YAHOO_SYMBOLS = {
   FORTUM: "FORTUM.HE",
@@ -266,6 +269,59 @@ async function buildStatus(env) {
   };
 }
 
+async function providerJson(url) {
+  const res = await fetch(url, {
+    signal: AbortSignal.timeout(8000),
+    headers: { "User-Agent": "Mozilla/5.0 Osakevahti/1.0", Accept: "application/json" },
+  });
+  if (!res.ok) throw new Error(`Provider HTTP ${res.status}`);
+  return res.json();
+}
+
+// GET /instrument?symbol=KNEBV.HE: quote, risk levels, scores and news for any one
+// listing. Only the ticker reaches this service, never a holding.
+async function instrumentResponse(url, ctx) {
+  const raw = url.searchParams.get("symbol");
+  const symbol = listingSymbol(raw);
+  if (!symbol || raw !== symbol) {
+    return jsonResponse({ error: "Invalid listing symbol" }, 400, { "Cache-Control": "no-store" });
+  }
+  const cacheKey = new Request(`${url.origin}/instrument?symbol=${encodeURIComponent(symbol)}`);
+  const cache = globalThis.caches?.default;
+  const cached = await cache?.match(cacheKey);
+  if (cached) return cached;
+
+  let payload;
+  try {
+    payload = chartInstrumentData(symbol, await providerJson(
+      `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}` +
+      "?range=5y&interval=1d&events=div&includePrePost=false"
+    ));
+  } catch (err) {
+    const missing = /HTTP 404/.test(String(err?.message));
+    const failed = { status: missing ? "unavailable" : "error", reason: missing ? "unknown-symbol" : String(err?.message || err) };
+    payload = { version: 1, symbol, checkedAt: Date.now(), quote: failed, risk: failed, radar: failed, dividends: failed };
+  }
+  payload.news = { status: "unavailable", reason: "quote-missing", items: [] };
+  if (payload.name) {
+    try {
+      // The ticker alone finds nothing for Helsinki listings; the company name does.
+      payload.news = instrumentNews(symbol, await providerJson(
+        "https://query2.finance.yahoo.com/v1/finance/search?" +
+        new URLSearchParams({ q: payload.name, quotesCount: "0", newsCount: "20" })
+      ));
+    } catch (err) {
+      payload.news = { status: "error", reason: String(err?.message || err), items: [] };
+    }
+  }
+  const complete = payload.quote.status !== "error" && payload.news.status !== "error";
+  const response = jsonResponse(payload, 200, {
+    "Cache-Control": complete ? `public, max-age=${INSTRUMENT_CACHE_SECONDS}` : "no-store",
+  });
+  if (cache && complete) ctx.waitUntil(cache.put(cacheKey, response.clone()));
+  return response;
+}
+
 export default {
   async fetch(request, env, ctx) {
     if (request.method === "OPTIONS") {
@@ -305,12 +361,14 @@ export default {
       }
     }
 
+    if (url.pathname === "/instrument") return instrumentResponse(url, ctx);
+
     if (url.pathname === "/health") {
       return jsonResponse(
         {
           ok: true,
           service: "osakevahti-market-worker",
-          version: "worker-v1.1",
+          version: "worker-v1.3",
           time: new Date().toISOString(),
         },
         200,

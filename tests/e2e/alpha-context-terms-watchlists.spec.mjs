@@ -9,7 +9,21 @@ const synthetic={
   return_12m:4.1,max_drawdown:-15,reason:'TTM-osinko 4.2 %, osinkoa 5/5 viime vuodesta.'}],
  rockets:[{ticker:'AMD',name:'AMD',score:67,m1:9,m3:18,m6:31,volume_ratio:1.6,label:'SEURAA',reason:'kurssitrendi',risk:'korkea'}]
 };
+// The Worker answers unknown listings with a reason, FSKRS.HE has a dividend score.
+const dividendScore={status:'ok',score:64,yield_pct:5.9,dividend_years:5,
+ return_12m:2.2,max_drawdown:-21};
+const fiskars=()=>({version:1,symbol:'FSKRS.HE',name:'Fiskars Oyj Abp',currency:'EUR',
+ quote:{status:'ok',value:{symbol:'FSKRS.HE',currency:'EUR',price:14,observedAt:Date.now()-60000,changePct:1}},
+ risk:{status:'unavailable',reason:'too-little-history'},radar:{status:'unavailable',reason:'too-little-history'},
+ dividends:dividendScore,news:{status:'ok',items:[]}});
 test.beforeEach(async({page})=>{
+ await page.route('**/instrument?**',route=>{
+  const symbol=new URL(route.request().url()).searchParams.get('symbol');
+  const unknown={status:'unavailable',reason:'unknown-symbol'};
+  if(symbol!=='FSKRS.HE')return route.fulfill({status:200,contentType:'application/json',
+   body:JSON.stringify({version:1,symbol,quote:unknown,risk:unknown,radar:unknown,dividends:unknown,news:{...unknown,items:[]}})});
+  return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(fiskars())});
+ });
  await page.route('**/insights.json*',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(synthetic)}));
  await page.goto('/index.html');
  await page.locator('.nav[data-view="newsView"]').click();
@@ -32,7 +46,7 @@ test('source-universe is transparent without claiming a market-wide scan',async(
  await page.locator('.insightTab[data-panel="rocketPanel"]').click();
  await expect(page.locator('#rocketPanel')).toContainText('30 valittua kansainvälistä yhtiötä');
 });
-test('hide, restore and custom unrated tracking persist separately from holdings',async({page})=>{
+test('hide, restore and scored custom tracking persist separately from holdings',async({page})=>{
  await page.locator('.insightTab[data-panel="dividendPanel"]').click();
  const before=await page.evaluate(()=>localStorage.getItem('osakevahti.single.v1'));
  await expect(page.locator('#dividendList .card')).toHaveCount(2);
@@ -45,7 +59,10 @@ test('hide, restore and custom unrated tracking persist separately from holdings
  await page.locator('#dividendWatchInput').fill('FSKRS.HE');
  await page.locator('#dividendPanel [data-watch-add="dividends"]').click();
  await expect(page.locator('#dividendWatchList')).toContainText('FSKRS.HE');
- await expect(page.locator('#dividendWatchList')).toContainText('ei vielä analyysiä');
+ const own=page.locator('#dividendList .card[data-ticker="FSKRS.HE"]');
+ await expect(own).toContainText('Fiskars Oyj Abp');
+ await expect(own.locator('.score')).toContainText('64');
+ await expect(own).toContainText('OMA');
  expect(await page.evaluate(()=>localStorage.getItem('osakevahti.single.v1'))).toBe(before);
  await page.reload();
  await page.locator('.nav[data-view="newsView"]').click();
@@ -64,6 +81,8 @@ test('unknown symbols are not assigned synthetic scores and malformed symbols re
  await page.locator('#rocketWatchInput').fill('TSLA');
  await page.locator('#rocketPanel [data-watch-add="rockets"]').click();
  await expect(page.locator('#rocketWatchList')).toContainText('TSLA');
- await expect(page.locator('#rocketList .card')).toHaveCount(1);
- await expect(page.locator('#rocketList')).not.toContainText('TSLA');
+ const own=page.locator('#rocketList .card[data-ticker="TSLA"]');
+ await expect(own).toContainText('Pisteitä ei voi laskea');
+ await expect(own.locator('.score')).toHaveCount(0);
+ await expect(page.locator('#rocketList .card .score')).toHaveCount(1);
 });

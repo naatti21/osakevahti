@@ -18,57 +18,58 @@
 :root{color-scheme:dark;--bg:#0b0d10;--panel:#14181d;--panel2:#1a2027;--text:#f3f6f8;--muted:#9099a3;--line:#262d35;--accent:#73d3a0;--warn:#ffd166;--danger:#ff6b6b;--ok:#6ee7a8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
 .top{position:sticky;top:0;z-index:10;padding:13px 14px 10px;background:#0b0d10e8;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff0a;display:flex;justify-content:space-between;align-items:center}
-h1,h2,h3,p{margin-top:0}h1{margin-bottom:0;font-size:22px}.eyebrow{color:var(--muted);font-size:10px;letter-spacing:.14em;font-weight:800}
+h1,h2,h3,p{margin-top:0}h1{margin-bottom:0;font-size:22px}.eyebrow{color:var(--muted);font-size:12px;letter-spacing:.14em;font-weight:800}
 main{max-width:760px;margin:auto;padding:10px 10px 102px}.view{display:none}.view.active{display:block}
 .card,.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 12px}.hero{padding:14px 15px;margin-bottom:12px}.heroValue{font-size:36px;font-weight:850;letter-spacing:-.05em;margin:3px 0 4px}
 .row{display:flex;justify-content:space-between;gap:12px;align-items:center}.stack{display:grid;gap:7px}.section{display:flex;justify-content:space-between;align-items:center;margin:8px 2px}
+button,input,select{font-family:inherit}
 button,.btn,label.file{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel2);color:var(--text);font-weight:750}
 button.primary{background:var(--accent);color:#07130c;border-color:transparent}.danger{color:var(--danger)}.muted{color:var(--muted)}.small{font-size:12px}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left}.symbol{font-weight:850;font-size:15px;line-height:1.15}.name{color:var(--muted);font-size:11px;line-height:1.25}.value{font-weight:800;text-align:right;font-size:15px;white-space:nowrap}.pnl{font-size:11px;text-align:right;white-space:nowrap}.sourceBadge{display:inline-flex;margin-left:5px;border:1px solid var(--line);border-radius:999px;padding:2px 6px;font-size:9px;font-weight:800;letter-spacing:.03em;vertical-align:1px}.live{color:var(--ok)}.manual{color:var(--warn)}.nodata{color:var(--muted)}.stale{color:var(--danger)}.broker{color:#8fb7ff}.pos{color:var(--ok)}.neg{color:var(--danger)}
-.badge{border-radius:999px;padding:4px 7px;font-size:9px;font-weight:800;white-space:nowrap}.ok{color:var(--ok);background:#6ee7a814}.watch{color:var(--warn);background:#ffd16614}.crit{color:var(--danger);background:#ff6b6b14}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left}.symbol{font-weight:850;font-size:15px;line-height:1.15}.name{color:var(--muted);font-size:11px;line-height:1.25}.value{font-weight:800;text-align:right;font-size:15px;white-space:nowrap}.pnl{font-size:11px;text-align:right;white-space:nowrap}.sourceBadge{display:inline-flex;margin-left:5px;border:1px solid var(--line);border-radius:999px;padding:2px 6px;font-size:11px;font-weight:800;letter-spacing:.03em;vertical-align:1px}.live{color:var(--ok)}.manual{color:var(--warn)}.nodata{color:var(--muted)}.stale{color:var(--danger)}.broker{color:#8fb7ff}.pos{color:var(--ok)}.neg{color:var(--danger)}
+.badge{border-radius:999px;padding:4px 7px;font-size:11px;font-weight:800;white-space:nowrap}.ok{color:var(--ok);background:#6ee7a814}.watch{color:var(--warn);background:#ffd16614}.crit{color:var(--danger);background:#ff6b6b14}
 
 
 .riskBudgetBar{height:6px;border-radius:999px;background:#0e1216;border:1px solid var(--line);overflow:hidden;margin-top:5px}
 .riskBudgetFill{height:100%;background:var(--ok);width:0}.riskBudgetFill.warn{background:var(--warn)}.riskBudgetFill.crit{background:var(--danger)}
-.agentEndpoint{word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;color:#b7bec6;background:#0e1216;border:1px solid var(--line);border-radius:9px;padding:8px;margin-top:7px}
+.agentEndpoint{word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#b7bec6;background:#0e1216;border:1px solid var(--line);border-radius:9px;padding:8px;margin-top:7px}
 
 .marketContextCard{margin:0 0 10px;padding:10px 12px}
 .marketContextHead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px}
-.marketContextTitle{font-size:12px;font-weight:850}.marketContextPhase{font-size:9px;color:var(--muted)}
+.marketContextTitle{font-size:12px;font-weight:850}.marketContextPhase{font-size:11px;color:var(--muted)}
 .marketContextGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .marketCell{background:#0e1216;border:1px solid var(--line);border-radius:9px;padding:6px;min-width:0}
-.marketCell span{display:block;font-size:8px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.marketCell span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .marketCell strong{display:block;margin-top:2px;font-size:11px;white-space:nowrap}
-.marketCell small{display:block;margin-top:2px;font-size:8px;line-height:1.2;color:var(--muted)}
-.marketStory{margin-top:8px;font-size:10px;line-height:1.4;color:#c0c7cf}
+.marketCell small{display:block;margin-top:2px;font-size:11px;line-height:1.2;color:var(--muted)}
+.marketStory{margin-top:8px;font-size:12px;line-height:1.4;color:#c0c7cf}
 .marketExplain{margin-top:8px;background:#0e1216;border-radius:10px}
-.marketExplain summary{padding:8px 9px;font-size:10px;color:#c0c7cf}
-.marketExplain .detailsBody{font-size:10px;line-height:1.45;color:#b7bec6}
+.marketExplain summary{padding:8px 9px;font-size:12px;color:#c0c7cf}
+.marketExplain .detailsBody{font-size:12px;line-height:1.45;color:#b7bec6}
 .marketExplain p{margin:7px 0}
-.numLabel{display:inline-block;margin-right:4px;color:var(--muted);font-size:8px;font-weight:750;letter-spacing:.02em}
+.numLabel{display:inline-block;margin-right:4px;color:var(--muted);font-size:11px;font-weight:750;letter-spacing:.02em}
 .decisionGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}
 .decisionCell{background:#0e1216;border:1px solid var(--line);border-radius:9px;padding:6px;min-width:0}
-.decisionCell span{display:block;font-size:8px;color:var(--muted)}
-.decisionCell strong{display:block;margin-top:2px;font-size:9px;line-height:1.2}
+.decisionCell span{display:block;font-size:11px;color:var(--muted)}
+.decisionCell strong{display:block;margin-top:2px;font-size:11px;line-height:1.2}
 .ownerAction{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:8px;padding:8px 9px;border-radius:10px;border:1px solid var(--line);background:#0e1216}
-.ownerAction strong{font-size:11px}.ownerAction span{font-size:9px;color:var(--muted);text-align:right}
+.ownerAction strong{font-size:11px}.ownerAction span{font-size:11px;color:var(--muted);text-align:right}
 /* Size the risk title from available space, not the unwrapped company name. */
 #risks .riskHead>div{width:0;flex-grow:1}
 .actionOk{border-color:#73d3a055}.actionWatch{border-color:#ffd16666}.actionCrit{border-color:#ff6b6b77}
 @media(max-width:480px){.marketContextGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.decisionGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .riskSummary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 10px}
 .riskSummaryBox{background:#0e1216;border:1px solid var(--line);border-radius:11px;padding:8px;min-width:0}
-.riskSummaryBox span{display:block;color:var(--muted);font-size:8px;line-height:1.15}
+.riskSummaryBox span{display:block;color:var(--muted);font-size:11px;line-height:1.15}
 .riskSummaryBox strong{display:block;margin-top:3px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .riskCardUrgent{border-color:#ff6b6b66}.riskCardWatch{border-color:#ffd16655}
 .riskMetrics5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:8px}
 .riskMetricMini{background:#0e1216;border:1px solid var(--line);border-radius:9px;padding:6px;min-width:0}
-.riskMetricMini span{display:block;color:var(--muted);font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.riskMetricMini strong{display:block;margin-top:2px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.riskWhy{margin-top:7px;font-size:10px;line-height:1.35;color:#b7bec6}
-.riskDataLine{font-size:9px;color:var(--muted);margin-top:6px}
+.riskMetricMini span{display:block;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.riskMetricMini strong{display:block;margin-top:2px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.riskWhy{margin-top:7px;font-size:12px;line-height:1.35;color:#b7bec6}
+.riskDataLine{font-size:11px;color:var(--muted);margin-top:6px}
 @media(max-width:480px){.riskSummary{grid-template-columns:repeat(2,1fr)}.riskMetrics5{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.riskMain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}.riskMetric{background:#0e1216;border:1px solid var(--line);border-radius:10px;padding:7px 8px;min-width:0}.riskMetric span{display:block;color:var(--muted);font-size:9px;line-height:1.2}.riskMetric strong{display:block;margin-top:2px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.riskDetails{margin-top:7px;border-top:1px solid var(--line);padding-top:6px}.riskDetails summary{padding:5px 0;font-size:10px;color:var(--muted);font-weight:700;background:transparent;border:0}.riskDetails .kv{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:11px}.kv span:nth-child(odd){color:var(--muted)}
+.riskMain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}.riskMetric{background:#0e1216;border:1px solid var(--line);border-radius:10px;padding:7px 8px;min-width:0}.riskMetric span{display:block;color:var(--muted);font-size:11px;line-height:1.2}.riskMetric strong{display:block;margin-top:2px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.riskDetails{margin-top:7px;border-top:1px solid var(--line);padding-top:6px}.riskDetails summary{padding:5px 0;font-size:12px;color:var(--muted);font-weight:700;background:transparent;border:0}.riskDetails .kv{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:11px}.kv span:nth-child(odd){color:var(--muted)}
 input,select{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:#0e1216;color:var(--text)}label.txt{display:block;font-size:12px;color:#c5ccd3;margin:9px 0 5px;font-weight:700}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.news{color:inherit;text-decoration:none;display:block}.newsTitle{font-weight:750;line-height:1.35}.newsMeta{color:var(--muted);font-size:11px;margin-bottom:5px}.newsSummary{color:#b7bec6;font-size:13px;line-height:1.45;margin-top:6px}
 
@@ -76,30 +77,30 @@ input,select{width:100%;padding:11px 12px;border-radius:11px;border:1px solid va
 
 .dailyMoves{margin:0 0 10px;padding:10px 12px}
 .dailyMovesHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:5px}
-.dailyMovesTitle{font-size:12px;font-weight:850}.dailyMovesMeta{font-size:9px;color:var(--muted)}
+.dailyMovesTitle{font-size:12px;font-weight:850}.dailyMovesMeta{font-size:11px;color:var(--muted)}
 .moveList{display:grid;gap:0}
 .moveRow{display:grid;grid-template-columns:minmax(64px,1fr) auto auto auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #ffffff0a;cursor:pointer;border-radius:8px}
 .moveRow:first-child{border-top:0}.moveRow:active{background:#ffffff08}
 .moveSymbol{font-size:11px;font-weight:850}.movePrice{font-size:11px;font-weight:800;text-align:right;white-space:nowrap;min-width:64px}.movePct{font-size:11px;font-weight:900;text-align:right;min-width:56px}
-.moveAge{font-size:9px;color:var(--muted);text-align:right;min-width:54px;white-space:nowrap}.quickHint{font-size:9px;color:var(--muted);margin-top:6px}.detailToggle{width:100%;margin:0 0 8px;background:transparent;color:var(--muted);font-size:10px;padding:8px 10px}.detailToggle.active{color:var(--text);border-color:#3a4652}
-.quickInfoHero{background:#0e1216;border:1px solid var(--line);border-radius:13px;padding:12px;margin:10px 0}.quickInfoPrice{font-size:28px;font-weight:900;letter-spacing:-.04em}.quickInfoGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}.quickInfoCell{background:#0e1216;border:1px solid var(--line);border-radius:10px;padding:8px}.quickInfoCell span{display:block;font-size:9px;color:var(--muted)}.quickInfoCell strong{display:block;font-size:12px;margin-top:3px}.plainExplain{font-size:12px;line-height:1.45;color:#c4cbd2;background:#0e1216;border:1px solid var(--line);border-radius:11px;padding:10px;margin-top:8px}
+.moveAge{font-size:11px;color:var(--muted);text-align:right;min-width:54px}.quickHint{font-size:11px;color:var(--muted);margin-top:6px}.detailToggle{width:100%;margin:0 0 8px;background:transparent;color:var(--muted);font-size:12px;padding:8px 10px}.detailToggle.active{color:var(--text);border-color:#3a4652}
+.quickInfoHero{background:#0e1216;border:1px solid var(--line);border-radius:13px;padding:12px;margin:10px 0}.quickInfoPrice{font-size:28px;font-weight:900;letter-spacing:-.04em}.quickInfoGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}.quickInfoCell{background:#0e1216;border:1px solid var(--line);border-radius:10px;padding:8px}.quickInfoCell span{display:block;font-size:11px;color:var(--muted)}.quickInfoCell strong{display:block;font-size:12px;margin-top:3px}.plainExplain{font-size:12px;line-height:1.45;color:#c4cbd2;background:#0e1216;border:1px solid var(--line);border-radius:11px;padding:10px;margin-top:8px}
 .dataDiag{display:grid;gap:5px;margin-top:8px}
 .dataDiagRow{display:grid;grid-template-columns:minmax(70px,1fr) auto auto;gap:8px;align-items:center;background:#0e1216;border:1px solid var(--line);border-radius:9px;padding:7px 8px}
-.dataDiagRow strong{font-size:11px}.dataDiagRow span{font-size:9px;color:var(--muted);white-space:nowrap}
+.dataDiagRow strong{font-size:11px}.dataDiagRow span{font-size:11px;color:var(--muted);white-space:nowrap}
 .portfolioPulse{margin:0 0 10px;padding:10px 12px}
 .pulseTop{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:7px}
-.pulseTitle{font-size:12px;font-weight:850}.pulseHint{font-size:9px;color:var(--muted)}
+.pulseTitle{font-size:12px;font-weight:850}.pulseHint{font-size:11px;color:var(--muted)}
 .pulseGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 .pulseCell{background:#0e1216;border:1px solid var(--line);border-radius:9px;padding:6px;min-width:0}
-.pulseCell span{display:block;font-size:8px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pulseCell span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pulseCell strong{display:block;font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.weightBadge{display:inline-flex;margin-left:4px;padding:2px 6px;border-radius:999px;border:1px solid var(--line);font-size:9px;font-weight:800}
+.weightBadge{display:inline-flex;margin-left:4px;padding:2px 6px;border-radius:999px;border:1px solid var(--line);font-size:11px;font-weight:800}
 .weightOk{color:var(--ok)}.weightHigh{color:var(--warn)}.weightLow{color:#8fb7ff}
-.decisionLab{margin:0 0 10px}.decisionLab .detailsBody{padding-top:9px}.decisionLabResult{font-size:12px;line-height:1.5}.labGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}.labMetric{min-width:0;background:#0e1216;border:1px solid var(--line);border-radius:10px;padding:9px}.labMetric span{display:block;font-size:10px;color:var(--muted)}.labMetric strong{display:block;font-size:14px;margin-top:3px;overflow-wrap:anywhere}.labList{display:grid;gap:6px}.labLine{display:flex;justify-content:space-between;gap:8px;font-size:11px;background:#0e1216;border:1px solid var(--line);border-radius:9px;padding:8px}.labLine>*{min-width:0;overflow-wrap:anywhere}.labNote{font-size:11px;color:var(--muted);line-height:1.45;margin:8px 0}.labDecision{padding:10px;border-left:3px solid #8fb7ff;background:#111923;border-radius:8px;margin:9px 0;line-height:1.5}.labScenario{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}.labScenario h3{margin:0 0 8px;font-size:12px}
-.whatIfPanel{margin:0 0 10px}.whatIfPanel .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.whatIfPanel select{min-width:0}.labScenario{overflow-wrap:anywhere}@media(max-width:400px){.whatIfPanel .grid2{grid-template-columns:1fr}}.whatIfPanel .detailsBody{padding-top:8px}.whatIfResult{margin-top:12px;line-height:1.5}.whatIfNumbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.whatIfMetric{background:#0e1216;border:1px solid var(--line);border-radius:9px;padding:9px;min-width:0}.whatIfMetric span{display:block;font-size:10px;color:var(--muted)}.whatIfMetric strong{display:block;font-size:14px;font-weight:850;margin-top:3px;overflow-wrap:anywhere}.whatIfHint{font-size:11px;color:var(--muted);line-height:1.45;margin-top:8px}
+.decisionLab{margin:0 0 10px}.decisionLab .detailsBody{padding-top:9px}.decisionLabResult{font-size:12px;line-height:1.5}.labGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}.labMetric{min-width:0;background:#0e1216;border:1px solid var(--line);border-radius:10px;padding:9px}.labMetric span{display:block;font-size:12px;color:var(--muted)}.labMetric strong{display:block;font-size:14px;margin-top:3px;overflow-wrap:anywhere}.labList{display:grid;gap:6px}.labLine{display:flex;justify-content:space-between;gap:8px;font-size:11px;background:#0e1216;border:1px solid var(--line);border-radius:9px;padding:8px}.labLine>*{min-width:0;overflow-wrap:anywhere}.labNote{font-size:11px;color:var(--muted);line-height:1.45;margin:8px 0}.labDecision{padding:10px;border-left:3px solid #8fb7ff;background:#111923;border-radius:8px;margin:9px 0;line-height:1.5}.labScenario{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}.labScenario h3{margin:0 0 8px;font-size:12px}
+.whatIfPanel{margin:0 0 10px}.whatIfPanel .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.whatIfPanel select{min-width:0}.labScenario{overflow-wrap:anywhere}@media(max-width:400px){.whatIfPanel .grid2{grid-template-columns:1fr}}.whatIfPanel .detailsBody{padding-top:8px}.whatIfResult{margin-top:12px;line-height:1.5}.whatIfNumbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.whatIfMetric{background:#0e1216;border:1px solid var(--line);border-radius:9px;padding:9px;min-width:0}.whatIfMetric span{display:block;font-size:12px;color:var(--muted)}.whatIfMetric strong{display:block;font-size:14px;font-weight:850;margin-top:3px;overflow-wrap:anywhere}.whatIfHint{font-size:11px;color:var(--muted);line-height:1.45;margin-top:8px}
 .planList{display:grid;gap:6px;margin-top:7px}.planRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:#0e1216;border:1px solid var(--line);border-radius:10px;padding:7px 8px}
-.planName{font-size:11px;font-weight:800}.planMeta{font-size:9px;color:var(--muted)}.planValue{font-size:11px;font-weight:800;text-align:right}
-.newsBadge{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px 6px;font-size:9px;font-weight:800;margin-left:4px;color:var(--ok)}
+.planName{font-size:11px;font-weight:800}.planMeta{font-size:11px;color:var(--muted)}.planValue{font-size:11px;font-weight:800;text-align:right}
+.newsBadge{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px 6px;font-size:11px;font-weight:800;margin-left:4px;color:var(--ok)}
 @media(max-width:480px){.pulseGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .insightTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 10px}
 .insightTab{padding:9px 6px;font-size:11px;background:#0e1216;color:var(--muted)}
@@ -110,13 +111,13 @@ input,select{width:100%;padding:11px 12px;border-radius:11px;border:1px solid va
 .score{font-size:20px;font-weight:900;letter-spacing:-.04em}
 .metricGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px}
 .metricBox{background:#0e1216;border:1px solid var(--line);border-radius:9px;padding:6px;min-width:0}
-.metricBox span{display:block;color:var(--muted);font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.metricBox span{display:block;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .metricBox strong{display:block;margin-top:2px;font-size:11px;white-space:nowrap}
-.insightReason{font-size:10px;line-height:1.35;color:#b7bec6;margin-top:7px}
-.rank{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:8px;background:#0e1216;border:1px solid var(--line);font-size:10px;font-weight:900;margin-right:7px}
+.insightReason{font-size:12px;line-height:1.35;color:#b7bec6;margin-top:7px}
+.rank{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:8px;background:#0e1216;border:1px solid var(--line);font-size:12px;font-weight:900;margin-right:7px}
 .radarHot{color:var(--ok)}.radarWatch{color:var(--warn)}.radarNeutral{color:var(--muted)}
-.insightUpdated{font-size:10px;color:var(--muted);margin:0 2px 8px}
-@media(max-width:480px){.metricGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.insightTab{font-size:10px;padding:9px 3px}}
+.insightUpdated{font-size:12px;color:var(--muted);margin:0 2px 8px}
+@media(max-width:480px){.metricGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.insightTab{font-size:12px;padding:9px 3px}}
 nav{position:fixed;z-index:1000;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr);min-height:62px;padding:5px 7px max(7px,env(safe-area-inset-bottom));background:#0c0f12f5;backdrop-filter:blur(16px);border-top:1px solid var(--line);box-shadow:0 -10px 30px #0005}
 nav button{position:relative;z-index:1001;touch-action:manipulation;border:0;background:transparent;color:var(--muted);font-size:11px;min-height:48px;padding:10px 4px;border-radius:13px}nav button.active{color:var(--text);background:var(--panel2)}
 dialog{width:min(620px,calc(100% - 20px));max-height:calc(100vh - 30px);overflow:auto;border:1px solid var(--line);border-radius:20px;background:#101419;color:var(--text);padding:16px}dialog::backdrop{background:#000b}.actions{display:flex;gap:8px;margin-top:16px}.spacer{flex:1}
@@ -125,15 +126,15 @@ dialog{width:min(620px,calc(100% - 20px));max-height:calc(100vh - 30px);overflow
 .importReviewList{display:grid;gap:8px;margin-top:10px}
 .importReviewRow{border:1px solid var(--line);border-radius:12px;background:#0e1216;padding:10px}
 .importReviewTop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.importReviewName{font-size:12px;font-weight:850}.importReviewMeta{font-size:9px;color:var(--muted);margin-top:2px;line-height:1.35}
-.importStatus{font-size:9px;font-weight:850;border:1px solid var(--line);border-radius:999px;padding:3px 6px;white-space:nowrap}
+.importReviewName{font-size:12px;font-weight:850}.importReviewMeta{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
+.importStatus{font-size:11px;font-weight:850;border:1px solid var(--line);border-radius:999px;padding:3px 6px;white-space:nowrap}
 .importStatus.ok{color:var(--ok)}.importStatus.watch{color:var(--warn)}.importStatus.manual{color:#8fb7ff}
 .importCandidateList{display:grid;gap:5px;margin-top:8px}
 .importCandidate{width:100%;text-align:left;padding:8px 9px;background:var(--panel2)}
-.importCandidate strong{display:block;font-size:11px}.importCandidate span{display:block;font-size:9px;color:var(--muted);margin-top:2px;line-height:1.3}
+.importCandidate strong{display:block;font-size:11px}.importCandidate span{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.3}
 .importCandidate.selected{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.alphaSearch{margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}.alphaSearch .actions{margin-top:8px}.alphaSearch .importCandidate{min-height:50px}.engineAudit{margin-top:7px;color:var(--muted);font-size:10px;line-height:1.4}.engineAudit.warn{color:var(--warn)}
-.importSource{font-size:9px;color:var(--muted);margin-top:7px;line-height:1.35}
+.alphaSearch{margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}.alphaSearch .actions{margin-top:8px}.alphaSearch .importCandidate{min-height:50px}.engineAudit{margin-top:7px;color:var(--muted);font-size:12px;line-height:1.4}.engineAudit.warn{color:var(--warn)}
+.importSource{font-size:11px;color:var(--muted);margin-top:7px;line-height:1.35}
 details{border:1px solid var(--line);border-radius:16px;background:var(--panel);margin-top:10px;overflow:hidden}summary{cursor:pointer;padding:12px 12px;font-weight:800;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:right;color:var(--muted)}details[open] summary:after{content:"−"}details .detailsBody{padding:0 12px 12px;border-top:1px solid var(--line)}.statusBox{margin-top:10px;padding:10px 12px;border-radius:11px;background:#0e1216;border:1px solid var(--line);font-size:12px;line-height:1.4}.statusOk{color:var(--ok)}.statusBad{color:var(--danger)}
 .priceHealthPanel{margin:10px 0;border:1px solid #665838;border-radius:12px;background:#171811;color:#dfd4b7;overflow:hidden}
 .priceHealthPanel[data-level="bad"]{border-color:#7a3c45;color:#f5acb5;background:#221619}
@@ -146,7 +147,7 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
 .priceHealthEntry strong{display:block;color:var(--text);font-size:12px}
 .priceHealthEntry span{color:var(--muted)}
 .priceHealthPanel.hidden{display:none}
-.summaryGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px}.summaryChip{background:#0e1216;border:1px solid var(--line);border-radius:11px;padding:8px 9px;min-width:0}.summaryChip span{display:block;color:var(--muted);font-size:9px;font-weight:700}.summaryChip strong{display:block;margin-top:2px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.metaLine{display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin-top:2px}.priceLine{font-size:10px;color:var(--muted);text-align:right;white-space:nowrap}.priceLine.fundSourceLine{white-space:normal;overflow-wrap:anywhere;line-height:1.4}.riskHead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;min-width:0}.riskHead>div{min-width:0}.riskHead .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.introCompact{font-size:12px;line-height:1.35;margin:0 2px 8px}.section h2{font-size:20px;margin:0}@media(max-width:480px){.grid2{grid-template-columns:1fr}.heroValue{font-size:34px}.riskMain{grid-template-columns:repeat(3,minmax(0,1fr))}.summaryGrid{grid-template-columns:repeat(2,1fr)}}
+.summaryGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.summaryChip{background:#0e1216;border:1px solid var(--line);border-radius:11px;padding:8px 9px;min-width:0}.summaryChip span{display:block;color:var(--muted);font-size:11px;font-weight:700}.summaryChip strong{display:block;margin-top:2px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.metaLine{display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin-top:2px}.priceLine{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}.priceLine.fundSourceLine{white-space:normal;overflow-wrap:anywhere;line-height:1.4}.riskHead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;min-width:0}.riskHead>div{min-width:0}.riskHead .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.introCompact{font-size:12px;line-height:1.35;margin:0 2px 8px}.section h2{font-size:20px;margin:0}@media(max-width:480px){.grid2{grid-template-columns:1fr}.heroValue{font-size:34px}.riskMain{grid-template-columns:repeat(3,minmax(0,1fr))}.summaryGrid{grid-template-columns:repeat(2,1fr)}}
 .accountNotice{display:flex;align-items:center;justify-content:space-between;gap:12px;border-color:#ae8a4d;margin:0 0 12px}.accountNotice #accountReviewBannerText{font-size:13px;line-height:1.45}.accountNotice button{flex-shrink:0}.accountHelp{margin:6px 0 12px}.accountHelp summary{font-size:12px;cursor:pointer;color:var(--muted)}.accountHelp p{font-size:12px;line-height:1.5;margin:8px 0}.accountReviewWarning{font-weight:700;color:#ffcd82}@media(max-width:480px){.accountNotice{flex-direction:column;align-items:stretch}.accountNotice button{width:100%}}
 .accountNotice.hidden{display:none}
 
@@ -186,7 +187,7 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
 .navLinkList{display:grid;gap:9px;margin:10px 0}
 .navLinkRow{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:11px;padding:10px;background:var(--panel)}
 .navLinkRow strong{font-size:12px;overflow-wrap:anywhere}
-.navLinkRow .muted{font-size:10px}
+.navLinkRow .muted{font-size:12px}
 .navLinkRow button{font-size:11px;padding:8px;white-space:nowrap}
 #navLinkCandidates{display:grid;gap:7px;max-height:40vh;overflow:auto;padding:8px 0}
 #navLinkCandidates button{text-align:left;white-space:normal;font-size:12px}
@@ -196,7 +197,7 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
 </head>
 <body>
 <header class="top">
-  <div><div class="eyebrow">ALPHA · v2.17.9</div><h1>Osakevahti Alpha</h1></div>
+  <div><div class="eyebrow">ALPHA · v2.18.0</div><h1>Osakevahti Alpha</h1></div>
   <button id="refreshBtn" title="Päivitä">↻</button>
 </header>
 
@@ -216,6 +217,11 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
   <div id="accountSummary" class="summaryGrid"></div>
   <div id="accountReviewBanner" class="card accountNotice hidden" role="status"><div id="accountReviewBannerText"></div><button type="button" id="openAccountReviewBtn" class="primary">Tarkista tilit</button></div>
   <div id="dailyMoves" class="card dailyMoves"></div>
+  <div class="section"><h2>Omistukset <span id="holdingCount" class="muted small"></span></h2><div class="actions"><button id="importPortfolioBtn" class="primary">Tuo / päivitä</button><button id="addBtn">+ Lisää käsin</button></div></div>
+  <button id="navQuickLink" type="button" class="detailToggle hidden">Rahastot: etsi NAV-ehdotukset automaattisesti</button>
+  <button id="detailsToggle" class="detailToggle" type="button">Näytä tarkemmat luvut</button>
+  <div id="holdings" class="stack"></div><div id="holdingsEmpty" class="empty">Salkku on tyhjä.</div>
+  <div class="section"><h2>Työkalut</h2></div>
   <div id="portfolioPulse" class="card portfolioPulse"></div>
   <details id="portfolioAnalysisBox" class="decisionLab">
     <summary>Salkun rakennetutka · keskittymät ja tilit</summary>
@@ -246,17 +252,13 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
       <div id="targetMap" class="planList"></div>
     </div>
   </details>
-  <div class="section"><h2>Omistukset <span id="holdingCount" class="muted small"></span></h2><div class="actions"><button id="importPortfolioBtn" class="primary">Tuo / päivitä</button><button id="addBtn">+ Lisää käsin</button></div></div>
-  <button id="navQuickLink" type="button" class="detailToggle hidden">Rahastot: etsi NAV-ehdotukset automaattisesti</button>
-  <button id="detailsToggle" class="detailToggle" type="button">Näytä tarkemmat luvut</button>
-  <div id="holdings" class="stack"></div><div id="holdingsEmpty" class="empty">Salkku on tyhjä.</div>
 </section>
 
 <section id="riskView" class="view">
   <div class="section"><div><div class="eyebrow">SUOJATASOT</div><h2>Riskivahti</h2></div></div>
   <p class="muted introCompact">Omistajan päätöstuki yhdistää teknisen tason, salkkupainon, markkinan ja uutistriggerit. Punainen tekninen taso ei yksin tarkoita myyntiä.</p>
   <div id="marketContext" class="card marketContextCard"></div>
-  <details class="learnHelp"><summary>Mitä suojataso, trailing ja ATR tarkoittavat?</summary><div class="detailsBody"><p><strong>Suojataso</strong> on laskennallinen kurssiraja, jonka lähestymistä sovellus seuraa. Se ei tee myyntitoimeksiantoja.</p><p><strong>Trailing</strong> seuraa aiempaa huippua valitun prosenttiosuuden päässä. Esimerkiksi huipusta 100 € ja trailing 12 % syntyy 88 €:n vertailutaso.</p><p><strong>ATR(14)</strong> kertoo 14 kaupankäyntipäivän keskimääräisen hintavaihtelun osakkeen valuutassa. Se ei ennusta hinnan suuntaa.</p><p>Arvioitu stop-riski kuvaa nykykurssin ja valitun suojatason välistä altistusta, ei pahinta mahdollista tappiota.</p></div></details>
+  <details class="learnHelp"><summary>Mitä suojataso, trailing ja ATR tarkoittavat?</summary><div class="detailsBody"><p><strong>Suojataso</strong> on laskennallinen kurssiraja, jonka lähestymistä sovellus seuraa. Se ei tee myyntitoimeksiantoja.</p><p><strong>Trailing</strong> seuraa aiempaa huippua valitun prosenttiosuuden päässä. Esimerkiksi huipusta 100 € ja trailing 12 % syntyy 88 €:n vertailutaso.</p><p><strong>ATR(14)</strong> kertoo 14 kaupankäyntipäivän keskimääräisen hintavaihtelun osakkeen valuutassa. ATR-suojataso on 20 päivän huippu miinus 2,5 × ATR, joten se ei laske kurssin mukana. Se ei ennusta hinnan suuntaa.</p><p>Arvioitu stop-riski kuvaa nykykurssin ja valitun suojatason välistä altistusta, ei pahinta mahdollista tappiota.</p></div></details>
   <div id="riskSummary" class="riskSummary"></div>
   <div id="risks" class="stack"></div><div id="riskEmpty" class="empty">Lisää ensin osakeomistuksia.</div>
 </section>
@@ -280,7 +282,7 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
     <div class="section"><div><div class="eyebrow">SUOMI</div><h2>Osinkokoneet</h2></div><button id="insightsBtn">Päivitä</button></div>
     <p class="muted introCompact">Osinkokoneet pisteyttää tällä hetkellä <strong>10 valittua suomalaisyhtiötä</strong>, ei koko pörssiä. Vertailussa painavat osinkotuotto, maksuvuodet, kurssitrendi ja historiallinen pudotus. Ei ostosuositus.</p>
     <details class="learnHelp universeManager"><summary>Muokkaa seurattavia yhtiöitä</summary><div class="detailsBody">
-      <p>Voit piilottaa listan yhtiöitä tai lisätä oman seurattavan tunnuksen. <strong>Uusille tunnuksille ei vielä lasketa pisteitä</strong>; niiden analyysi edellyttää erillistä datankeruuta.</p>
+      <p>Voit piilottaa listan yhtiöitä tai lisätä oman seurattavan tunnuksen. Oma lisäys saa samat pisteet kuin listan muut yhtiöt. Käytä pörssipäätettä, esim. .HE = Helsinki ja .ST = Tukholma.</p>
       <div class="watchForm"><input id="dividendWatchInput" aria-label="Osinkoseurantaan lisättävä pörssitunnus" maxlength="20" placeholder="Esim. FSKRS.HE"><button type="button" data-watch-add="dividends">Lisää</button></div>
       <div id="dividendWatchFeedback" class="watchNote" role="status"></div>
       <div id="dividendWatchList" class="watchList"></div>
@@ -295,7 +297,7 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
     <div class="section"><div><div class="eyebrow">GLOBAL MOMENTUM</div><h2>Rocket Radar</h2></div></div>
     <p class="muted introCompact">Rocket Radar pisteyttää tällä hetkellä <strong>30 valittua kansainvälistä yhtiötä</strong>, ei koko markkinaa. Mittareita ovat kurssitrendi, osakevaihto ja heilunta; pisteet eivät ole nousun todennäköisyys.</p>
     <details class="learnHelp universeManager"><summary>Muokkaa seurattavia yhtiöitä</summary><div class="detailsBody">
-      <p>Voit piilottaa listan yhtiöitä tai lisätä oman seurattavan tunnuksen. <strong>Uusille tunnuksille ei vielä lasketa pisteitä</strong>; niiden analyysi edellyttää erillistä datankeruuta.</p>
+      <p>Voit piilottaa listan yhtiöitä tai lisätä oman seurattavan tunnuksen. Oma lisäys saa samat pisteet kuin listan muut yhtiöt. Käytä pörssipäätettä, esim. .HE = Helsinki ja .ST = Tukholma.</p>
       <div class="watchForm"><input id="rocketWatchInput" aria-label="Rocket Radariin lisättävä pörssitunnus" maxlength="20" placeholder="Esim. TSLA"><button type="button" data-watch-add="rockets">Lisää</button></div>
       <div id="rocketWatchFeedback" class="watchNote" role="status"></div>
       <div id="rocketWatchList" class="watchList"></div>
@@ -316,12 +318,8 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
     <input id="riskBudgetPct" type="number" min="0.1" max="10" step="0.05" value="1.25">
     <p class="muted small">Oletus 1,25 %. Riskivahti vertaa laskennallista stop-tappiota tähän rajaan.</p>
     <details class="learnHelp techOptions"><summary>Lisäasetukset: datayhteydet ja yhteystestit</summary><div class="detailsBody">
-    <label class="txt">Finnhub API -avain</label>
-    <input id="apiKey" type="password" placeholder="Tallentuu vain tämän selaimen localStorageen">
-    <p class="muted small">Avainta käytetään vielä uutis- ja historiatoimintoihin tässä versiossa. Kurssipäivitys ei enää riipu puhelimen Finnhub-yhteydestä.</p>
-    <p class="muted small">Osakekurssien ensisijainen lähde on Cloudflare Worker: Helsinki Yahoo intradaysta ja AMD Finnhubista. GitHub market-data.json toimii automaattisena varalähteenä ja rahastojen NAV-lähteenä.</p>
+    <p class="muted small">Kurssit, suojatasojen vaihteluväli, pisteet ja uutiset haetaan kurssipalvelusta pörssitunnuksella. Palveluun lähtee vain tunnus, ei määriä, hintoja tai tilejä. Lähde on Yahoo Finance, ja kurssit voivat olla noin 15 minuuttia viiveellä.</p>
     <div class="actions" style="margin-top:8px">
-      <button id="testApiBtn" type="button">Testaa Finnhub-uutisyhteys</button>
       <button id="testNordnetBtn" type="button">Testaa kurssipalvelu</button>
     </div>
     <div id="apiStatus" class="statusBox muted">Yhteyksiä ei ole vielä testattu.</div>
@@ -431,7 +429,7 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
     <summary>Huolto</summary>
     <div class="detailsBody">
       <button id="resetBtn" class="danger">Tyhjennä kaikki paikallinen data</button>
-      <p class="muted small" style="margin:12px 0 0">Osakevahti Alpha · v2.17.9 · pikanäkymä näyttää aina viimeisimmän kurssin, myös markkinoiden ollessa kiinni. Tarkemmat luvut voi avata erikseen.</p>
+      <p class="muted small" style="margin:12px 0 0">Osakevahti Alpha · v2.18.0 · pikanäkymä näyttää aina viimeisimmän kurssin, myös markkinoiden ollessa kiinni. Tarkemmat luvut voi avata erikseen.</p>
     </div>
   </details>
 </section>
@@ -440,7 +438,7 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
 <nav>
   <button class="nav active" data-view="portfolioView">Salkku</button>
   <button class="nav" data-view="riskView">Riski</button>
-  <button class="nav" data-view="newsView">Uutiset</button>
+  <button class="nav" data-view="newsView">Markkinat</button>
   <button class="nav" data-view="settingsView">Asetukset</button>
 </nav>
 
@@ -495,7 +493,7 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
     </select>
     <p class="muted small">Valitse vain täsmälleen oikea rahasto. Tallennuksen jälkeen päivitä kurssit. Lähde ei vahvista NAV:n arvostusvuotta, jos se puuttuu rahastosivulta.</p>
   </div>
-  <label class="txt">Nykykurssi käsin</label><input id="manualPrice" type="number" step="any" min="0">
+  <label class="txt" for="manualPrice">Nykykurssi käsin (valinnainen)</label><input id="manualPrice" type="number" step="any" min="0"><p class="muted small" style="margin:5px 0 0">Kurssi haetaan yleensä automaattisesti. Käsin syötetty hinta on käytössä, kunnes uudempi kurssi löytyy.</p>
   <div class="grid2">
     <div><label class="txt">Oma stop</label><input id="manualStop" type="number" step="any" min="0"></div>
     <div><label class="txt">Trailing %</label><input id="trailing" type="number" step="0.5" min="0" max="99" value="12"></div>
@@ -646,11 +644,9 @@ document.querySelectorAll(".insightTab").forEach(b=>b.onclick=()=>{
   b.classList.add("active");$(b.dataset.panel).classList.add("active");
   if(b.dataset.panel!=="newsPanel"&&!insights) loadInsights(false);
 });
-$("baseCurrency").value=state.baseCurrency;$("riskBudgetPct").value=state.riskBudgetPct??1.25;$("apiKey").value=state.apiKey;
+$("baseCurrency").value=state.baseCurrency;$("riskBudgetPct").value=state.riskBudgetPct??1.25;
 $("baseCurrency").onchange=()=>{state.baseCurrency=$("baseCurrency").value;save();refreshMarket()};
 $("riskBudgetPct").onchange=()=>{state.riskBudgetPct=Math.max(.1,n($("riskBudgetPct").value)||1.25);save();render()};
-$("apiKey").onchange=()=>{state.apiKey=$("apiKey").value.trim();save()};
-$("testApiBtn").onclick=testFinnhub;
 $("testNordnetBtn").onclick=testNordnet;
 $("reloadMarketDataBtn").onclick=async()=>{await refreshMarket(true)};
 $("fundTrialFile").onchange=readFundTrialImage;
@@ -659,7 +655,7 @@ $("fundTrialClear").onclick=()=>{fundTrialRequest++;fundTrialRows=[];renderFundT
 $("fundTrialBackupCheck").onchange=fundTrialStatus;
 $("fundTrialSave").onclick=commitFundTrial;
 $("exportBtn").onclick=exportBackup;$("importBackup").onchange=importBackup;$("importCsv").onchange=importCsv;$("importTextBtn").onclick=importPastedTable;$("importImage").onchange=importImage;$("reparseOcrBtn").onclick=reparseOcrText;
-$("resetBtn").onclick=()=>{if(confirm("Tyhjennetäänkö kaikki paikallinen data?")){localStorage.removeItem(KEY);state=load();$("baseCurrency").value=state.baseCurrency;$("riskBudgetPct").value=state.riskBudgetPct??1.25;$("apiKey").value="";render()}};
+$("resetBtn").onclick=()=>{if(confirm("Tyhjennetäänkö kaikki paikallinen data?")){localStorage.removeItem(KEY);state=load();$("baseCurrency").value=state.baseCurrency;$("riskBudgetPct").value=state.riskBudgetPct??1.25;render()}};
 
 function load(){
   try{
@@ -775,7 +771,7 @@ function isHelsinkiHolding(h){
   const exchange=String(i?.exchange||"").toLowerCase();
   const provider=normalizedIdText(i?.providerSymbol||h.providerSymbol);
   const key=instrumentDataKey(h);
-  return mic==="XHEL" || /helsinki/.test(exchange) || provider.endsWith(".HE") ||
+  return mic==="XHEL" || /helsinki/.test(exchange) || provider.endsWith(".HE") || normalizedIdText(h.symbol).endsWith(".HE") ||
     ["FORTUM","NDA-FI","VERK","METSO","FRAMERY","IQMX"].includes(key);
 }
 function nordnetSymbol(h){
@@ -886,10 +882,63 @@ function hasCurrentTradingDayQuote(h){
   const now=zonedDateParts(Date.now(),tz);
   return q.year===now.year && q.month===now.month && q.day===now.day;
 }
+// Full closing days only. Half days (e.g. US 24 Dec) are treated as normal days.
+function easterSunday(year){
+  const a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4,g=Math.floor((8*b+13)/25),
+    h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
+  return Date.UTC(year,Math.floor((h+l-7*m+114)/31)-1,(h+l-7*m+114)%31+1);
+}
+function marketClosedDay(year,month,day,tz){
+  const utc=Date.UTC(year,month-1,day),weekday=new Date(utc).getUTCDay();
+  if(weekday===0||weekday===6)return true;
+  const md=month*100+day,fromEaster=Math.round((utc-easterSunday(year))/86400000);
+  if(tz==="America/New_York"){
+    // A fixed holiday moves to Friday or Monday, except New Year's Day on a Saturday.
+    const fixed=(m,d)=>{
+      const wd=new Date(Date.UTC(year,m-1,d)).getUTCDay();
+      if(wd===6)return m!==1&&utc===Date.UTC(year,m-1,d-1);
+      return utc===Date.UTC(year,m-1,d+(wd===0?1:0));
+    };
+    const nthMonday=(m,k)=>month===m&&weekday===1&&Math.ceil(day/7)===k;
+    return fromEaster===-2||fixed(1,1)||fixed(6,19)||fixed(7,4)||fixed(12,25)||
+      nthMonday(1,3)||nthMonday(2,3)||nthMonday(9,1)||(month===5&&weekday===1&&day>=25)||
+      (month===11&&weekday===4&&Math.ceil(day/7)===4);
+  }
+  return [101,106,501,1206,1224,1225,1226,1231].includes(md)||[-2,1,39].includes(fromEaster)||
+    (month===6&&weekday===5&&day>=19&&day<=25); // Midsummer Eve
+}
+// Closed trading days that have fully passed since the quote, today excluded.
+function missedSessions(h){
+  const tz=marketTimeZone(h),q=zonedDateParts(n(h.quoteTimestamp),tz),now=zonedDateParts(Date.now(),tz);
+  const today=Date.UTC(+now.year,+now.month-1,+now.day);
+  let missed=0;
+  for(let t=Date.UTC(+q.year,+q.month-1,+q.day)+86400000;t<today&&missed<2;t+=86400000){
+    const d=new Date(t);
+    if(!marketClosedDay(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),tz))missed++;
+  }
+  return missed;
+}
+// True when the market is closed and the price is from the end of its latest session.
+// US half days end at 13:00, so there a price from noon onwards counts.
+function quoteIsLastClose(h){
+  if(!validQuoteTime(h.quoteTimestamp)||marketLikelyOpenForHolding(h))return false;
+  const tz=marketTimeZone(h),us=tz==="America/New_York";
+  const q=zonedDateParts(n(h.quoteTimestamp),tz),now=zonedDateParts(Date.now(),tz);
+  let t=Date.UTC(+now.year,+now.month-1,+now.day);
+  if(n(now.hour)*60+n(now.minute)<(us?960:1110))t-=86400000;
+  const closed=x=>{const d=new Date(x);return marketClosedDay(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),tz)};
+  for(let i=0;i<10&&closed(t);i++)t-=86400000;
+  const d=new Date(t),halfDay=us&&(d.getUTCMonth()===11&&d.getUTCDate()===24||d.getUTCMonth()===6&&d.getUTCDate()===3||
+    d.getUTCMonth()===10&&d.getUTCDay()===5&&d.getUTCDate()>=23&&d.getUTCDate()<=29);
+  return Date.UTC(+q.year,+q.month-1,+q.day)===t&&n(q.hour)*60+n(q.minute)>=(halfDay?720:us?900:1050);
+}
+function quoteTooOld(h){
+  return Date.now()-Number(h.quoteTimestamp)>96*3600000&&missedSessions(h)>0;
+}
 function marketLikelyOpenForHolding(h){
   const tz=marketTimeZone(h);
   const p=zonedDateParts(Date.now(),tz);
-  if(p.weekday==="Sat" || p.weekday==="Sun") return false;
+  if(marketClosedDay(+p.year,+p.month,+p.day,tz)) return false;
   const mins=n(p.hour)*60+n(p.minute);
   if(isHelsinkiHolding(h)) return mins>=10*60 && mins<=18*60+30;
   if(tz==="America/New_York") return mins>=9*60+30 && mins<=16*60;
@@ -1005,7 +1054,7 @@ function priceIssue(h){
         level:info.days>14?"bad":"warn"};
   }
   if(h.assetType!=="fund"&&h.currentPrice&&(!validQuoteTime(h.quoteTimestamp)||
-     Date.now()-Number(h.quoteTimestamp)>96*60*60*1000||quoteIsStaleWhileOpen(h)))
+     quoteTooOld(h)||quoteIsStaleWhileOpen(h)))
     return {label:"VANHA KURSSI",reason:"Kurssin todellinen tapahtuma-aika on vanhentunut tai puuttuu.",level:"bad"};
   if(health.status==="fallback")
     return h.assetType==="fund"
@@ -1014,7 +1063,7 @@ function priceIssue(h){
         "). Tämä on julkaistu arvostuspäivä, ei päivänsisäinen kurssi.",level:"info"}
       :{label:"VARASYÖTE",reason:"Hinta saatiin varasyötteestä ("+String(health.provider||"tuntematon")+
         "). Eri hakureitit voivat käyttää samaa alkuperäistä hinnantoimittajaa.",level:"info"};
-  if(!validPositive(h.currentPrice)&&validPositive(h.manualPrice))
+  if((!validPositive(h.currentPrice)&&validPositive(h.manualPrice))||h.quoteSource==="USER_ENTERED")
     return {label:"KÄSIN SYÖTETTY",reason:"Automaattista hintatietoa ei ole vahvistettu.",level:"info"};
   return null;
 }
@@ -1037,8 +1086,8 @@ function holdingValuationQuality(h,p,fx){
     if(!info)reasons.push("NAV-päivä puuttuu");
     else if(info.days>FUND_NAV_MAX_AGE_DAYS)reasons.push("NAV on yli viikon vanha");
     if(!fundBindingMatches(h,key))reasons.push("NAV-lähteen identiteetti on vahvistamatta");
-  }else if(!validQuoteTime(h.quoteTimestamp)||Date.now()-Number(h.quoteTimestamp)>96*3600000||quoteIsStaleWhileOpen(h))reasons.push("kurssin ajantasaisuus on vahvistamatta");
-  if(!validPositive(h.currentPrice))reasons.push("hinta on syötetty käsin");
+  }else if(!validQuoteTime(h.quoteTimestamp)||quoteTooOld(h)||quoteIsStaleWhileOpen(h))reasons.push("kurssin ajantasaisuus on vahvistamatta");
+  if(!validPositive(h.currentPrice)||h.quoteSource==="USER_ENTERED")reasons.push("hinta on syötetty käsin");
   if(h.quoteHealth?.status==="failed")reasons.push("viimeisin hintahaku epäonnistui; käytössä aiempi hinta");
   return {status:reasons.length?"indicative":"verified",reason:reasons.join("; ")};
 }
@@ -1104,7 +1153,7 @@ function dataState(h){
     if(!validQuoteTime(h.quoteTimestamp)) return {label:"AIKA PUUTTUU",cls:"stale"};
     const ageMinutes=Math.max(0,(Date.now()-n(h.quoteTimestamp))/60000);
     if(h.assetType!=="fund" && !hasCurrentTradingDayQuote(h) && !marketLikelyOpenForHolding(h)){
-      return ageMinutes>96*60 ? {label:"VANHA TIETO",cls:"stale"} : {label:"ED. PÄÄTÖS",cls:"manual"};
+      return quoteTooOld(h) ? {label:"VANHA TIETO",cls:"stale"} : {label:"ED. PÄÄTÖS",cls:"manual"};
     }
     const yahoo=/Yahoo/i.test(h.quoteProvider||"");
     if(yahoo && (h.quoteSource==="WORKER"||h.quoteSource==="HELSINKI_CACHE")){
@@ -1764,7 +1813,9 @@ function render(){
   notice.className="statusBox"+(valuationIncomplete?" statusBad":" muted")+
     ((!valuationIncomplete&&!valuationEstimate)||yearlessOnly?" hidden":"");
   notice.textContent=valuationIncomplete
-    ?"Salkun arvostus puutteellinen: "+quality.reason+". Kaikkia yhteislukuja ei voida laskea."
+    ?"Salkun arvostus puutteellinen: "+quality.reason+". Kaikkia yhteislukuja ei voida laskea. Hinta puuttuu: "+
+      rows.filter(r=>n(r.h.quantity)>0&&r.quality.status==="unavailable").map(r=>r.h.name||r.h.symbol).join(", ")+
+      ". Muiden omistusten arvo on yhteensä "+money(rows.filter(r=>r.quality.status!=="unavailable").reduce((a,r)=>a+r.val,0),state.baseCurrency)+"."
     :valuationEstimate?"≈ Salkun luvut ovat suuntaa antavia. "+quality.reason+". Tarkemmat lähdetiedot löydät yllä olevista lisätiedoista.":"";
   const tp=tv-tc,tpp=tc?tp/tc*100:0;
   $("portfolioProfit").textContent=valuationIncomplete?"Tuotto ei laskettavissa":
@@ -1780,16 +1831,19 @@ function render(){
   }else{
     $("quoteAge").textContent=state.quoteUpdatedAt?ago(state.quoteUpdatedAt):"Ei päivitetty";
   }
+  $("riskEmpty").classList.toggle("hidden",state.holdings.some(h=>h.assetType!=="fund"));
   renderPortfolioAnalysis(rows,valuationUnreliable);
   renderWhatIf(rows,valuationUnreliable,valuationEstimate);
   if(valuationUnreliable){
     // Never claim precise portfolio weights, concentration or risk budgets
     // while any nonempty position is unvalued.
-    $("accountSummary").innerHTML='<div class="summaryChip"><span>OST · vahvistettu</span><strong>—</strong></div><div class="summaryChip"><span>AOT · vahvistettu</span><strong>—</strong></div><div class="summaryChip"><strong>Tilikohtaiset arvot eivät saatavilla</strong></div>';
+    $("accountSummary").innerHTML='<div class="summaryChip"><span>OST · vahvistettu</span><strong>—</strong></div><div class="summaryChip"><span>AOT · vahvistettu</span><strong>—</strong></div>';
     $("portfolioPulse").innerHTML='<div class="muted">Salkkupainot: ei laskettavissa puuttuvien kurssitietojen vuoksi.</div>';
     $("targetMap").innerHTML='<div class="muted">Tavoite-erot: ei laskettavissa.</div>';
-    $("riskSummary").innerHTML='<div class="statusBox statusBad">Riskimittarit: ei laskettavissa, koska salkun hintatiedot ovat puutteelliset tai ristiriitaiset.</div>';
-    $("risks").innerHTML="";
+    $("riskSummary").innerHTML='<div class="statusBox statusBad" style="grid-column:1/-1;margin:0">Salkkutason riskimittarit: ei laskettavissa, koska salkun hintatiedot ovat puutteelliset tai ristiriitaiset. Suojatasot näkyvät osakkeille, joiden oma hinta on kunnossa.</div>';
+    // One unpriced holding hides everything measured against the portfolio total,
+    // but a stock's own protection level does not depend on the total.
+    renderRiskCards(rows.filter(r=>r.quality.status!=="unavailable"),0);
   }else{
     renderRiskDashboard(rows,tv);
   }
@@ -1811,11 +1865,11 @@ function render(){
 }
 
 function marketPhase(){
-  const d=new Date(), mins=d.getHours()*60+d.getMinutes();
-  if(mins<600) return "ennen Helsinkiä";
-  if(mins<990) return "Eurooppa auki · USA futuurit";
-  if(mins<1110) return "USA auki";
-  return "Helsinki kiinni / USA auki";
+  const phase=(tz,open,close)=>{
+    const p=zonedDateParts(Date.now(),tz),mins=n(p.hour)*60+n(p.minute);
+    return marketClosedDay(+p.year,+p.month,+p.day,tz)?"kiinni tänään":mins<open?"ei vielä auki":mins<close?"auki":"kiinni";
+  };
+  return "Helsinki "+phase("Europe/Helsinki",600,1110)+" · USA "+phase("America/New_York",570,960);
 }
 function mcAsset(key){ return marketContext?.assets?.[key]||null; }
 function marketStory(){
@@ -1851,7 +1905,6 @@ function renderMarketContext(){
     ["NQ_FUT","Nasdaq fut.","change","Kasvu ja teknologia"],
     ["SOX","SOX","change","Puolijohdesektori"],
     ["VIX","VIX","vol","USA:n odotettu heilunta"],
-    ["VSTOXX","VSTOXX","vol","Euroopan odotettu heilunta"],
     ["VXN","VXN","vol","Nasdaq-100:n odotettu heilunta"]
   ];
   const cells=defs.map(([k,label,mode,note])=>{
@@ -1871,7 +1924,6 @@ function renderMarketContext(){
   box.innerHTML=`<div class="marketContextHead"><div class="marketContextTitle">Markkinakonteksti</div><div class="marketContextPhase">${esc(marketPhase())}</div></div><div class="marketContextGrid">${cells}</div><div class="marketStory">${esc(marketStory())}</div>
   <details class="marketExplain"><summary>Mitä mittarit tarkoittavat?</summary><div class="detailsBody">
     <p><strong>VIX</strong> = S&P 500 -optioista johdettu noin 30 päivän odotettu heilunta. Korkeampi luku tarkoittaa suurempaa odotettua liikettä, ei automaattisesti laskua.</p>
-    <p><strong>VSTOXX</strong> = vastaava odotetun heilunnan mittari Euro Stoxx 50:lle.</p>
     <p><strong>VXN</strong> = Nasdaq-100:n odotettu noin 30 päivän heilunta.</p>
     <p><strong>SOX</strong> = puolijohdeyhtiöiden sektori-indeksi. Se auttaa erottamaan esimerkiksi AMD:n oman liikkeen koko sirusektorin liikkeestä.</p>
   </div></details>`;
@@ -1890,8 +1942,7 @@ function thesisFocus(h){
   return map[s]||"tulos, ohjeistus, kassavirta ja kilpailuasema";
 }
 function thesisSignal(h){
-  const sym=(h.symbol||"").toUpperCase();
-  const items=(portfolioNews?.items||[]).filter(x=>(x.symbol||"").toUpperCase()===sym).slice(0,3);
+  const items=newsForHolding(h).filter(x=>x.focus!==false&&Date.now()/1000-n(x.datetime)<14*86400).slice(0,3);
   if(!items.length) return {level:"NONE",label:"ei uutistriggeriä",reason:"Ei havaittua olennaista uutistriggeriä syötteessä."};
   const text=items.map(x=>`${x.headline||""} ${x.summary||""}`.toLowerCase()).join(" ");
   const neg=["profit warning","cuts guidance","cut guidance","lowers guidance","misses estimates","dividend cut","cuts dividend","liquidity","bankruptcy","capital raise","share offering","downgrade","tulosvaroitus","alentaa ohjeistusta","laskee ohjeistusta","heikentää näkymiä","leikkaa osinkoa","osinkoa leikataan","maksuvalmius","rahoitustarve"];
@@ -1903,9 +1954,9 @@ function thesisSignal(h){
 function ownerDecision(row,r,portfolioValue,budgetUse,overweightTarget){
   const h=row.h, thesis=thesisSignal(h);
   const mins=new Date().getHours()*60+new Date().getMinutes();
-  const isAMD=(h.symbol||"").toUpperCase()==="AMD";
+  const isAMD=(h.symbol||"").toUpperCase()==="AMD",isUS=marketTimeZone(h)==="America/New_York";
   const sectorBench=isAMD?mcAsset("SOX"):null;
-  const bench=sectorBench || (isAMD ? (mins>=990 ? mcAsset("NASDAQ") : mcAsset("NQ_FUT")) : mcAsset("HELSINKI"));
+  const bench=sectorBench || (isUS ? (mins>=990 ? mcAsset("NASDAQ") : mcAsset("NQ_FUT")) : isHelsinkiHolding(h) ? mcAsset("HELSINKI") : mcAsset("EUROPE"));
   const benchPct=bench?n(bench.day_change_pct):null;
   const stockPct=n(h.dayChangePct);
   const rel=benchPct==null?null:stockPct-benchPct;
@@ -1916,7 +1967,7 @@ function ownerDecision(row,r,portfolioValue,budgetUse,overweightTarget){
     : rel>=2?`${compareWord} vahvempi (+${rel.toFixed(1)} %-yks.)`
     : `lähellä ${compareWord} (${rel>=0?"+":""}${rel.toFixed(1)} %-yks.)`;
   const techLabel=r.status==="TRIGGERED"?"taso rikottu":r.status==="CRITICAL"?"lähellä tasoa":r.status==="WATCH"?"seuranta-alue":r.status==="STALE"?"data vanha":"normaali";
-  const portfolioLabel=overweightTarget?"ylipaino / ei lisäystä":budgetUse>100?"riskibudjetti yli":budgetUse>75?"riskibudjetti korkea":"ok";
+  const portfolioLabel=!portfolioValue?"paino ei tiedossa":overweightTarget?"ylipaino / ei lisäystä":budgetUse>100?"riskibudjetti yli":budgetUse>75?"riskibudjetti korkea":"ok";
 
   if(r.dataStale) return {severity:"WATCH",action:"ODOTA TUORE DATA",reason:"Hintadata ei ole riittävän tuore päätökseen.",techLabel,portfolioLabel,thesis,marketLabel};
   if(thesis.level==="NEG" && ["TRIGGERED","CRITICAL","WATCH"].includes(r.status))
@@ -1944,14 +1995,12 @@ function ownerDecision(row,r,portfolioValue,budgetUse,overweightTarget){
 function riskStatusRank(status){
   return {TRIGGERED:0,CRITICAL:1,WATCH:2,NO_STOP:3,STALE:4,OK:5,NO_PRICE:6}[status]??9;
 }
-function renderRiskDashboard(rows,portfolioValue){
+// portfolioValue 0 means the total is unknown: weights and budget use are left out.
+function renderRiskCards(rows,portfolioValue){
   $("risks").innerHTML="";
   renderMarketContext();
-  const stockRows=rows.filter(r=>r.h.assetType!=="fund");
-  $("riskEmpty").classList.toggle("hidden",stockRows.length>0);
-  const budgetPct=Math.max(.1,n(state.riskBudgetPct)||1.25);
-  const budgetEuro=portfolioValue*budgetPct/100;
-
+  const stockRows=rows.filter(r=>r.h.assetType!=="fund"&&(portfolioValue||n(r.h.quantity)>0));
+  const budgetEuro=portfolioValue*Math.max(.1,n(state.riskBudgetPct)||1.25)/100;
   const assessed=stockRows.map(row=>{
     const risk=evaluateRisk(row.h,portfolioValue,row.fx);
     const budgetUse=budgetEuro>0&&risk.activeStop?risk.riskEuro/budgetEuro*100:0;
@@ -1962,6 +2011,20 @@ function renderRiskDashboard(rows,portfolioValue){
     return {row,risk,budgetUse,overweightTarget,decision};
   });
 
+  const sevRank={CRIT:0,WATCH:1,OK:2};
+  assessed.sort((a,b)=>{
+    const sa=sevRank[a.decision.severity]??9, sb=sevRank[b.decision.severity]??9;
+    if(sa!==sb) return sa-sb;
+    const da=a.risk.distancePct==null?999:a.risk.distancePct;
+    const db=b.risk.distancePct==null?999:b.risk.distancePct;
+    return da-db;
+  }).forEach(x=>renderRiskCard(x.row,x.risk,portfolioValue,x.decision,x.budgetUse,x.overweightTarget));
+  return assessed;
+}
+function renderRiskDashboard(rows,portfolioValue){
+  const assessed=renderRiskCards(rows,portfolioValue);
+  const budgetPct=Math.max(.1,n(state.riskBudgetPct)||1.25);
+  const budgetEuro=portfolioValue*budgetPct/100;
   const actionable=assessed.filter(x=>x.risk.activeStop&&x.row.p);
   const totalRisk=actionable.reduce((a,x)=>a+n(x.risk.riskEuro),0);
   const checkNow=assessed.filter(x=>["WATCH","CRIT"].includes(x.decision.severity)).length;
@@ -1973,15 +2036,6 @@ function renderRiskDashboard(rows,portfolioValue){
     <div class="riskSummaryBox"><span>Stop-riski yhteensä</span><strong>${money(totalRisk,state.baseCurrency)}</strong></div>
     <div class="riskSummaryBox"><span>Budjetti / osake</span><strong>${budgetPct.toFixed(2)} % · ${money(budgetEuro,state.baseCurrency)}</strong></div>
     <div class="riskSummaryBox"><span>Yli budjetin / ilman suojaa</span><strong class="${overBudget?"neg":""}">${overBudget} / ${noProtection}</strong></div>`;
-
-  const sevRank={CRIT:0,WATCH:1,OK:2};
-  assessed.sort((a,b)=>{
-    const sa=sevRank[a.decision.severity]??9, sb=sevRank[b.decision.severity]??9;
-    if(sa!==sb) return sa-sb;
-    const da=a.risk.distancePct==null?999:a.risk.distancePct;
-    const db=b.risk.distancePct==null?999:b.risk.distancePct;
-    return da-db;
-  }).forEach(x=>renderRiskCard(x.row,x.risk,portfolioValue,x.decision,x.budgetUse,x.overweightTarget));
 }
 function renderRiskCard(row,r,portfolioValue,decision,budgetUse,overweightTarget){
   const h=row.h,p=row.p,d=document.createElement("div");
@@ -2011,7 +2065,7 @@ function renderRiskCard(row,r,portfolioValue,decision,budgetUse,overweightTarget
   const fillClass=budgetUse>100?"crit":budgetUse>75?"warn":"";
   const fillWidth=Math.min(100,Math.max(0,budgetUse));
 
-  d.innerHTML=`<div class="riskHead"><div><div class="symbol">${esc(h.symbol)}</div><div class="name">${esc(h.name||"")} · paino ${weight.toFixed(1)} %</div></div><span class="badge ${actionCls}">${esc(decision.action)}</span></div>
+  d.innerHTML=`<div class="riskHead"><div><div class="symbol">${esc(h.symbol)}</div><div class="name">${esc(h.name||"")}${portfolioValue?` · paino ${weight.toFixed(1)} %`:""}</div></div><span class="badge ${actionCls}">${esc(decision.action)}</span></div>
   <div class="decisionGrid">
     <div class="decisionCell"><span>Tekninen</span><strong>${esc(decision.techLabel)}</strong></div>
     <div class="decisionCell"><span>Salkku</span><strong>${esc(decision.portfolioLabel)}</strong></div>
@@ -2025,9 +2079,9 @@ function renderRiskCard(row,r,portfolioValue,decision,budgetUse,overweightTarget
     <div class="riskMetricMini"><span>Suojataso</span><strong>${r.activeStop?money(r.activeStop,h.currency):"—"}</strong></div>
     <div class="riskMetricMini"><span>Etäisyys</span><strong class="${r.distancePct!=null&&r.distancePct<=3?"neg":""}">${r.distancePct==null?"—":r.distancePct.toFixed(1)+" %"}</strong></div>
     <div class="riskMetricMini"><span>Stop-arvio €</span><strong>${r.activeStop?money(r.riskEuro,state.baseCurrency):"—"}</strong></div>
-    <div class="riskMetricMini"><span>Osuus salkusta</span><strong>${r.activeStop?riskShare.toFixed(1)+" %":"—"}</strong></div>
+    <div class="riskMetricMini"><span>Osuus salkusta</span><strong>${r.activeStop&&portfolioValue?riskShare.toFixed(1)+" %":"—"}</strong></div>
   </div>
-  ${r.activeStop?`<div class="riskDataLine">Riskibudjetista käytetty ${budgetUse.toFixed(0)} % · ${sizingText}</div><div class="riskBudgetBar"><div class="riskBudgetFill ${fillClass}" style="width:${fillWidth}%"></div></div>`:""}
+  ${r.activeStop&&portfolioValue?`<div class="riskDataLine">Riskibudjetista käytetty ${budgetUse.toFixed(0)} % · ${sizingText}</div><div class="riskBudgetBar"><div class="riskBudgetFill ${fillClass}" style="width:${fillWidth}%"></div></div>`:""}
   <div class="riskWhy"><strong>Teesissä seuraa:</strong> ${esc(thesisFocus(h))}</div>
   <div class="riskDataLine">${esc(stopType)} · kurssituoton puskuri ${pnlCushion>=0?"+":""}${pnlCushion.toFixed(1)} %${r.trend?` · trendi ${esc(r.trend)}`:""}${r.quoteAge?` · data ${esc(r.quoteAge)}`:""}${r.delayNote?` · ${esc(r.delayNote)}`:""}</div>
   <details class="learnHelp riskLearn"><summary>Mitä nämä riskiluvut tarkoittavat?</summary><div class="detailsBody"><p><strong>Etäisyys</strong> on kurssin ja laskennallisen suojatason ero prosentteina.</p><p><strong>Stop-arvio euroina</strong> = kurssin ja suojatason erotus × osakkeiden määrä × käytetty valuuttakurssi. Todellinen tappio voi ylittää arvion esimerkiksi kurssiaukossa.</p><p><strong>Riskibudjetti</strong> on itse valittu rajaus laskennalliselle altistukselle yhden osakkeen kohdalla, oletuksena 1,25 % salkusta.</p><p><strong>Teesi</strong> tarkoittaa syytä omistaa tai seurata yhtiötä. Uutisotsikko ei yksin todista, että teesi olisi muuttunut.</p></div></details>
@@ -2052,10 +2106,12 @@ function evaluateRisk(h,portfolioValue,fxRate){
   const referenceHigh=Math.max(n(h.highWatermark),n(high20),cur);
   const trail=n(h.trailingPct)>0?referenceHigh*(1-n(h.trailingPct)/100):null;
   const man=opt(h.manualStop);
-  const atrStop=atr?cur-2.5*atr:null;
+  // Hangs from the recent high. Measured from the current price it would follow
+  // the price down and could never be reached.
+  const atrStop=atr?Math.max(n(high20),cur)-2.5*atr:null;
 
   const suggestions=[["oma stop",man],["trailing",trail],["ATR",atrStop]]
-    .filter(([,x])=>x&&x>0&&x<cur*1.5);
+    .filter(([,x])=>x&&x>0);
   let active=null,stopType="";
   if(suggestions.length){
     suggestions.sort((a,b)=>b[1]-a[1]);
@@ -2065,7 +2121,7 @@ function evaluateRisk(h,portfolioValue,fxRate){
   const ageMs=h.quoteTimestamp?Date.now()-n(h.quoteTimestamp):null;
   const yahooDelayed=["HELSINKI_CACHE","WORKER"].includes(h.quoteSource) && /Yahoo/i.test(h.quoteProvider||"");
   const staleLimitMs=yahooDelayed?45*60*1000:60*60*1000;
-  const dataStale=ageMs!=null && ageMs>staleLimitMs;
+  const dataStale=ageMs!=null && ageMs>staleLimitMs && !quoteIsLastClose(h);
   const quoteAge=h.quoteTimestamp?quoteAgeShort(h):"";
   const delayNote=yahooDelayed?"Yahoo ~15 min viive":"";
 
@@ -2074,7 +2130,7 @@ function evaluateRisk(h,portfolioValue,fxRate){
       status:dataStale?"STALE":"NO_STOP",label:dataStale?"VANHA DATA":"EI SUOJAA",
       activeStop:null,distancePct:null,riskEuro:0,manualStop:man,trailingStop:trail,atrStop,atr,high20,low20,
       trend:h.riskTrend||"",dataStale,quoteAge,delayNote,
-      explanation:dataStale?"Kurssidatan ikä on yli tunnin eikä suojatasoa voida arvioida luotettavasti.":"Aseta oma stop tai trailing-prosentti. ATR-data antaa myöhemmin laskennallisen tason."
+      explanation:dataStale?"Kurssi ei ole tältä kaupankäyntijaksolta eikä suojatasoa voida arvioida luotettavasti.":"Aseta oma stop tai trailing-prosentti. ATR-data antaa myöhemmin laskennallisen tason."
     };
   }
 
@@ -2113,7 +2169,8 @@ async function loadSharedStatus(force=false){
     const r=await fetch(publicFeedUrl("portfolio-status.json"),{cache:"no-store"});
     if(!r.ok) throw new Error(`portfolio-status.json HTTP ${r.status}`);
     sharedStatus=await r.json();
-    marketContext=sharedStatus?.market_context||marketContext;
+    // The status feed often carries an empty object here; it must not wipe the real context.
+    if(sharedStatus?.market_context?.assets&&!marketContext?.assets)marketContext=sharedStatus.market_context;
     const assets=sharedStatus?.assets||{};
     for(const h of state.holdings||[]){
       if(h.assetType==="fund") continue;
@@ -2184,20 +2241,44 @@ async function loadRiskData(force=false){
     if(force) alert(`Riskidata ei latautunut: ${err.message||err}`);
   }
 }
+// News of one holding: stories the provider links to its listing, plus the shared feed.
+function newsForHolding(h){
+  if(h.assetType==="fund")return [];
+  const listing=instrumentListing(h),keys=new Set([normalizedIdText(h.symbol),instrumentDataKey(h),listing].filter(Boolean));
+  const own=listing?(instrumentClient?.peek(listing)?.news?.items||[]):[];
+  const shared=(portfolioNews?.items||[]).filter(x=>keys.has(normalizedIdText(x.symbol)));
+  return [...own.filter(x=>x.focus),...shared,...own.filter(x=>!x.focus)].map(x=>({...x,symbol:h.symbol}));
+}
+function newsLink(url){
+  try{const u=new URL(url);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}
+}
 function renderNews(){
   $("news").innerHTML="";
-  const raw=portfolioNews?.items?.length?portfolioNews.items:(state.news||[]);
-  const items=[...raw].sort((a,b)=>n(b.datetime)-n(a.datetime)).slice(0,14);
+  const stocks=state.holdings.filter(h=>h.assetType!=="fund");
+  const cutoff=Date.now()/1000-30*86400,seen=new Set(),items=[];
+  for(const h of stocks){
+    let count=0;
+    for(const x of newsForHolding(h)){
+      const key=cleanNameToken(x.headline);
+      if(count>=4)break;
+      if(!key||seen.has(key)||n(x.datetime)<cutoff)continue;
+      seen.add(key);items.push(x);count++;
+    }
+  }
+  items.sort((a,b)=>n(b.datetime)-n(a.datetime));
   $("newsEmpty").classList.toggle("hidden",items.length>0);
-  items.forEach(x=>{
-    const a=document.createElement(x.url?"a":"div");a.className="card news";
-    if(x.url){a.href=x.url;a.target="_blank";a.rel="noopener"}
+  $("newsEmpty").textContent=stocks.length?"Omistuksistasi ei löytynyt uutisia viimeisen 30 päivän ajalta.":"Lisää osakeomistus, niin näet sen uutiset tässä.";
+  items.slice(0,24).forEach(x=>{
+    const url=newsLink(x.url);
+    const a=document.createElement(url?"a":"div");a.className="card news";
+    if(url){a.href=url;a.target="_blank";a.rel="noopener noreferrer"}
     const rel=x.relevance>=8?'<span class="newsBadge">OLENNAINEN</span>':"";
-    a.innerHTML=`<div class="newsMeta">${esc(x.symbol)} · ${esc(x.source||"Lähde")} · ${x.datetime?ago(n(x.datetime)*1000):""}${rel}</div><div class="newsTitle">${esc(x.headline)}</div>${x.summary?`<div class="newsSummary">${esc(x.summary.slice(0,220))}</div>`:""}`;
+    a.innerHTML=`<div class="newsMeta">${esc(x.symbol)} · ${esc(x.source||"Lähde")} · ${ago(n(x.datetime)*1000)}${rel}</div><div class="newsTitle">${esc(x.headline)}</div>${x.summary?`<div class="newsSummary">${esc(x.summary.slice(0,220))}</div>`:""}`;
     $("news").appendChild(a);
   });
 }
 async function loadPortfolioNews(force=false){
+  if(force)await loadInstruments(true).catch(()=>{});
   try{
     const r=await fetch(publicFeedUrl("news-data.json"),{cache:"no-store"});
     if(!r.ok) throw new Error(`news-data.json HTTP ${r.status}`);
@@ -2210,6 +2291,7 @@ async function loadPortfolioNews(force=false){
   }
 }
 async function loadInsights(force=false){
+  if(force)await loadInstruments(true).catch(()=>{});
   try{
     const r=await fetch(publicFeedUrl("insights.json"),{cache:"no-store"});
     if(!r.ok) throw new Error(`insights.json HTTP ${r.status}`);
@@ -2261,8 +2343,8 @@ function renderWatch(k){
  const add=watchPrefs[k].added.filter(x=>!known.has(x));
  const hidden=watchPrefs[k].hidden.filter(x=>known.has(x));
  const button=(ticker,action,title)=>'<button type="button" class="watchAction" data-watch-action="'+action+'" data-watch-kind="'+k+'" data-watch-ticker="'+esc(ticker)+'">'+title+'</button>';
- let html='<p class="watchNote">Omat seurattavat tallentuvat vain tähän selaimeen. Lisäyksille ei lasketa pisteitä ilman datapalvelun tukea.</p>';
- if(add.length)html+='<strong>Omat lisäykset – ei vielä analyysiä</strong>'+add.map(t=>'<div class="watchItem"><span>'+esc(t)+'</span>'+button(t,"remove","Poista")+'</div>').join('');
+ let html='<p class="watchNote">Omat seurattavat tallentuvat vain tähän selaimeen. Niille lasketaan samat pisteet kuin listan muille yhtiöille.</p>';
+ if(add.length)html+='<strong>Omat lisäykset</strong>'+add.map(t=>'<div class="watchItem"><span>'+esc(t)+'</span>'+button(t,"remove","Poista")+'</div>').join('');
  if(hidden.length)html+='<strong>Piilotetut yhtiöt</strong>'+hidden.map(t=>'<div class="watchItem"><span>'+esc(t)+'</span>'+button(t,"restore","Palauta")+'</div>').join('');
  if(!add.length&&!hidden.length)html+='<p class="watchNote">Ei omia lisäyksiä tai piilotettuja yhtiöitä.</p>';
  el.innerHTML=html;
@@ -2280,7 +2362,15 @@ function editWatch(k,action,x){
  else if(action==="remove")pref.added=pref.added.filter(y=>y!==t);
  else return false;
  try{localStorage.setItem(WATCH_KEY,JSON.stringify(watchPrefs))}catch{return false}
- renderInsights();return true;
+ renderInsights();
+ if(action==="add")loadInstruments(false).then(()=>{
+  const q=instrumentClient?.peek(t)?.quote;
+  // Do not overwrite feedback about a later addition.
+  const note=$(k==="dividends"?"dividendWatchFeedback":"rocketWatchFeedback");
+  if(q&&note.dataset.ticker===t)note.textContent=["ok","stale"].includes(q.status)?t+" lisätty listalle.":t+": "+instrumentProblem(q)+".";
+  renderInsights();
+ }).catch(()=>{});
+ return true;
 }
 document.addEventListener("click",e=>{
  const help=e.target.closest("[data-metric-help]");
@@ -2292,7 +2382,7 @@ document.addEventListener("click",e=>{
   const k=add.dataset.watchAdd,input=$(k==="dividends"?"dividendWatchInput":"rocketWatchInput"),note=$(k==="dividends"?"dividendWatchFeedback":"rocketWatchFeedback"),t=tickerCode(input?.value);
   if(!t){note.textContent="Anna pörssitunnus, esimerkiksi FSKRS.HE.";return}
   if(!editWatch(k,"add",t)){note.textContent="Lisäys ei onnistunut tai lista on täynnä.";return}
-  input.value="";note.textContent="Lisätty omaan seurantaan. Uudelle tunnukselle ei vielä ole pisteytystä.";return
+  input.value="";note.dataset.ticker=t;note.textContent="Haetaan tunnuksen "+t+" tietoja…";return
  }
  const action=e.target.closest("[data-watch-action]");
  if(action)editWatch(action.dataset.watchKind,action.dataset.watchAction,action.dataset.watchTicker);
@@ -2302,8 +2392,20 @@ function renderInsights(){
   const divList=$("dividendList"),rocketList=$("rocketList");
   if(!divList||!rocketList) return;
   divList.innerHTML="";rocketList.innerHTML="";
-  const dividends=(insights?.dividends||[]).filter(x=>!watchPrefs.dividends.hidden.includes(tickerCode(x.ticker)));
-  const rockets=(insights?.rockets||[]).filter(x=>!watchPrefs.rockets.hidden.includes(tickerCode(x.ticker)));
+  const withOwn=(kind,part)=>{
+    const base=watchUniverse(kind),known=new Set(base.map(x=>tickerCode(x.ticker)));
+    const own=watchPrefs[kind].added.filter(t=>!known.has(t)).map(t=>{
+      const d=instrumentClient?.peek(t),a=d?.[part];
+      return {own:true,ticker:t,name:d?.name||t,market:d?.quote?.value?.exchange||"",
+        ...(a?.status==="ok"?a:{pending:d?"Pisteitä ei voi laskea: "+instrumentProblem(a)+".":"Haetaan tietoja…"})};
+    });
+    return [...base.filter(x=>!watchPrefs[kind].hidden.includes(tickerCode(x.ticker))),...own]
+      .sort((a,b)=>(a.pending?1:0)-(b.pending?1:0)||n(b.score)-n(a.score));
+  };
+  const dividends=withOwn("dividends","dividends"),rockets=withOwn("rockets","radar");
+  const ownBadge=x=>x.own?' <span class="newsBadge">OMA</span>':"";
+  const cardAction=(x,kind)=>`<div class="insightCardActions"><button type="button" class="watchAction" data-watch-action="${x.own?"remove":"hide"}" data-watch-kind="${kind}" data-watch-ticker="${esc(x.ticker)}">${x.own?"Poista omista":"Piilota listalta"}</button></div>`;
+  const pendingCard=(x,kind)=>`<div class="insightTitle">${esc(x.name)}${ownBadge(x)}</div><div class="name">${esc(x.ticker)}</div><div class="insightReason">${esc(x.pending)}</div>${cardAction(x,kind)}`;
   renderWatch("dividends");renderWatch("rockets");
   $("dividendEmpty").classList.toggle("hidden",dividends.length>0);
   $("rocketEmpty").classList.toggle("hidden",rockets.length>0);
@@ -2312,28 +2414,32 @@ function renderInsights(){
   $("rocketUpdated").textContent=updated?`Analyysi päivitetty ${updated} · seulottu ${insights?.rocket_universe_count||0} yhtiötä.`:"";
 
   dividends.forEach((x,i)=>{
-    const d=document.createElement("div");d.className="card";
-    d.innerHTML=`<div class="insightHead"><div><div class="insightTitle"><span class="rank">${i+1}</span>${esc(x.name)}</div><div class="name">${esc(x.ticker)} · ${esc(x.label||"")}</div></div><div class="score ${scoreClass(x.score)}">${metricHelpHtml("dividendScore","Pisteet")}<br>${Math.round(n(x.score))}</div></div>
+    const d=document.createElement("div");d.className="card";d.dataset.ticker=x.ticker;
+    if(x.pending){d.innerHTML=pendingCard(x,"dividends");divList.appendChild(d);return}
+    if(x.own)x.reason=`TTM-osinko ${n(x.yield_pct).toFixed(1)} %, osinkoa ${x.dividend_years}/5 viime vuodesta, 12 kk ${pct(x.return_12m)}.`;
+    d.innerHTML=`<div class="insightHead"><div><div class="insightTitle"><span class="rank">${i+1}</span>${esc(x.name)}${ownBadge(x)}</div><div class="name">${esc(x.ticker)} · ${esc(x.label||"")}</div></div><div class="score ${scoreClass(x.score)}">${metricHelpHtml("dividendScore","Pisteet")}<br>${Math.round(n(x.score))}</div></div>
       <div class="metricGrid">
         <div class="metricBox"><span>${metricHelpHtml("yield","Osinkotuotto")}</span><strong>${n(x.yield_pct).toFixed(1)} %</strong></div>
         <div class="metricBox"><span>${metricHelpHtml("years","Osinkovuosia")}</span><strong>${n(x.dividend_years)}/5</strong></div>
         <div class="metricBox"><span>${metricHelpHtml("ret12","12 kk")}</span><strong class="${n(x.return_12m)>=0?"pos":"neg"}">${pct(x.return_12m)}</strong></div>
         <div class="metricBox"><span>${metricHelpHtml("drawdown","Max pudotus")}</span><strong class="neg">${pct(x.max_drawdown)}</strong></div>
       </div>
-      <div class="insightReason">${esc(x.reason||"").replace(/^TTM-osinko/,metricHelpHtml("ttm","TTM-osinko"))}</div><div class="insightCardActions"><button type="button" class="watchAction" data-watch-action="hide" data-watch-kind="dividends" data-watch-ticker="${esc(x.ticker)}">Piilota listalta</button></div>`;
+      <div class="insightReason">${esc(x.reason||"").replace(/^TTM-osinko/,metricHelpHtml("ttm","TTM-osinko"))}</div>${cardAction(x,"dividends")}`;
     divList.appendChild(d);
   });
 
   rockets.forEach((x,i)=>{
-    const d=document.createElement("div");d.className="card";
-    d.innerHTML=`<div class="insightHead"><div><div class="insightTitle"><span class="rank">${i+1}</span>${esc(x.name)}</div><div class="name">${esc(x.ticker)} · ${esc(x.market||"")}</div></div><div class="score ${scoreClass(x.score)}">${metricHelpHtml("radarScore","Pisteet")}<br>${Math.round(n(x.score))}</div></div>
+    const d=document.createElement("div");d.className="card";d.dataset.ticker=x.ticker;
+    if(x.pending){d.innerHTML=pendingCard(x,"rockets");rocketList.appendChild(d);return}
+    if(x.own)x.reason=`52v huippuun ${n(x.distance_high).toFixed(1)} %, 20 pv volatiliteetti ${n(x.volatility).toFixed(1)} %, volyymi ${n(x.volume_ratio).toFixed(1)}×.`;
+    d.innerHTML=`<div class="insightHead"><div><div class="insightTitle"><span class="rank">${i+1}</span>${esc(x.name)}${ownBadge(x)}</div><div class="name">${esc(x.ticker)} · ${esc(x.market||"")}</div></div><div class="score ${scoreClass(x.score)}">${metricHelpHtml("radarScore","Pisteet")}<br>${Math.round(n(x.score))}</div></div>
       <div class="metricGrid">
         <div class="metricBox"><span>${metricHelpHtml("momentum","1 kk")}</span><strong class="${n(x.m1)>=0?"pos":"neg"}">${pct(x.m1)}</strong></div>
         <div class="metricBox"><span>${metricHelpHtml("momentum","3 kk")}</span><strong class="${n(x.m3)>=0?"pos":"neg"}">${pct(x.m3)}</strong></div>
         <div class="metricBox"><span>${metricHelpHtml("momentum","6 kk")}</span><strong class="${n(x.m6)>=0?"pos":"neg"}">${pct(x.m6)}</strong></div>
         <div class="metricBox"><span>${metricHelpHtml("volume","Volyymi")}</span><strong>${n(x.volume_ratio).toFixed(1)}×</strong></div>
       </div>
-      <div class="insightReason">${esc(x.label||"")} · ${esc(x.reason||"")} · riski ${esc(x.risk||"—")}</div><div class="insightCardActions"><button type="button" class="watchAction" data-watch-action="hide" data-watch-kind="rockets" data-watch-ticker="${esc(x.ticker)}">Piilota listalta</button></div>`;
+      <div class="insightReason">${esc(x.label||"")} · ${esc(x.reason||"")} · riski ${esc(x.risk||"—")}</div>${cardAction(x,"rockets")}`;
     rocketList.appendChild(d);
   });
 }
@@ -2400,7 +2506,7 @@ function openDlg(id=null){
       const key=String(h.fundQuoteKey||h.symbol||"");
       $("fundPriceSource").value=[...$("fundPriceSource").options].some(o=>o.value===key)?key:"";
     }
-    $("manualPrice").value=h.assetType==="fund"?(h.manualPrice??""):(h.manualPrice||h.currentPrice||"");
+    $("manualPrice").value=h.manualPrice??"";
     $("manualStop").value=h.manualStop||"";
     $("trailing").value=h.trailingPct??12;
     $("riskClass").value=h.riskClass||"medium";
@@ -2616,8 +2722,24 @@ function saveHolding(){
      (editedFundIsin&&editedFundIsin!==normalizedIdText(h.navBinding.isin)))){
     delete h.navBinding;delete h.navOptIn;delete h.navObservation;delete h.navDiagnostic;
   }
+  if(symbolChanged){
+    // Observations of the previous listing must not describe the new one.
+    for(const key of ["currentPrice","quoteTimestamp","dayChangePct","quoteSource","quoteProvider","quoteHealth",
+      "highWatermark","atr","high20","low20","riskTrend","sharedAlert"])delete h[key];
+    if(h.manualPrice===opt(old.manualPrice))h.manualPrice=null;
+  }
+  if(!fundForm&&h.manualPrice&&(symbolChanged||h.manualPrice!==opt(old.manualPrice))){
+    // Valid until the market data has a newer trade than this moment.
+    Object.assign(h,{currentPrice:h.manualPrice,quoteTimestamp:Date.now(),dayChangePct:0,quoteRealtime:false,
+      quoteSource:"USER_ENTERED",quoteProvider:"Syötetty käsin",quoteHealth:{status:"manual",checkedAt:Date.now()}});
+  }
   if(!h.currentPrice&&h.manualPrice)h.currentPrice=h.manualPrice;h.highWatermark=Math.max(n(h.highWatermark),n(h.currentPrice),n(h.manualPrice));const i=state.holdings.findIndex(x=>x.id===id);if(i>=0)state.holdings[i]=h;else state.holdings.push(h);save();render();$("dlg").close();
   if(i<0&&h.assetType==="fund")onNewFundsSaved([h.id]);
+  if(!fundForm&&(i<0||symbolChanged||h.currency!==old.currency))refreshAfterChange();
+}
+// A refresh already under way may have started before the change: run a new one after it.
+function refreshAfterChange(){
+  Promise.resolve(refreshMarketInFlight).catch(()=>{}).then(()=>refreshMarket(false)).catch(()=>{});
 }
 
 function openAccountReview(){
@@ -2703,6 +2825,42 @@ async function loadWorkerData(force=false,retries=2){
   throw lastErr||new Error("Worker-dataa ei saatu");
 }
 
+// Any listing, not only the seven in the shared feeds: price, risk levels, scores and
+// news from the Worker's /instrument. Only the ticker leaves the device.
+let instrumentClient=null;
+const instrumentClientReady=import("./engine/instrument-client.mjs")
+  .then(m=>instrumentClient=m.createInstrumentClient({origin:MARKET_WORKER_URL}))
+  .catch(err=>{console.info("Osakekohtainen haku ei käytettävissä:",String(err));return null});
+function instrumentListing(h){
+  return h.assetType==="fund"?"":tickerCode(finnhubSymbol(h));
+}
+async function loadInstruments(force=false){
+  const client=await instrumentClientReady;
+  if(!client)return;
+  const held=state.holdings.map(instrumentListing);
+  const symbols=[...new Set([...held,...watchPrefs.dividends.added,...watchPrefs.rockets.added].filter(Boolean))];
+  await Promise.all(symbols.map(symbol=>client.lookup(symbol,{force})));
+}
+function applyInstrumentRisk(h,instrument){
+  const r=instrument?.risk;
+  if(r?.status!=="ok"||!quotedCurrencyMatches(instrument,h))return;
+  h.atr=n(r.atr14)||h.atr;h.high20=n(r.high20)||h.high20;h.low20=n(r.low20)||h.low20;h.riskTrend=r.trend||h.riskTrend||"";
+}
+function instrumentProblem(part){
+  return ({"unknown-symbol":"tunnusta ei löydy, tarkista pörssipääte (esim. KNEBV.HE)",
+    "unsupported-instrument-type":"tunnus ei ole osake tai ETF",
+    "unsupported-currency":"listauksen valuuttaa ei tueta",
+    "too-little-history":"kurssihistoriaa on liian vähän","history-missing":"kurssihistoria puuttuu",
+    "no-dividend-events":"lähteessä ei ole osinkoja viideltä vuodelta"})[part?.reason]||
+    String(part?.reason||"tietoa ei saatu");
+}
+function quoteFailureReason(h,listing,instrument,key){
+  const q=instrument?.quote;
+  if(q?.value&&!quotedCurrencyMatches(q.value,h))
+    return `${listing} noteerataan valuutassa ${q.value.currency}, mutta omistuksen valuutta on ${h.currency||"puuttuu"}`;
+  return `ei kurssia symbolille ${listing||key}`+(q?`: ${instrumentProblem(q)}`:"");
+}
+
 let refreshMarketInFlight=null;
 let alphaPublicNavReader=null;
 // Coalesce explicit and automatic refreshes. Never race two writes to the same
@@ -2734,7 +2892,8 @@ async function runMarketRefresh(showErrors=false){
 
   const [workerResult, githubResult]=await Promise.allSettled([
     loadWorkerData(showErrors,2),
-    loadHelsinkiData(2)
+    loadHelsinkiData(2),
+    loadInstruments(showErrors)
   ]);
 
   if(workerResult.status==="fulfilled") workerData=workerResult.value;
@@ -2840,7 +2999,16 @@ async function runMarketRefresh(showErrors=false){
       }
 
       // Freshest valid quote wins. Worker is primary when timestamps are equal.
-      const candidates=[workerQuote,fallback]
+      const listing=instrumentListing(h);
+      const instrument=listing?instrumentClient?.peek(listing):null;
+      applyInstrumentRisk(h,instrument);
+      let direct=null;
+      const dq=instrument?.quote?.value;
+      if(dq&&["ok","stale"].includes(instrument.quote.status)&&quotedCurrencyMatches(dq,h)&&validQuoteTime(dq.observedAt)){
+        direct={price:Number(dq.price),timestamp:Number(dq.observedAt),changePct:n(dq.changePct),
+          provider:dq.source||"Yahoo Finance",realtime:false,source:"WORKER"};
+      }
+      const candidates=[workerQuote,direct,fallback]
         .filter(Boolean)
         .sort((a,b)=>{
           const dt=n(b.timestamp)-n(a.timestamp);
@@ -2849,7 +3017,14 @@ async function runMarketRefresh(showErrors=false){
         });
 
       const best=candidates[0];
-      if(!best) throw new Error(`ei kurssia symbolille ${key}`);
+      if(!best) throw new Error(quoteFailureReason(h,listing,instrument,key));
+      // An older trade never replaces a newer price, whether fetched or typed in.
+      if(validPositive(h.currentPrice)&&validQuoteTime(h.quoteTimestamp)&&Number(h.quoteTimestamp)>best.timestamp){
+        h.quoteHealth={status:h.quoteSource==="USER_ENTERED"?"manual":"ok",provider:h.quoteProvider,
+          checkedAt:Date.now(),observedAt:h.quoteTimestamp};
+        stockOk++;
+        continue;
+      }
 
       h.currentPrice=best.price;
       h.quoteTimestamp=best.timestamp;
@@ -2963,19 +3138,6 @@ async function runMarketRefresh(showErrors=false){
   loadSharedStatus(false).catch(()=>{});
   loadRiskData(false).catch(()=>{});
 }
-async function refreshNews(){
-  if(!state.apiKey)return alert("Lisää Finnhub API -avain Asetuksissa.");$("newsBtn").disabled=true;const out=[],seen=new Set();
-  for(const h of state.holdings){try{const arr=await companyNews(h.providerSymbol||h.symbol);for(const x of arr){const k=x.url||x.headline;if(seen.has(k))continue;seen.add(k);out.push({symbol:h.symbol,headline:x.headline||"Uutinen",summary:x.summary||"",source:x.source||"",url:x.url||"",datetime:n(x.datetime)})}}catch{}}
-  state.news=out.sort((a,b)=>b.datetime-a.datetime).slice(0,50);save();renderNews();$("newsBtn").disabled=false
-}
-async function quote(s){
-  const r=await fetch(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(s)}&token=${encodeURIComponent(state.apiKey)}`);
-  let j={};try{j=await r.json()}catch{}
-  if(!r.ok) throw new Error(`HTTP ${r.status}${j.error?": "+j.error:""}`);
-  if(j.error) throw new Error(j.error);
-  if(!n(j.c)) throw new Error(`Finnhub ei palauttanut kurssia symbolille ${s}`);
-  return j
-}
 async function loadHelsinkiData(retries=3){
   let lastErr=null;
   const base=new URL(publicFeedUrl("market-data.json"));
@@ -3066,29 +3228,15 @@ async function testNordnet(){
     const stamp=j.generated_at?new Date(j.generated_at).toLocaleString("fi-FI"):"—";
     box.className="statusBox statusOk";
     box.textContent=`Worker toimii 7/7. FORTUM ${n(fortum.price).toFixed(2)} EUR · AMD ${n(amd.price).toFixed(2)} USD · generoitu ${stamp}.`;
+    const free=await (await instrumentClientReady)?.lookup("NOKIA.HE",{force:true});
+    box.textContent+=free?.quote?.status==="ok"||free?.quote?.status==="stale"
+      ?" Haku muille osakkeille toimii."
+      :" Haku muille osakkeille ei toimi: "+instrumentProblem(free?.quote)+".";
   }catch(err){
     box.className="statusBox statusBad";
     box.textContent=`Worker ei latautunut: ${err.message||err}`;
   }
 }
-async function testFinnhub(){
-  const box=$("apiStatus");
-  state.apiKey=$("apiKey").value.trim();save();
-  if(!state.apiKey){box.className="statusBox statusBad";box.textContent="API-avain puuttuu.";return}
-  box.className="statusBox muted";box.textContent="Testataan Finnhub-avainta uutis-/historiatoimintoja varten...";
-  try{
-    const amd=await quote("AMD");
-    box.className="statusBox statusOk";
-    const aStamp=amd.t ? new Date(n(amd.t)*1000).toLocaleString("fi-FI") : "—";
-    box.textContent=`Finnhub-avain toimii. AMD ${amd.c} USD · ${aStamp}. Kurssien pääsyöte kulkee silti Cloudflare Workerin kautta.`;
-  }catch(err){
-    box.className="statusBox statusBad";
-    box.textContent=`Finnhub-testissä ongelma: ${err.message||err}`;
-  }
-}
-async function candle(s){const to=Math.floor(Date.now()/1000),from=to-100*86400;const r=await fetch(`https://finnhub.io/api/v1/stock/candle?symbol=${encodeURIComponent(s)}&resolution=D&from=${from}&to=${to}&token=${encodeURIComponent(state.apiKey)}`);const j=await r.json();if(j.s!=="ok")return[];return j.c.map((c,i)=>({close:n(c),high:n(j.h[i]),low:n(j.l[i])}))}
-function atr(c,p=14){if(c.length<p+1)return null;const tr=[];for(let i=1;i<c.length;i++){const pc=c[i-1].close;tr.push(Math.max(c[i].high-c[i].low,Math.abs(c[i].high-pc),Math.abs(c[i].low-pc)))}const t=tr.slice(-p);return t.length===p?t.reduce((a,b)=>a+b,0)/p:null}
-async function companyNews(s){const to=new Date(),from=new Date(Date.now()-14*86400000),d=x=>x.toISOString().slice(0,10);const r=await fetch(`https://finnhub.io/api/v1/company-news?symbol=${encodeURIComponent(s)}&from=${d(from)}&to=${d(to)}&token=${encodeURIComponent(state.apiKey)}`);return await r.json()}
 async function fxRate(from,to){
   const src=String(from||"").trim().toUpperCase();
   const dst=String(to||"").trim().toUpperCase();
@@ -3615,6 +3763,7 @@ function commitPendingImport(){
   pendingImport=null;$("importReviewDlg").close();
   alert("Käsitelty "+count+" omistusta: "+merged.added+" lisätty, "+merged.updated+" päivitetty."+(unresolved?" "+unresolved+" jäi tarkoituksella tunnistamatta.":""));
   onNewFundsSaved(state.holdings.filter(h=>h.assetType==="fund"&&!beforeIds.has(String(h.id))).map(h=>h.id));
+  refreshAfterChange();
 }
 
 function exportBackup(){const {apiKey,...backupState}=state;const b=new Blob([JSON.stringify(backupState,null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=`osakevahti-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(u)}
@@ -3687,7 +3836,6 @@ async function importBackup(e){
     state=candidate;
     $("baseCurrency").value=state.baseCurrency;
     $("riskBudgetPct").value=state.riskBudgetPct??1.25;
-    $("apiKey").value=state.apiKey||"";
     render();
   }catch(err){
     alert("Varmuuskopiota ei palautettu: "+(err?.message||"Virheellinen JSON"));
@@ -4442,14 +4590,14 @@ updateInstallStatus();
 render();
 loadInsights(false).catch(()=>{});
 loadPortfolioNews(false).catch(()=>{});
+loadInstruments(false).then(()=>{renderInsights();renderNews()}).catch(()=>{});
 loadMarketContext(false).catch(()=>{});
 loadSharedStatus(false).catch(()=>{});
 loadRiskData(false).catch(()=>{});
 let lastAutoRefresh=0;
 function helsinkiMarketLikelyOpen(){
   const d=new Date();
-  const day=d.getDay();
-  if(day===0 || day===6) return false;
+  if(marketClosedDay(d.getFullYear(),d.getMonth()+1,d.getDate(),"Europe/Helsinki")) return false;
   const mins=d.getHours()*60+d.getMinutes();
   return mins>=9*60+55 && mins<=18*60+35;
 }

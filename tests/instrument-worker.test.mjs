@@ -1,0 +1,95 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import worker from '../worker/worker.js';
+import {chartInstrumentData,instrumentNews,listingSymbol} from '../worker/instrument-data.mjs';
+
+const DAY=86400000,now=Date.UTC(2026,11,23,17);
+const near=(a,b,e=1e-9)=>assert.ok(Math.abs(a-b)<e,`${a} != ${b}`);
+// 400 daily bars rising 0.1 a day; the last bar is the quote's own trading day.
+function chart(change=()=>{}){
+  const timestamp=Array.from({length:400},(_,i)=>(now-9*3600000-(399-i)*DAY)/1000);
+  const close=timestamp.map((_,i)=>100+i/10);
+  const result={
+    meta:{symbol:'NEWX.HE',currency:'EUR',instrumentType:'EQUITY',regularMarketPrice:140,regularMarketTime:now/1000,
+      gmtoffset:7200,chartPreviousClose:50,longName:'New X Oyj',fullExchangeName:'Helsinki'},
+    timestamp,indicators:{quote:[{close,high:close.map(x=>x+1),low:close.map(x=>x-1),volume:close.map(()=>1000)}]},
+    events:{dividends:{a:{date:now/1000-30*86400,amount:2},b:{date:now/1000-180*86400,amount:5}}}};
+  change(result);
+  return {chart:{result:[result]}};
+}
+const read=change=>chartInstrumentData('NEWX.HE',chart(change),now);
+
+test('any listing gets a dated price, day change from the previous session, risk levels and scores',()=>{
+  const x=read();
+  assert.equal(x.quote.status,'ok');
+  assert.equal(x.quote.value.observedAt,now);
+  near(x.quote.value.changePct,(140/139.8-1)*100); // bar 398, not chartPreviousClose
+  near(x.risk.atr14,2);near(x.risk.high20,140.9);near(x.risk.low20,137);assert.equal(x.risk.trend,'nousu');
+  near(x.radar.m1,(139.9/137.8-1)*100);near(x.radar.volume_ratio,1);near(x.radar.distance_high,0);
+  assert.equal(x.dividends.amount,7);near(x.dividends.yield_pct,7/139.9*100);
+});
+test('scores follow the formula of the scheduled lists',()=>{
+  const x=read(),d=x.dividends;
+  const r12=(139.9/114.7-1)*100;
+  near(d.score,(7/139.9*100/7)*35+d.dividend_years/5*30+(r12+25)/55*20+15);
+  const {m1,m3,m6}=x.radar;
+  near(x.radar.score,(m1+10)/40*25+(m3+15)/75*25+(m6+20)/120*20+.2/1.7*12+13+5);
+});
+test('empty bars are skipped but a broken or holey history is refused',()=>{
+  assert.equal(read(r=>{r.indicators.quote[0].close[50]=null}).radar.status,'ok');
+  for(const change of [r=>{for(let i=0;i<40;i++)r.indicators.quote[0].close[i]=null},r=>{r.indicators.quote[0].close[9]=-1},r=>{r.timestamp[9]=r.timestamp[8]}]){
+    const x=read(change);
+    assert.equal(x.quote.status,'ok');assert.equal(x.quote.value.changePct,null);
+    for(const part of [x.risk,x.radar,x.dividends])assert.equal(part.status,'unavailable');
+  }
+});
+test('missing or invalid dividends are never scored as zero',()=>{
+  assert.equal(read(r=>{delete r.events}).dividends.reason,'no-dividend-events');
+  assert.equal(read(r=>{r.events.dividends.a.amount=-2}).dividends.status,'error');
+  assert.equal(read(r=>{r.events.dividends.a.currency='USD'}).dividends.status,'error');
+});
+test('wrong identity, pence quotes, bad prices and future times are refused',()=>{
+  for(const meta of [{symbol:'OTHER'},{currency:'GBp'},{regularMarketPrice:0},{regularMarketPrice:null},{regularMarketTime:null},{regularMarketTime:now/1000+7200}])
+    assert.equal(read(r=>Object.assign(r.meta,meta)).quote.status,'error',JSON.stringify(meta));
+  assert.equal(read(r=>{r.meta.instrumentType='INDEX'}).quote.status,'unavailable');
+  assert.equal(read(r=>{r.meta.regularMarketTime-=5*86400}).quote.status,'stale');
+  assert.equal(listingSymbol('https://attacker.test'),'');
+});
+test('news must be linked to the listing, have a safe address and a real date',()=>{
+  const item={relatedTickers:['NEWX.HE'],title:'Results',publisher:'P',link:'https://example.test/a',providerPublishTime:now/1000};
+  const x=instrumentNews('NEWX.HE',{news:[item,item,{...item,relatedTickers:['OTHER'],link:'https://example.test/b'},
+    {...item,link:'javascript:alert(1)'},{...item,link:'https://example.test/c',providerPublishTime:0}]},now);
+  assert.equal(x.items.length,1);
+  assert.equal(instrumentNews('NEWX.HE',{},now).status,'unavailable');
+});
+
+async function call(path,upstream){
+  const original=globalThis.fetch,calls=[];
+  globalThis.fetch=async url=>{calls.push(new URL(url));return upstream(new URL(url))};
+  try{
+    const response=await worker.fetch(new Request('https://worker.test'+path),{}, {waitUntil(){}});
+    return {response,data:await response.json(),calls};
+  }finally{globalThis.fetch=original}
+}
+test('endpoint searches news by company name and keeps the quote when news fails',async()=>{
+  const real=Date.now;Date.now=()=>now;
+  try{
+    const {response,data,calls}=await call('/instrument?symbol=NEWX.HE',url=>url.pathname.includes('/search')?new Response('',{status:429}):Response.json(chart()));
+    assert.equal(response.status,200);assert.equal(response.headers.get('Cache-Control'),'no-store');
+    assert.equal(data.quote.value.price,140);assert.equal(data.news.status,'error');
+    assert.equal(calls[1].searchParams.get('q'),'New X Oyj');
+  }finally{Date.now=real}
+});
+test('unknown and malformed symbols',async()=>{
+  const unknown=await call('/instrument?symbol=NOPE.HE',()=>new Response('{}',{status:404}));
+  assert.equal(unknown.data.quote.reason,'unknown-symbol');assert.equal(unknown.calls.length,1);
+  for(const symbol of ['https://other.test','nokia.he','']){
+    const bad=await call('/instrument?symbol='+encodeURIComponent(symbol),()=>assert.fail('no request expected'));
+    assert.equal(bad.response.status,400);
+  }
+});
+test('the old status feed still answers on the root path',async()=>{
+  globalThis.caches={default:{match:async()=>undefined,put:async()=>{}}};
+  const {data}=await call('/?fresh=1',()=>new Response('',{status:500})).finally(()=>{delete globalThis.caches});
+  assert.equal(data.schema_version,'worker-v1.2');assert.equal(data.health.failed,7);
+});
