@@ -1,0 +1,23 @@
+name: Worker tests
+
+# Tests only. Deployment stays in worker-deploy.yml.
+on:
+  pull_request:
+    paths:
+      - "worker/**"
+      - "tests/*-worker.test.mjs"
+      - ".github/workflows/worker-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/alerts-worker.test.mjs tests/instrument-worker.test.mjs

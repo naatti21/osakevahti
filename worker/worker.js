@@ -1,4 +1,6 @@
 import { chartInstrumentData, instrumentNews, listingSymbol } from "./instrument-data.mjs";
+import { alertsResponse } from "./alerts.mjs";
+export { AlertBox } from "./alerts.mjs";
 
 const CACHE_TTL_SECONDS = 60;
 const RESOLVER_CACHE_SECONDS = 300;
@@ -324,6 +326,9 @@ async function instrumentResponse(url, ctx) {
 
 export default {
   async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (url.pathname.startsWith("/alerts/")) return alertsResponse(request, env, url);
+
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders });
     }
@@ -331,8 +336,6 @@ export default {
     if (request.method !== "GET") {
       return jsonResponse({ error: "Method not allowed" }, 405);
     }
-
-    const url = new URL(request.url);
 
     if (url.pathname === "/resolve") {
       const q = String(url.searchParams.get("q") || "").trim();
@@ -368,7 +371,7 @@ export default {
         {
           ok: true,
           service: "osakevahti-market-worker",
-          version: "worker-v1.3",
+          version: "worker-v1.4",
           time: new Date().toISOString(),
         },
         200,
