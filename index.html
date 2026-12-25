@@ -175,6 +175,10 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
 .compareBar{height:6px;border-radius:3px;background:#0e1216;margin:8px 0;overflow:hidden}.compareBar i{display:block;height:100%;background:#9aa7b4}
 .compareFacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:13px}.compareFacts span{display:block;color:var(--muted);font-size:11px}
 .watchNote{font-size:11px;color:var(--muted);line-height:1.4}
+.alertActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.alertActions button{min-height:44px}
+.alertRow{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px;gap:8px;align-items:end;padding:9px 0;border-bottom:1px solid var(--line)}.alertRow>div{align-self:center;font-size:13px;overflow-wrap:anywhere}.alertRow small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.alertRow label{font-size:11px;color:var(--muted)}.alertRow input{margin-top:3px;padding:10px 8px;min-height:44px;font-size:14px}
+.alertLog{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.4}.alertLog span{display:block;color:var(--muted);font-size:11px}
 .insightCardActions{display:flex;justify-content:flex-end;margin-top:7px}
 @media(max-width:480px){#dividendPanel .metricGrid,#rocketPanel .metricGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#dividendPanel .metricBox span,#rocketPanel .metricBox span{font-size:11px;white-space:normal;overflow:visible;text-overflow:unset}#dividendPanel .metricBox strong,#rocketPanel .metricBox strong{font-size:13px}}
 /* Mobile OCR/table import: readable full-width source editors. */
@@ -207,7 +211,7 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
 </head>
 <body>
 <header class="top">
-  <div><div class="eyebrow">ALPHA · v2.19.0</div><h1>Osakevahti Alpha</h1></div>
+  <div><div class="eyebrow">ALPHA · v2.20.0</div><h1>Osakevahti Alpha</h1></div>
   <button id="refreshBtn" title="Päivitä">↻</button>
 </header>
 
@@ -265,6 +269,15 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
 </section>
 
 <section id="riskView" class="view">
+  <div class="section"><div><div class="eyebrow">BOTTI VAHTII PUOLESTASI</div><h2>Hälytykset</h2></div></div>
+  <div class="card" id="alertsCard">
+    <div id="alertsStatus" role="status">Saat ilmoituksen puhelimeen, kun omistamasi tai seuraamasi osake liikkuu poikkeuksellisesti, vaikka sovellus olisi kiinni. Botti ei osta eikä myy.</div>
+    <div class="alertActions"><button type="button" class="primary" id="alertsOn">Ota hälytykset käyttöön</button><button type="button" class="hidden" id="alertsTest">Kokeile ilmoitusta</button><button type="button" class="hidden" id="alertsOff">Lopeta hälytykset</button></div>
+    <div id="alertsFeedback" class="watchNote" style="margin-top:7px" role="status"></div>
+    <details class="alertHelp learnHelp hidden" id="alertsLimits"><summary>Omat hintarajat</summary><div class="detailsBody"><p>Raja on osakkeen omassa valuutassa. Jätä kenttä tyhjäksi, jos et tarvitse rajaa. Lisää muita osakkeita alempaa kohdasta Riskivertailu.</p><div id="alertRows"></div></div></details>
+    <details class="alertHelp learnHelp hidden" id="alertsHistory"><summary>Viimeisimmät ilmoitukset</summary><div class="detailsBody" id="alertLog"></div></details>
+    <details class="alertHelp learnHelp"><summary>Milloin botti ilmoittaa ja mitä se tietää?</summary><div class="detailsBody"><p><strong>Poikkeuksellinen päivä:</strong> kurssi on muuttunut vähintään 3 % ja 1,5 kertaa sen, mitä osake tavallisesti vaihtelee päivässä.</p><p><strong>Suojataso:</strong> kurssi alittaa ATR-suojatason eli 20 päivän huipun miinus 2,5 × ATR.</p><p><strong>Oma raja:</strong> kurssi saavuttaa asettamasi ylä- tai alarajan.</p><p>Kurssit tarkistetaan 5 minuutin välein arkisin klo 9–23. Helsingin kurssit voivat olla noin 15 minuuttia jäljessä. Rahastoja ei vahdita, koska niiden arvo päivittyy kerran päivässä.</p><p>Palvelimelle tallentuvat tämän laitteen ilmoitusosoite, osakkeiden nimet, tunnukset ja rajat. Omistusten määriä tai arvoja ei lähetetä. Ilmoitus ei ole osto- tai myyntisuositus.</p></div></details>
+  </div>
   <div class="section"><div><div class="eyebrow">SUOJATASOT</div><h2>Riskivahti</h2></div></div>
   <p class="muted introCompact">Omistajan päätöstuki yhdistää teknisen tason, salkkupainon, markkinan ja uutistriggerit. Punainen tekninen taso ei yksin tarkoita myyntiä.</p>
   <div id="marketContext" class="card marketContextCard"></div>
@@ -449,7 +462,7 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
     <summary>Huolto</summary>
     <div class="detailsBody">
       <button id="resetBtn" class="danger">Tyhjennä kaikki paikallinen data</button>
-      <p class="muted small" style="margin:12px 0 0">Osakevahti Alpha · v2.19.0 · pikanäkymä näyttää aina viimeisimmän kurssin, myös markkinoiden ollessa kiinni. Tarkemmat luvut voi avata erikseen.</p>
+      <p class="muted small" style="margin:12px 0 0">Osakevahti Alpha · v2.20.0 · pikanäkymä näyttää aina viimeisimmän kurssin, myös markkinoiden ollessa kiinni. Tarkemmat luvut voi avata erikseen.</p>
     </div>
   </details>
 </section>
@@ -2477,6 +2490,123 @@ function insightRows(kind){
     .filter(x=>!insightView[kind].market||x.market===insightView[kind].market)
     .sort((a,b)=>(a.pending?1:0)-(b.pending?1:0)||n(b.score)-n(a.score)).map((x,i)=>({...x,place:i+1,rank:i<SCAN_PLACES?i+1:"–"}));
 }
+// Price alerts. The Worker checks the listings and sends the push messages; this
+// device keeps the switch, a random id and the limits. Amounts are never sent.
+const ALERTS_KEY="osakevahti.alpha.alerts.v1",ALERTS_MAX=30;
+let alertPrefs=(()=>{let x={};try{x=JSON.parse(localStorage.getItem(ALERTS_KEY)||"{}")||{}}catch{}
+  return {id:/^[a-f0-9]{64}$/.test(x.id||"")?x.id:"",limits:x.limits&&typeof x.limits==="object"?x.limits:{}}})();
+let alertServer=null,alertSent="",alertTimer=0,alertProblem="",alertBusy=false;
+function saveAlertPrefs(){localStorage.setItem(ALERTS_KEY,JSON.stringify(alertPrefs))}
+function alertItems(){
+  const names=new Map();
+  for(const h of state.holdings){const t=instrumentListing(h);if(t&&!names.has(t))names.set(t,h.name)}
+  for(const t of watchPrefs.risk.added)if(!names.has(t))names.set(t,"");
+  return [...names].slice(0,ALERTS_MAX).map(([symbol,name])=>{
+    const x=alertPrefs.limits[symbol]||{};
+    return {symbol,name:String(name||instrumentClient?.peek(symbol)?.name||symbol).slice(0,80),above:validPositive(x.above)?x.above:null,below:validPositive(x.below)?x.below:null};
+  });
+}
+async function alertRequest(action,body){
+  const res=await fetch(MARKET_WORKER_URL+"/alerts/"+action,{method:body?"POST":"GET",credentials:"omit",cache:"no-store",signal:AbortSignal.timeout(12000),
+    ...(body?{headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{})});
+  const data=await res.json().catch(()=>null);
+  if(data?.error)throw new Error({"too-many-devices":"hälytykset ovat jo käytössä viidellä laitteella","too-many-symbols":"laitteilla on yhteensä yli 30 osaketta"}[data.error]||"palvelin hylkäsi pyynnön ("+data.error+")");
+  // An older Worker answers every path with its fixed list and HTTP 200.
+  if(!res.ok||data?.version!==1)throw new Error("kurssipalvelu ei vielä tue hälytyksiä");
+  return data;
+}
+async function alertSubscription(){
+  const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,no)=>setTimeout(()=>no(new Error("sovelluksen taustaosa ei käynnistynyt, lataa sivu uudelleen")),10000))]);
+  const {publicKey}=await alertRequest("key");
+  const key=Uint8Array.from(atob(publicKey.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+  let sub=await reg.pushManager.getSubscription();
+  const old=sub?.options?.applicationServerKey;
+  if(old&&String(new Uint8Array(old))!==String(key)){await sub.unsubscribe();sub=null}
+  return (sub||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})).toJSON();
+}
+async function sendAlerts(){
+  if(!alertPrefs.id||alertBusy)return;
+  alertBusy=true;
+  const items=alertItems(),sent=JSON.stringify(items);
+  try{
+    if(Notification.permission!=="granted")throw new Error("ilmoitukset on estetty tämän laitteen asetuksissa");
+    const answer=await alertRequest("save",{id:alertPrefs.id,subscription:await alertSubscription(),items});
+    alertServer=answer;alertSent=sent;alertProblem="";
+  }catch(err){alertProblem=String(err?.message||err);alertSent=sent}
+  finally{alertBusy=false}
+  renderAlerts();
+}
+async function readAlertStatus(){
+  if(!alertPrefs.id)return;
+  try{
+    const answer=await alertRequest("status",{id:alertPrefs.id});
+    if(!answer.registered)return void await sendAlerts();
+    alertServer=answer;alertProblem="";
+  }catch(err){alertProblem=String(err?.message||err)}
+  renderAlerts();
+}
+function renderAlerts(){
+  const on=!!alertPrefs.id,box=$("alertsStatus");
+  $("alertsOn").classList.toggle("hidden",on);
+  for(const id of ["alertsTest","alertsOff","alertsLimits"])$(id).classList.toggle("hidden",!on);
+  const log=on&&alertServer?.log||[];
+  $("alertsHistory").classList.toggle("hidden",!log.length);
+  if(!on)return;
+  const items=alertItems(),when=ms=>new Date(ms).toLocaleString("fi-FI",{weekday:"short",hour:"2-digit",minute:"2-digit"});
+  if(alertProblem)box.innerHTML=`<strong class="neg">Hälytykset eivät toimi nyt</strong><br>Syy: ${esc(alertProblem)}.`;
+  else if(!alertServer)box.textContent="Yhdistetään hälytyspalveluun…";
+  else if(!items.length)box.innerHTML="<strong>Hälytykset ovat päällä</strong><br>Vahdittavaa ei vielä ole. Lisää osake salkkuun tai Riskivertailuun.";
+  else box.innerHTML=`<strong class="${alertServer.failedChecks?"neg":"pos"}">${alertServer.failedChecks?"Kursseja ei juuri nyt saada":"Hälytykset ovat päällä"}</strong><br>Vahdissa ${items.length} ${items.length===1?"osake":"osaketta"}${items.length===ALERTS_MAX?" (enimmäismäärä)":""}. `+
+    `${alertServer.checkedAt?"Tarkistettu "+ago(alertServer.checkedAt)+".":"Ensimmäinen tarkistus alkaa hetken päästä."}${alertServer.nextCheckAt>Date.now()+10*60000?" Seuraava tarkistus "+when(alertServer.nextCheckAt)+".":""}`;
+  // Never rebuild the fields under the user's finger.
+  if(!$("alertRows").contains(document.activeElement))$("alertRows").innerHTML=items.map(x=>{
+    const last=alertServer?.last?.[x.symbol],field=(key,label)=>`<label>${label}<input inputmode="decimal" autocomplete="off" data-alert-symbol="${esc(x.symbol)}" data-alert-key="${key}" aria-label="${esc(x.name)}: ${label.toLowerCase()}" value="${x[key]===null?"":esc(String(x[key]).replace(".",","))}"></label>`;
+    return `<div class="alertRow"><div>${esc(x.name)}<small>${last?.price?esc(money(last.price,last.currency)):last?"Kurssia ei saada":esc(x.symbol)}</small></div>${field("below","Alaraja")}${field("above","Yläraja")}</div>`;
+  }).join("");
+  $("alertLog").innerHTML=log.map(x=>`<div class="alertLog"><span>${esc(new Date(x.at).toLocaleString("fi-FI",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"}))}</span><strong>${esc(x.title)}</strong><br>${esc(x.body)}</div>`).join("");
+  // Changed holdings, followed shares or limits reach the bot without a separate save.
+  if(alertSent&&JSON.stringify(items)!==alertSent){clearTimeout(alertTimer);alertTimer=setTimeout(sendAlerts,800)}
+}
+$("alertsOn").onclick=async()=>{
+  const note=$("alertsFeedback"),button=$("alertsOn");
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){note.textContent="Tämä selain ei tue ilmoituksia. Asenna Osakevahti Chromella Asetukset-sivulta.";return}
+  button.disabled=true;note.textContent="Otetaan käyttöön…";
+  try{
+    if(await Notification.requestPermission()!=="granted")throw new Error("ilmoituksia ei sallittu. Salli ne selaimen sivustoasetuksista ja yritä uudelleen");
+    alertPrefs.id=[...crypto.getRandomValues(new Uint8Array(32))].map(x=>x.toString(16).padStart(2,"0")).join("");
+    await sendAlerts();
+    if(alertProblem)throw new Error(alertProblem);
+    saveAlertPrefs();note.textContent="";
+    setTimeout(readAlertStatus,5000);
+  }catch(err){
+    alertPrefs.id="";alertProblem="";alertSent="";renderAlerts();
+    note.textContent="Käyttöönotto ei onnistunut: "+String(err?.message||err)+".";
+  }finally{button.disabled=false}
+};
+$("alertsTest").onclick=async()=>{
+  const note=$("alertsFeedback");note.textContent="Lähetetään…";
+  try{
+    const {result}=await alertRequest("test",{id:alertPrefs.id});
+    note.textContent=result==="sent"?"Ilmoitus lähetetty. Sen pitäisi näkyä muutamassa sekunnissa. Jos ei näy, tarkista puhelimen ilmoitusasetukset.":"Ilmoitusta ei voitu toimittaa. Lopeta hälytykset ja ota ne uudelleen käyttöön.";
+  }catch(err){note.textContent="Lähetys ei onnistunut: "+String(err?.message||err)+"."}
+};
+$("alertsOff").onclick=async()=>{
+  const note=$("alertsFeedback");
+  try{await alertRequest("remove",{id:alertPrefs.id})}
+  catch(err){note.textContent="Lopetus ei onnistunut: "+String(err?.message||err)+". Yritä uudelleen.";return}
+  try{await (await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription())?.unsubscribe()}catch{}
+  clearTimeout(alertTimer);alertPrefs.id="";alertServer=null;alertSent="";alertProblem="";saveAlertPrefs();renderAlerts();
+  $("alertsStatus").textContent="Hälytykset ovat pois päältä. Tämän laitteen tiedot on poistettu palvelimelta.";note.textContent="";
+};
+$("alertRows").addEventListener("change",e=>{
+  const {alertSymbol,alertKey}=e.target.dataset,note=$("alertsFeedback"),text=e.target.value.replace(/\s/g,"").replace(",",".");
+  if(!alertSymbol)return;
+  if(text&&!validPositive(text)){note.textContent="Raja on oltava luku, esimerkiksi 4,50.";e.target.setAttribute("aria-invalid","true");return}
+  e.target.removeAttribute("aria-invalid");
+  alertPrefs.limits[alertSymbol]={...alertPrefs.limits[alertSymbol],[alertKey]:text?Number(text):null};
+  saveAlertPrefs();note.textContent=text?"Raja tallennettu.":"Raja poistettu.";renderAlerts();
+});
+document.querySelector('.nav[data-view="riskView"]').addEventListener("click",()=>void readAlertStatus());
 // Comparison of owned and followed shares by their typical daily range.
 const RISK_BENCHMARK="EUNL.DE";
 function riskCompareRows(){
@@ -2516,6 +2646,7 @@ function renderMarketChips(kind){
 }
 function renderInsights(){
   renderRiskCompare();
+  renderAlerts();
   const divList=$("dividendList"),rocketList=$("rocketList");
   if(!divList||!rocketList) return;
   divList.innerHTML="";rocketList.innerHTML="";
@@ -4720,6 +4851,7 @@ render();
 loadInsights(false).catch(()=>{});
 loadPortfolioNews(false).catch(()=>{});
 loadInstruments(false).then(()=>{renderInsights();renderNews()}).catch(()=>{});
+instrumentClientReady.then(()=>sendAlerts());
 loadMarketContext(false).catch(()=>{});
 loadSharedStatus(false).catch(()=>{});
 loadRiskData(false).catch(()=>{});

@@ -49,7 +49,7 @@ if (!html.includes('<title>Osakevahti Alpha</title>') ||
 const sw = await readFile(join(root, 'sw.js'), 'utf8');
 if (!sw.includes('k.startsWith("osakevahti-shell-")') ||
     !sw.includes('caches.match(') || sw.includes('await cache.put(') ||
-    !sw.includes('const CACHE = "osakevahti-shell-v2.19.0-alpha-market-scan1";')) {
+    !sw.includes('const CACHE = "osakevahti-shell-v2.20.0-alpha-alerts1";')) {
   throw new Error('Missing locked service-worker safety guards');
 }
 

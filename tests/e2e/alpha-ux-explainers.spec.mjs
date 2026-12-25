@@ -3,7 +3,7 @@ import {test,expect} from '@playwright/test';
 // Synthetic-only UX oracles. No real holdings, credentials or deployments.
 test('Alpha uses one semantic version and keeps optional technical settings collapsed',async({page})=>{
   await page.goto('/index.html');
-  await expect(page.locator('header .eyebrow')).toHaveText('ALPHA · v2.19.0');
+  await expect(page.locator('header .eyebrow')).toHaveText('ALPHA · v2.20.0');
   await page.locator('.nav[data-view="settingsView"]').click();
   const advanced=page.locator('#settingsView .techOptions');
   await expect(advanced).not.toHaveAttribute('open', '');
@@ -35,7 +35,7 @@ test('technical Worker never appears as a user-facing data status',async({page})
 test('risk terminology is explained on demand without adding an onboarding mode',async({page})=>{
   await page.goto('/index.html');
   await page.locator('.nav[data-view="riskView"]').click();
-  const help=page.locator('#riskView details.learnHelp').first();
+  const help=page.locator('#riskView details.learnHelp:not(.alertHelp)').first();
   await expect(help).not.toHaveAttribute('open','');
   await help.locator('summary').click();
   await expect(help).toHaveAttribute('open','');
