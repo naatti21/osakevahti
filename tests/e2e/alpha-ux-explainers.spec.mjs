@@ -3,7 +3,7 @@ import {test,expect} from '@playwright/test';
 // Synthetic-only UX oracles. No real holdings, credentials or deployments.
 test('Alpha uses one semantic version and keeps optional technical settings collapsed',async({page})=>{
   await page.goto('/index.html');
-  await expect(page.locator('header .eyebrow')).toHaveText('ALPHA · v2.17.9');
+  await expect(page.locator('header .eyebrow')).toHaveText('ALPHA · v2.18.0');
   await page.locator('.nav[data-view="settingsView"]').click();
   const advanced=page.locator('#settingsView .techOptions');
   await expect(advanced).not.toHaveAttribute('open', '');
@@ -11,7 +11,8 @@ test('Alpha uses one semantic version and keeps optional technical settings coll
   await advanced.locator('summary').click();
   await expect(page.locator('#testNordnetBtn')).toBeVisible();
   await expect(page.locator('#testNordnetBtn')).toHaveText('Testaa kurssipalvelu');
-  await expect(page.locator('#apiKey')).toBeVisible();
+  // The free course service covers every listing, so no personal API key is asked for.
+  await expect(page.locator('#apiKey')).toHaveCount(0);
 });
 
 test('technical Worker never appears as a user-facing data status',async({page})=>{

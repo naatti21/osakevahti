@@ -1,59 +1,48 @@
-# Osakevahti v1
+# Osakevahti
 
-Kevyt henkilökohtainen PWA salkun, stop-tasojen ja omistuskohtaisten uutisten seurantaan.
+Kevyt henkilökohtainen PWA salkun, suojatasojen ja omistuskohtaisten uutisten seurantaan.
+Projektin nykytila, avoimet asiat ja tehdyt päätökset: [PROJECT_STATE.md](PROJECT_STATE.md).
 
-## Miksi tämä rakenne
+## Kanavat
 
-- Ei Streamlitiä eikä backend-pakkoa.
-- Toimii GitHub Pagesissa tavallisena staattisena sivuna.
-- Asennettavissa Androidin kotinäyttöön PWA:na.
-- Omistukset ja Finnhub-avain tallennetaan vain selaimen `localStorage`en.
-- Repo ei sisällä henkilökohtaista salkkua eikä API-avaimia.
+| Kanava | Haara | Osoite |
+|---|---|---|
+| Tuotanto | `main` | https://naatti21.github.io/osakevahti/ |
+| Alpha | `deploy/osakevahti-alpha-20261013` | https://osakevahti-alpha-naatti21.pages.dev/ |
 
-## Käyttöönotto GitHub Pagesissa
+Merge Alpha-haaraan julkaisee Alphan automaattisesti testien jälkeen
+([ohje](docs/ALPHA-AUTOMATIC-CLOUDFLARE-DEPLOY.md)). Merge `main`iin julkaisee tuotannon, datasyötteet ja,
+jos `worker/` muuttui, kurssipalvelun, jota molemmat kanavat käyttävät.
 
-1. Korvaa vanhan repon tiedostot tämän paketin sisällöllä.
-2. GitHubissa: **Settings → Pages**.
-3. Kohdassa **Build and deployment** valitse **Deploy from a branch**.
-4. Branch: `main`, folder: `/ (root)`.
-5. Tallenna ja odota Pages-linkin valmistumista.
-6. Avaa linkki Androidin Chromessa → selaimen valikko → **Lisää aloitusnäyttöön / Asenna sovellus**.
+## Mistä tiedot tulevat
 
-## Finnhub
+- **Omistukset** tallennetaan vain selaimen `localStorage`en. Repossa ei ole henkilökohtaista salkkua eikä API-avaimia.
+- **Osakkeet ja ETF:t:** Cloudflare Workerin `GET /instrument?symbol=KNEBV.HE` palauttaa yhden listauksen kurssin,
+  ATR(14):n, 20 päivän huipun ja pohjan, Rocket Radar- ja osinkopisteet sekä uutiset (lähde Yahoo Finance).
+  Palveluun lähtee vain tunnus. Käyttäjä ei tarvitse API-avainta.
+- **Yhteiset syötteet** (GitHub Pages): markkinakonteksti, osinko- ja Radar-listat sekä rahastojen NAV-arvot.
+- **Valuutat:** Frankfurter. Jos kurssia ei saada, viimeisin onnistunut säilyy ja luku merkitään arvioksi.
+- **Käsin syötetty kurssi** on voimassa, kunnes markkinadatasta saadaan sitä uudempi kauppa.
 
-Luo Finnhub API -avain ja syötä se sovelluksessa kohtaan **Asetukset**.
-Avainta ei kirjoiteta lähdekoodiin.
+Kurssi hylätään, jos sen valuutta ei ole sama kuin omistuksen. Pensseinä noteerattuja Lontoon osakkeita ei tueta.
 
-App käyttää Finnhubia:
-- kurssille (`quote`)
-- historiadatalle (`stock/candle`) ATR 14 -laskentaa varten
-- yhtiöuutisille (`company-news`)
-
-Jos tietty instrumentti ei ole Finnhubin paketissasi tai symboli eroaa välittäjän symbolista,
-syötä `Finnhub-symboli` erikseen. Nykykurssin voi myös syöttää käsin.
-
-## Valuuttamuunnos
-
-Valuuttamuunnos käyttää Frankfurter API:a. Jos valuuttakurssia ei saada verkosta, appi säilyttää viimeisen onnistuneen kurssin.
-
-## Stop-logiikka
+## Suojatasot
 
 Riskivahti laskee:
-- käyttäjän oman stopin
-- trailing-stopin korkeimmasta appin näkemästä kurssista
-- ATR 14 × 2,5 -tason, jos historiadataa saadaan
 
-Aktiiviseksi suojatasoksi valitaan korkein käytettävissä oleva näistä.
-Jos ATR:ää ei ole, käyttöliittymä voi käyttää hankintahintaan perustuvaa varatasoa riskiluokan mukaan.
+- käyttäjän oman stopin
+- trailing-stopin korkeimmasta sovelluksen näkemästä kurssista tai 20 päivän huipusta
+- ATR-tason: 20 päivän huippu (tai nykykurssi, jos se on korkeampi) − 2,5 × ATR(14)
+
+Aktiivinen suojataso on näistä korkein. Pörssin ollessa kiinni viimeisin päätöskurssi on ajantasainen.
+Jos salkun jokin hinta puuttuu, painot ja riskibudjetti jätetään laskematta, mutta suojatasot näkyvät.
 
 Tämä on päätöksenteon apuväline. Se ei tee kauppoja.
 
-## Tärkeä rajoitus v1
+## Rajoitus: ei hälytyksiä sovelluksen ollessa kiinni
 
-Selain ei voi luotettavasti valvoa kursseja taustalla silloin, kun sovellus ei ole käynnissä.
-v1:n ilmoitukset tarkistetaan päivityksen yhteydessä.
-
-Seuraava vaihe on erillinen kevyt taustavahti, joka mahdollistaa aidot push-hälytykset.
+Selain ei valvo kursseja taustalla. Tasot tarkistetaan, kun sovellus on auki ja päivittyy.
+Aidot push-hälytykset vaatisivat erillisen taustavahdin.
 
 ## CSV
 

@@ -46,11 +46,11 @@ jobs:
         run: |
           set -euo pipefail
           cd dist-alpha
-          zip -qr ../osakevahti-alpha-v2.17.9-pages.zip .
+          zip -qr ../osakevahti-alpha-v2.18.0-pages.zip .
       - uses: actions/upload-artifact@v4
         with:
-          name: osakevahti-alpha-v2.17.9-pages
-          path: osakevahti-alpha-v2.17.9-pages.zip
+          name: osakevahti-alpha-v2.18.0-pages
+          path: osakevahti-alpha-v2.18.0-pages.zip
           if-no-files-found: error
           retention-days: 30
   optional-cloudflare-deploy:
@@ -77,7 +77,7 @@ jobs:
       - uses: actions/download-artifact@v4
         if: steps.credentials.outputs.available == 'yes'
         with:
-          name: osakevahti-alpha-v2.17.9-pages
+          name: osakevahti-alpha-v2.18.0-pages
       - name: Inspect exact Pages project and production branch
         if: steps.credentials.outputs.available == 'yes'
         shell: bash
@@ -100,7 +100,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist-alpha
-          unzip -q osakevahti-alpha-v2.17.9-pages.zip -d dist-alpha
+          unzip -q osakevahti-alpha-v2.18.0-pages.zip -d dist-alpha
           npx --yes wrangler@4 pages deploy dist-alpha \
             --project-name=osakevahti-alpha-naatti21 \
             --branch="$PRODUCTION_BRANCH" \
@@ -112,7 +112,7 @@ jobs:
           set -euo pipefail
           node --input-type=module <<'NODE'
           const base="https://osakevahti-alpha-naatti21.pages.dev";
-          const items=[["/","ALPHA · v2.17.9"],["/","id=\"navLinkPanel\""],["/sw.js","osakevahti-shell-v2.17.9-alpha-fund-onboard1"],["/engine/public-nav-backup.mjs","async function search(query"],["/engine/nav-consent.mjs","navConsentForHolding"]];
+          const items=[["/","ALPHA · v2.18.0"],["/","id=\"navLinkPanel\""],["/sw.js","osakevahti-shell-v2.18.0-alpha-any-listing1"],["/engine/public-nav-backup.mjs","async function search(query"],["/engine/nav-consent.mjs","navConsentForHolding"]];
           let success=false;
           for(let n=0;n<8;n++){
             const found=await Promise.all(items.map(async ([path,needle])=>{
