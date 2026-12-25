@@ -1,6 +1,6 @@
 // Pure functions: one Yahoo daily chart (5 y, dividends) -> quote, risk levels and
-// the same dividend / radar scores that .github/workflows/pages.yml calculates for
-// its fixed lists. No storage, no network, no company list.
+// the same dividend / radar scores used by scripts/build-insights.mjs for
+// the published lists. No storage, no network, no company list.
 export const INSTRUMENT_DATA_VERSION = 1;
 const DAY = 86400000;
 const QUOTE_MAX_AGE = 96 * 3600000;

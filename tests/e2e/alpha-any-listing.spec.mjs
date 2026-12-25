@@ -56,8 +56,8 @@ test('a listing outside the shared feed gets price, risk levels and its own news
   await expect(page.locator('#news .card')).toHaveCount(2);
   await expect(page.locator('#news a.card')).toHaveCount(1);
   await expect(page.locator('#news a.card')).toHaveAttribute('href','https://example.com/a');
-  // Only the ticker leaves the device: no quantity, price or account.
-  expect(new Set(requested)).toEqual(new Set(['?symbol=KNEBV.HE']));
+  // Only the ticker leaves the device: no quantity, price or account. EUNL.DE is the market benchmark.
+  expect(new Set(requested)).toEqual(new Set(['?symbol=KNEBV.HE','?symbol=EUNL.DE']));
 });
 
 test('a price in another currency is refused and the holding is named in the warning',async({page})=>{

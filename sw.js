@@ -1,4 +1,4 @@
-const CACHE = "osakevahti-shell-v2.18.0-alpha-any-listing1";
+const CACHE = "osakevahti-shell-v2.19.0-alpha-market-scan1";
 const SHELL = [
   "./",
   "./index.html",

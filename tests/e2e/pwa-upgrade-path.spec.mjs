@@ -8,7 +8,7 @@ import { readFile } from 'node:fs/promises';
 test.use({ serviceWorkers: 'allow' });
 
 const KEY = 'osakevahti.single.v1';
-const CURRENT_CACHE = 'osakevahti-shell-v2.18.0-alpha-any-listing1';
+const CURRENT_CACHE = 'osakevahti-shell-v2.19.0-alpha-market-scan1';
 const LEGACY_CACHE = 'osakevahti-shell-v2.17.6-alpha';
 const FAILED_CACHE = 'osakevahti-shell-qa-broken-v2';
 const OTHER_CACHE = 'visual-academy-qa-shell-v1';
@@ -58,8 +58,8 @@ async function controlledServer() {
         (version === 'old' ? 'v1' : version === 'new' ? 'v2' : 'failed-v2') + '">';
       // Test-only HTML marker, NOT an application-code modification.
       const servedHtml=version==='old'
-        ? html.replace('ALPHA · v2.18.0','ALPHA · v2.17.6')
-          .replace('Osakevahti Alpha · v2.18.0','Osakevahti Alpha · v2.17.6')
+        ? html.replace('ALPHA · v2.19.0','ALPHA · v2.17.6')
+          .replace('Osakevahti Alpha · v2.19.0','Osakevahti Alpha · v2.17.6')
         : html;
       send(200, servedHtml.replace('<head>', '<head>' + marker), mimetypes['.html']);
       return;
@@ -171,7 +171,7 @@ test('PWA update: old installed shell becomes new offline shell without changing
     const cacheResult = await page.evaluate(async name => {
       const keys = await caches.keys();
       const resp = await caches.match('/visual-academy/launch');
-      const shell = await caches.open('osakevahti-shell-v2.18.0-alpha-any-listing1');
+      const shell = await caches.open('osakevahti-shell-v2.19.0-alpha-market-scan1');
       const html = await shell.match('/index.html');
       return {keys, other:resp ? await resp.text() : null, shell:html ? await html.text() : null};
     }, OTHER_CACHE);
@@ -179,7 +179,7 @@ test('PWA update: old installed shell becomes new offline shell without changing
     expect(cacheResult.keys).not.toContain(LEGACY_CACHE);
     expect(cacheResult.other).toBe('OTHER_APP_OFFLINE_SAFE');
     expect(cacheResult.shell).toContain('name="qa-installed-build" content="v2"');
-    expect(cacheResult.shell).toContain('ALPHA · v2.18.0');
+    expect(cacheResult.shell).toContain('ALPHA · v2.19.0');
 
     // Real Chromium offline navigation against updated SW. No reseeding.
     await context.setOffline(true);

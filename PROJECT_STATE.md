@@ -4,16 +4,18 @@ Päivitetty 2026-12-25. Lue tämä ensin ja päivitä samassa PR:ssä, kun jokin
 
 ## Nykytila
 
-- Alpha v2.18.0 on kehityskanava ja selvästi tuotantoa (`main`) edellä. Kanavat: [README](README.md#kanavat).
+- Alpha v2.19.0 on kehityskanava ja selvästi tuotantoa (`main`) edellä. Kanavat: [README](README.md#kanavat).
 - Alpha hakee minkä tahansa osakkeen tai ETF:n Workerin reitiltä `/instrument`. Worker julkaistaan vain `main`ista.
   Vanha Worker vastaa joka polkuun kiinteällä listalla; Alpha tunnistaa sen ja kertoo, ettei hakua vielä tueta.
+
+- Osinkokoneet ja Rocket Radar tulevat koko markkinan hausta (`scripts/build-insights.mjs` `main`issa, enintään 4 h välein).
+  Haku julkaisee 75 parasta sekä kaikki pisteytetyt suomalaiset. Riskivertailu lasketaan selaimessa `/instrument`-vastauksista.
 
 ## Tärkeät tiedostot
 
 - `index.html`: koko käyttöliittymä ja laskenta. `engine/*.mjs`: erikseen testattavat moduulit.
 - `engine/instrument-client.mjs`: osakekohtaiset haut (3 rinnakkain, välimuisti 5 min).
-- `worker/instrument-data.mjs`: kurssi-, riski- ja pistelaskenta samoilla kaavoilla kuin `.github/workflows/pages.yml`.
-  Jos muutat kaavaa toisessa, muuta molemmat.
+- `worker/instrument-data.mjs`: kurssi-, riski- ja pistelaskenta. Workerin ja markkinahaun yhteinen, joten kaava on yhdessä paikassa.
 - Uusi moduuli on lisättävä kolmeen paikkaan: `sw.js`, `scripts/build-alpha-pages.mjs` ja
   `alpha-cloudflare-auto-deploy.yml`. `sw.js`:n välimuistin nimi vaihtuu joka julkaisussa.
 
@@ -24,6 +26,9 @@ Päivitetty 2026-12-25. Lue tämä ensin ja päivitä samassa PR:ssä, kun jokin
 - `portfolio-status.json` sisältää usein tyhjän `market_context`-olion. Se ei saa korvata oikeaa markkinakontekstia.
 - Pörssipyhät lasketaan säännöillä (Helsinki ja New York); poikkeukselliset sulkupäivät jäävät huomaamatta.
 - `tests/phase1/` ei ole Alphan portissa. Siellä on kolme testiä, jotka odottavat vanhaa NAV-päivän käsittelyä.
+
+- Yahoon markkinahaku vaatii istuntotunnisteen, jonka haku voi vastata HTTP 429. Silloin edellinen lista jää voimaan.
+- Lontoon osakkeet puuttuvat hausta ja pisteistä, koska niiden kurssit ovat pensseinä.
 
 ## Avoimet
 

@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 
 // Synthetic data only: tests UX, never user holdings or public feed writes.
 const synthetic={
- generated_at:'2026-10-14T10:00:00Z',rocket_universe_count:30,
+ generated_at:'2026-10-14T10:00:00Z',rocket_universe_count:30,dividend_universe_count:10,
  dividends:[{ticker:'FORTUM.HE',name:'Fortum',score:62,yield_pct:7.1,dividend_years:4,
   return_12m:1.4,max_drawdown:-19.5,reason:'TTM-osinko 7.1 %, osinkoa 4/5 viime vuodesta, 12 kk +1.4 %.'},
  {ticker:'SAMPO.HE',name:'Sampo',score:57,yield_pct:4.2,dividend_years:5,
@@ -17,6 +17,7 @@ const fiskars=()=>({version:1,symbol:'FSKRS.HE',name:'Fiskars Oyj Abp',currency:
  risk:{status:'unavailable',reason:'too-little-history'},radar:{status:'unavailable',reason:'too-little-history'},
  dividends:dividendScore,news:{status:'ok',items:[]}});
 test.beforeEach(async({page})=>{
+ await page.route('**/resolve?**',route=>route.fulfill({status:200,contentType:'application/json',body:'{"candidates":[]}'}));
  await page.route('**/instrument?**',route=>{
   const symbol=new URL(route.request().url()).searchParams.get('symbol');
   const unknown={status:'unavailable',reason:'unknown-symbol'};
@@ -42,9 +43,9 @@ test('TTM is directly tappable, explains meaning and closing returns to list',as
 });
 test('source-universe is transparent without claiming a market-wide scan',async({page})=>{
  await page.locator('.insightTab[data-panel="dividendPanel"]').click();
- await expect(page.locator('#dividendPanel')).toContainText('10 valittua suomalaisyhtiötä');
+ await expect(page.locator('#dividendPanel')).toContainText('Lista vertaa 10 valittua yhtiötä, ei koko markkinaa');
  await page.locator('.insightTab[data-panel="rocketPanel"]').click();
- await expect(page.locator('#rocketPanel')).toContainText('30 valittua kansainvälistä yhtiötä');
+ await expect(page.locator('#rocketPanel')).toContainText('Lista vertaa 30 valittua yhtiötä, ei koko markkinaa');
 });
 test('hide, restore and scored custom tracking persist separately from holdings',async({page})=>{
  await page.locator('.insightTab[data-panel="dividendPanel"]').click();
@@ -72,6 +73,14 @@ test('hide, restore and scored custom tracking persist separately from holdings'
  await page.locator('#dividendWatchList [data-watch-action="remove"]').click();
  await expect(page.locator('#dividendWatchList')).not.toContainText('FSKRS.HE');
 });
+test('a followed ticker the source no longer knows stays without a score and can be searched again',async({page})=>{
+ await page.evaluate(()=>{watchPrefs.rockets.added.push('TSLA');return loadInstruments(true).then(()=>renderInsights())});
+ await page.locator('.insightTab[data-panel="rocketPanel"]').click();
+ const own=page.locator('#rocketList .card[data-ticker="TSLA"]');
+ await expect(own).toContainText('Pisteitä ei voi laskea');
+ await expect(own.locator('.score')).toHaveCount(0);
+ await expect(own.locator('[data-watch-search]')).toHaveText('Etsi nimellä');
+});
 test('unknown symbols are not assigned synthetic scores and malformed symbols rejected',async({page})=>{
  await page.locator('.insightTab[data-panel="rocketPanel"]').click();
  await page.locator('#rocketPanel .universeManager summary').click();
@@ -80,9 +89,7 @@ test('unknown symbols are not assigned synthetic scores and malformed symbols re
  await expect(page.locator('#rocketWatchFeedback')).toContainText('Anna pörssitunnus');
  await page.locator('#rocketWatchInput').fill('TSLA');
  await page.locator('#rocketPanel [data-watch-add="rockets"]').click();
- await expect(page.locator('#rocketWatchList')).toContainText('TSLA');
- const own=page.locator('#rocketList .card[data-ticker="TSLA"]');
- await expect(own).toContainText('Pisteitä ei voi laskea');
- await expect(own.locator('.score')).toHaveCount(0);
- await expect(page.locator('#rocketList .card .score')).toHaveCount(1);
+ await expect(page.locator('#rocketWatchFeedback')).toContainText('tunnusta ei löydy');
+ await expect(page.locator('#rocketList .card')).toHaveCount(1);
+ await expect(page.locator('#rocketWatchList')).not.toContainText('TSLA');
 });
