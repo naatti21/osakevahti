@@ -53,6 +53,9 @@ test('a year of dividends never holds two financial years or the same season twi
   assert.deepEqual(year(first),[.96,.34]); // first interim dividend on top of a full yearly one
   assert.deepEqual(year(first+' 2027-03-24:0.55',Date.parse('2027-04-01')),[.89,0]); // the yearly part shrinks
   assert.deepEqual(year(first+' 2027-03-24:0.55 2027-08-04:0.36',Date.parse('2027-12-31')),[.91,0]);
+  // An extra payment near the regular one, before or after it, never takes its place.
+  for(const extra of ['2026-02-20:0.34 2026-03-20:1','2026-03-20:0.34 2026-04-10:1','2026-03-20:1 2026-04-10:0.34'])
+    assert.deepEqual(year('2024-03-22:1 2025-03-21:1 '+extra),[1,.34],extra);
   // Two payments split into four: nothing is extra.
   assert.deepEqual(year('2024-03-14:0.41 2024-09-13:0.41 2025-03-13:0.42 2025-09-10:0.42 2026-03-12:0.21 2026-06-03:0.21 2026-09-10:0.21 2026-12-04:0.21'),[.84,0]);
   // Uneven quarterly payments with moving dates are all regular.

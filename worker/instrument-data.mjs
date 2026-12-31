@@ -131,16 +131,20 @@ export function yearOfDividends(list, now) {
   const start = newest - 345 * DAY;
   const before = inWindow(sorted, start - 365 * DAY, start), earlier = inWindow(sorted, start - 730 * DAY, start - 365 * DAY);
   if (!before.length || before.length !== earlier.length || recent.length <= before.length) return all;
-  const free = [...before], regular = [];
-  let replaced = 0;
-  for (const e of recent) {
-    const i = free.findIndex((old) => Math.abs(e.date - old.date - 365 * DAY / 1000) <= 45 * DAY / 1000);
-    if (i < 0) continue;
-    replaced += free.splice(i, 1)[0].amount;
-    regular.push(e);
+  // An extra payment may fall near the regular one, on either side of it, so an old payment is
+  // matched with the closest amount of its season; the date only decides between equal amounts.
+  const pairs = [];
+  for (const old of before) for (const e of recent) {
+    const days = Math.abs(e.date - old.date - 365 * DAY / 1000) * 1000 / DAY;
+    if (days <= 45) pairs.push({ old, e, gap: Math.abs(Math.log(e.amount / old.amount)), days });
   }
+  pairs.sort((a, b) => a.gap - b.gap || a.days - b.days);
+  const matched = new Map();
+  for (const { old, e } of pairs)
+    if (!matched.has(old) && ![...matched.values()].includes(e)) matched.set(old, e);
+  const regular = [...matched.values()];
   // Every old payment must have come again, and undiminished: otherwise the yearly sum was split.
-  if (free.length || total(regular) < replaced * 0.9) return all;
+  if (regular.length < before.length || total(regular) < total(before) * 0.9) return all;
   return { amount: total(regular), extra: total(recent) - total(regular) };
 }
 

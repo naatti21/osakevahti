@@ -57,6 +57,7 @@ test('an extra dividend is told apart from the yield, on the list and on an own 
   const cards=page.locator('#dividendList .card');
   await expect(cards.first()).toContainText('ylimääräinen erä tai väliosinko, 2.1 %');
   await expect(cards.nth(1)).not.toContainText('ylimääräinen erä');
+  expect(await page.evaluate(()=>METRIC_GLOSSARY.ttm[1])).toContain('lisäosinko ei ole mukana');
   await page.locator('#dividendWatchInput').fill('Nokia');
   await page.locator('#dividendWatchInput').press('Enter');
   await page.locator('#dividendWatchResults .watchPick').first().click();
