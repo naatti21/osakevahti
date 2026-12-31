@@ -133,9 +133,10 @@ export function yearOfDividends(list, now) {
   const oldest = recent[0];
   const repeated = recent.length > 1 && nearYearBefore(newest) === oldest &&
     (nearYearBefore(oldest) || (recent.length === 2 && at(newest) - at(oldest) >= 345 * DAY));
-  // Clearly smaller than that season in both earlier years: an extra payment shortly before the regular
-  // one looks like this, so the regular one stays until it is paid again or leaves the 365 days.
-  if (repeated && newest.amount < Math.min(oldest.amount, nearYearBefore(oldest)?.amount ?? Infinity) * 0.9) {
+  // Over 20 days early and clearly smaller than that season in both earlier years is an extra payment
+  // before the regular one, which stays until it is paid again or leaves the 365 days. A smaller
+  // payment on about the usual day is a cut.
+  if (repeated && at(newest) - at(oldest) < 345 * DAY && newest.amount < Math.min(oldest.amount, nearYearBefore(oldest)?.amount ?? Infinity) * 0.9) {
     const rest = yearOfDividends(sorted.slice(0, sorted.lastIndexOf(newest)), now);
     return { amount: rest.amount, extra: rest.extra + newest.amount };
   }

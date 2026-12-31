@@ -75,6 +75,9 @@ test('a year of dividends never holds two financial years or the same season twi
   assert.deepEqual(year(early,Date.UTC(2026,1,21)),[1,.34]);
   assert.deepEqual(year('2023-03-22:1 '+early,Date.UTC(2026,1,21)),[1,.34]);
   assert.deepEqual(year('2023-03-22:1 '+early+' 2026-03-20:1',Date.UTC(2026,2,20,12)),[1,.34]);
+  // A cut yearly dividend a day or two weeks earlier than last year replaces the old one at once.
+  for(const day of ['2026-03-20','2026-03-07'])
+    assert.deepEqual(year(`2024-03-22:1 2025-03-21:1 ${day}:0.5`,Date.parse(day)+43200000),[.5,0]);
   // The same season paid early but not reduced is still a repeat.
   assert.deepEqual(year('2024-03-22:1 2025-03-21:1 2026-02-20:1.1',Date.UTC(2026,1,21)),[1.1,0]);
   assert.deepEqual(year('2024-03-22:1'),[0,0]);
