@@ -117,18 +117,26 @@ const inWindow = (list, from, to) => list.filter((e) => e.date * 1000 > from && 
 const total = (list) => list.reduce((sum, e) => sum + e.amount, 0);
 
 // One year of dividends, without counting the same season or two financial years at once.
-// - A yearly payment made a few days earlier than last year leaves both in 365 days: the older one is dropped.
+// - A payment made a few days earlier than last year leaves both in 365 days: the older one is dropped.
 // - When a company that has kept the same number of payments for two years adds one on top of
 //   undiminished regular payments, the addition is the first part of the next year's dividend or
 //   an extra dividend. It is reported apart and counts once it has been repeated.
 export function yearOfDividends(list, now) {
   const sorted = [...list].sort((a, b) => a.date - b.date);
   let recent = inWindow(sorted, now - 365 * DAY, now);
-  const newest = recent.at(-1)?.date * 1000;
-  recent = recent.filter((e) => newest - e.date * 1000 < 345 * DAY);
+  const newest = recent.at(-1), at = (e) => e.date * 1000;
+  // The newest payment repeats the oldest one of the window only when no other payment is closer to
+  // its date a year ago, and the season is known from an earlier year or the two are all there is.
+  const nearYearBefore = (e) => sorted.filter((old) => old !== e)
+    .map((old) => ({ old, days: Math.abs(at(e) - at(old) - 365 * DAY) / DAY }))
+    .filter((x) => x.days <= 45).sort((a, b) => a.days - b.days)[0]?.old;
+  const oldest = recent[0];
+  const repeated = recent.length > 1 && nearYearBefore(newest) === oldest &&
+    (nearYearBefore(oldest) || (recent.length === 2 && at(newest) - at(oldest) >= 345 * DAY));
+  if (repeated) recent = recent.slice(1);
   const all = { amount: total(recent), extra: 0 };
   if (recent.length < 2) return all;
-  const start = newest - 345 * DAY;
+  const start = repeated ? Math.max(at(newest) - 345 * DAY, at(oldest)) : Math.min(at(newest) - 345 * DAY, at(oldest) - 1000);
   const before = inWindow(sorted, start - 365 * DAY, start), earlier = inWindow(sorted, start - 730 * DAY, start - 365 * DAY);
   if (!before.length || before.length !== earlier.length || recent.length <= before.length) return all;
   // An extra payment may fall near the regular one, on either side of it, so an old payment is
@@ -143,8 +151,8 @@ export function yearOfDividends(list, now) {
   for (const { old, e } of pairs)
     if (!matched.has(old) && ![...matched.values()].includes(e)) matched.set(old, e);
   const regular = [...matched.values()];
-  // Every old payment must have come again, and undiminished: otherwise the yearly sum was split.
-  if (regular.length < before.length || total(regular) < total(before) * 0.9) return all;
+  // Every old payment must have come again, each undiminished: otherwise the yearly sum was split.
+  if (regular.length < before.length || [...matched].some(([old, e]) => e.amount < old.amount * 0.9)) return all;
   return { amount: total(regular), extra: total(recent) - total(regular) };
 }
 

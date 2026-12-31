@@ -64,6 +64,12 @@ test('a year of dividends never holds two financial years or the same season twi
   assert.deepEqual(year('2025-09-10:1 2025-12-10:1 2026-03-10:1 2026-06-10:1 2026-09-10:1 2026-12-10:1'),[4,0]);
   // Yearly payment one day earlier than last year: 364 days apart, counted once.
   assert.deepEqual(year('2024-05-08:7.9 2025-05-08:9 2026-05-07:11.25',Date.parse('2026-05-07T12:00:00Z')),[11.25,0]);
+  // Twelve monthly payments of one year, 352 days from first to last, are twelve different ones.
+  const monthly=y=>Array.from({length:11},(_,i)=>`${y}-${String(i+1).padStart(2,'0')}-02:1`).join(' ')+` ${y}-12-20:1`;
+  assert.deepEqual(year(monthly(2026)),[12,0]);
+  assert.deepEqual(year([2024,2025,2026].map(monthly).join(' ')),[12,0]);
+  // One payment is split while the other grows: the split part is not extra.
+  assert.deepEqual(year('2024-03-20:1 2024-09-20:1 2025-03-20:1 2025-09-20:1 2026-03-20:0.5 2026-06-20:0.5 2026-09-20:1.5'),[2.5,0]);
   assert.deepEqual(year('2024-03-22:1'),[0,0]);
 });
 test('an extra dividend is reported apart from the yield',()=>{
