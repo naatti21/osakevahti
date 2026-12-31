@@ -70,6 +70,13 @@ test('a year of dividends never holds two financial years or the same season twi
   assert.deepEqual(year([2024,2025,2026].map(monthly).join(' ')),[12,0]);
   // One payment is split while the other grows: the split part is not extra.
   assert.deepEqual(year('2024-03-20:1 2024-09-20:1 2025-03-20:1 2025-09-20:1 2026-03-20:0.5 2026-06-20:0.5 2026-09-20:1.5'),[2.5,0]);
+  // An extra payment just before the yearly one: the yearly one stays, from the day the extra arrives.
+  const early='2024-03-22:1 2025-03-21:1 2026-02-20:0.34';
+  assert.deepEqual(year(early,Date.UTC(2026,1,21)),[1,.34]);
+  assert.deepEqual(year('2023-03-22:1 '+early,Date.UTC(2026,1,21)),[1,.34]);
+  assert.deepEqual(year('2023-03-22:1 '+early+' 2026-03-20:1',Date.UTC(2026,2,20,12)),[1,.34]);
+  // The same season paid early but not reduced is still a repeat.
+  assert.deepEqual(year('2024-03-22:1 2025-03-21:1 2026-02-20:1.1',Date.UTC(2026,1,21)),[1.1,0]);
   assert.deepEqual(year('2024-03-22:1'),[0,0]);
 });
 test('an extra dividend is reported apart from the yield',()=>{
