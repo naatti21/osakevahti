@@ -211,7 +211,7 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
 </head>
 <body>
 <header class="top">
-  <div><div class="eyebrow">ALPHA · v2.20.0</div><h1>Osakevahti Alpha</h1></div>
+  <div><div class="eyebrow">ALPHA · v2.20.1</div><h1>Osakevahti Alpha</h1></div>
   <button id="refreshBtn" title="Päivitä">↻</button>
 </header>
 
@@ -316,7 +316,7 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
     <details class="learnHelp universeManager"><summary>Omat lisäykset ja piilotetut</summary><div class="detailsBody">
       <div id="dividendWatchList" class="watchList"></div>
     </div></details>
-    <details class="learnHelp"><summary>Selitä Osinkokoneiden luvut</summary><div class="detailsBody"><p><strong>TTM</strong> tarkoittaa viimeisiä 12 kuukautta. <strong>Osinkotuotto</strong> vertaa viimeisen 365 päivän aikana maksettuja osinkoja käytettyyn kurssiin. Tuleva osinko voi muuttua.</p><p><strong>Osinkovuosia</strong> kertoo, monenako viidestä tarkastellusta kalenterivuodesta osinkoa maksettiin.</p><p><strong>12 kk</strong> kuvaa osakekurssin muutosta, ei osingot sisältävää kokonaistuottoa.</p><p><strong>Max pudotus</strong> kertoo suurimman historiallisen huipusta pohjaan -laskun tarkastelujaksolla. Ei tulevan tappion ylärajaa.</p><p><strong>Pisteet</strong> ovat säännöillä laskettu seulontaluku, eivät nousutodennäköisyys tai arvio osingon kestävyydestä. Lista koskee ennalta valittuja yhtiöitä.</p></div></details>
+    <details class="learnHelp"><summary>Selitä Osinkokoneiden luvut</summary><div class="detailsBody"><p><strong>TTM</strong> tarkoittaa viimeisiä 12 kuukautta. <strong>Osinkotuotto</strong> vertaa yhden vuoden osinkoja käytettyyn kurssiin. Uusi väliosinko tai lisäosinko näytetään erikseen. Tuleva osinko voi muuttua.</p><p><strong>Osinkovuosia</strong> kertoo, monenako viidestä tarkastellusta kalenterivuodesta osinkoa maksettiin.</p><p><strong>12 kk</strong> kuvaa osakekurssin muutosta, ei osingot sisältävää kokonaistuottoa.</p><p><strong>Max pudotus</strong> kertoo suurimman historiallisen huipusta pohjaan -laskun tarkastelujaksolla. Ei tulevan tappion ylärajaa.</p><p><strong>Pisteet</strong> ovat säännöillä laskettu seulontaluku, eivät nousutodennäköisyys tai arvio osingon kestävyydestä. Lista koskee ennalta valittuja yhtiöitä.</p></div></details>
     <div id="dividendUpdated" class="insightUpdated"></div>
     <div id="dividendMarkets" class="marketChips" role="group" aria-label="Rajaa osinkolista markkinan mukaan"></div>
     <div id="dividendList" class="stack"></div>
@@ -462,7 +462,7 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
     <summary>Huolto</summary>
     <div class="detailsBody">
       <button id="resetBtn" class="danger">Tyhjennä kaikki paikallinen data</button>
-      <p class="muted small" style="margin:12px 0 0">Osakevahti Alpha · v2.20.0 · pikanäkymä näyttää aina viimeisimmän kurssin, myös markkinoiden ollessa kiinni. Tarkemmat luvut voi avata erikseen.</p>
+      <p class="muted small" style="margin:12px 0 0">Osakevahti Alpha · v2.20.1 · pikanäkymä näyttää aina viimeisimmän kurssin, myös markkinoiden ollessa kiinni. Tarkemmat luvut voi avata erikseen.</p>
     </div>
   </details>
 </section>
@@ -2343,7 +2343,7 @@ function scoreClass(score){
 
 const METRIC_GLOSSARY={
  ttm:["TTM – viimeiset 12 kuukautta","TTM (Trailing Twelve Months) tarkoittaa viimeisten 12 kuukauden toteutuneita osinkoja. Osinkokone laskee 365 päivän osingot suhteessa osakkeen nykyiseen vertailukurssiin. Tulevia osinkoja ei voida luvata."],
- yield:["Osinkotuotto","Viimeisen 365 päivän osingot jaettuna käytetyllä osakekurssilla. Korkea osinkotuotto voi johtua myös kurssin laskusta."],
+ yield:["Osinkotuotto","Yhden vuoden osingot jaettuna käytetyllä osakekurssilla. Uusi väliosinko tai lisäosinko näytetään erikseen, kunnes se on maksettu toisenkin kerran. Korkea osinkotuotto voi johtua myös kurssin laskusta."],
  years:["Osinkovuosia","Monenako viimeisestä viidestä kalenterivuodesta osinkoa on kirjautunut lähdetietoihin. Se ei takaa tulevia maksuja."],
  ret12:["12 kk kurssimuutos","Osakekurssin muutos noin 252 kaupankäyntipäivän aikana. Osingot eivät sisälly tähän kurssimuutokseen."],
  drawdown:["Max pudotus","Suurin havaittu kurssilasku aiemmasta huipusta sitä seuranneeseen pohjaan noin 252 kaupankäyntipäivän aikana. Ei tulevien tappioiden yläraja."],
@@ -2684,7 +2684,7 @@ function renderInsights(){
         <div class="metricBox"><span>${metricHelpHtml("ret12","12 kk")}</span><strong class="${n(x.return_12m)>=0?"pos":"neg"}">${pct(x.return_12m)}</strong></div>
         <div class="metricBox"><span>${metricHelpHtml("drawdown","Max pudotus")}</span><strong class="neg">${pct(x.max_drawdown)}</strong></div>
       </div>
-      <div class="insightReason">${esc(x.reason||"").replace(/^TTM-osinko/,metricHelpHtml("ttm","TTM-osinko"))}</div>${cardAction(x,"dividends")}`;
+      <div class="insightReason">${esc(x.reason||"").replace(/^TTM-osinko/,metricHelpHtml("ttm","TTM-osinko"))}</div>${n(x.extra_yield_pct)>=.05?`<div class="insightReason">Lisäksi maksettu ylimääräinen erä tai väliosinko, ${n(x.extra_yield_pct).toFixed(1)} %. Se ei ole mukana tuotossa eikä pisteissä.</div>`:""}${cardAction(x,"dividends")}`;
     divList.appendChild(d);
   });
 

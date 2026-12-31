@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../worker/worker.js';
-import {chartInstrumentData,instrumentNews,listingSymbol} from '../worker/instrument-data.mjs';
+import {chartInstrumentData,instrumentNews,listingSymbol,yearOfDividends} from '../worker/instrument-data.mjs';
 
 const DAY=86400000,now=Date.UTC(2026,11,23,17);
 const near=(a,b,e=1e-9)=>assert.ok(Math.abs(a-b)<e,`${a} != ${b}`);
@@ -42,6 +42,31 @@ test('empty bars are skipped but a broken or holey history is refused',()=>{
     assert.equal(x.quote.status,'ok');assert.equal(x.quote.value.changePct,null);
     for(const part of [x.risk,x.radar,x.dividends])assert.equal(part.status,'unavailable');
   }
+});
+test('a year of dividends never holds two financial years or the same season twice',()=>{
+  const at=Date.parse('2026-12-31T12:00:00Z');
+  const year=(text,time=at)=>{
+    const {amount,extra}=yearOfDividends(text.split(' ').map(x=>{const [day,sum]=x.split(':');return {date:Date.parse(day)/1000,amount:+sum}}),time);
+    return [+amount.toFixed(4),+extra.toFixed(4)];
+  };
+  const first='2024-03-22:0.92 2025-03-21:0.94 2026-03-25:0.96 2026-08-05:0.34';
+  assert.deepEqual(year(first),[.96,.34]); // first interim dividend on top of a full yearly one
+  assert.deepEqual(year(first+' 2027-03-24:0.55',Date.parse('2027-04-01')),[.89,0]); // the yearly part shrinks
+  assert.deepEqual(year(first+' 2027-03-24:0.55 2027-08-04:0.36',Date.parse('2027-12-31')),[.91,0]);
+  // Two payments split into four: nothing is extra.
+  assert.deepEqual(year('2024-03-14:0.41 2024-09-13:0.41 2025-03-13:0.42 2025-09-10:0.42 2026-03-12:0.21 2026-06-03:0.21 2026-09-10:0.21 2026-12-04:0.21'),[.84,0]);
+  // Uneven quarterly payments with moving dates are all regular.
+  assert.deepEqual(year('2024-03-08:7 2024-06-04:11 2024-08-20:11 2024-11-15:4 2025-02-28:3 2025-06-02:3 2025-08-21:7 2025-12-01:7 2026-03-02:15 2026-05-27:20 2026-08-13:52 2026-11-20:70'),[157,0]);
+  // A company that started paying recently has no regular year to compare with.
+  assert.deepEqual(year('2025-09-10:1 2025-12-10:1 2026-03-10:1 2026-06-10:1 2026-09-10:1 2026-12-10:1'),[4,0]);
+  // Yearly payment one day earlier than last year: 364 days apart, counted once.
+  assert.deepEqual(year('2024-05-08:7.9 2025-05-08:9 2026-05-07:11.25',Date.parse('2026-05-07T12:00:00Z')),[11.25,0]);
+  assert.deepEqual(year('2024-03-22:1'),[0,0]);
+});
+test('an extra dividend is reported apart from the yield',()=>{
+  const day=n=>now/1000-n*86400;
+  const x=read(r=>{r.events.dividends=[[1010,4],[645,4],[280,4],[100,1]].map(([n,amount])=>({date:day(n),amount}))}).dividends;
+  assert.equal(x.amount,4);near(x.yield_pct,4/139.9*100);near(x.extra_yield_pct,1/139.9*100);
 });
 test('missing or invalid dividends are never scored as zero',()=>{
   assert.equal(read(r=>{delete r.events}).dividends.reason,'no-dividend-events');
