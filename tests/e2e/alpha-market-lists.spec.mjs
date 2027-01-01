@@ -50,6 +50,21 @@ test('the list tells what was scanned, can be narrowed to one market and extende
   await expect(page.locator('#dividendMore')).toBeHidden();
 });
 
+test('an extra dividend is told apart from the yield, on the list and on an own company',async({page})=>{
+  all[0].extra_yield_pct=2.1;LISTINGS['NOKIA.HE'].dividends.extra_yield_pct=1.75;
+  await page.reload();
+  await openPanel(page,'dividendPanel');
+  const cards=page.locator('#dividendList .card');
+  await expect(cards.first()).toContainText('ylimääräinen erä tai väliosinko, 2.1 %');
+  await expect(cards.nth(1)).not.toContainText('ylimääräinen erä');
+  expect(await page.evaluate(()=>METRIC_GLOSSARY.ttm[1])).toContain('lisäosinko ei ole mukana');
+  await page.locator('#dividendWatchInput').fill('Nokia');
+  await page.locator('#dividendWatchInput').press('Enter');
+  await page.locator('#dividendWatchResults .watchPick').first().click();
+  await expect(page.locator('#dividendList .card[data-ticker="NOKIA.HE"]')).toContainText('väliosinko, 1.8 %');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
+});
+
 test('a company is added by its name, Helsinki first, and lands in the ranking',async({page})=>{
   await openPanel(page,'dividendPanel');
   await page.locator('#dividendWatchInput').fill('Nokia');
