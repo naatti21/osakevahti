@@ -113,6 +113,56 @@ function radarScore(bars) {
   };
 }
 
+const inWindow = (list, from, to) => list.filter((e) => e.date * 1000 > from && e.date * 1000 <= to);
+const total = (list) => list.reduce((sum, e) => sum + e.amount, 0);
+
+// One year of dividends, without counting the same season or two financial years at once.
+// - A payment made a few days earlier than last year leaves both in 365 days: the older one is dropped.
+// - When a company that has kept the same number of payments for two years adds one on top of
+//   undiminished regular payments, the addition is the first part of the next year's dividend or
+//   an extra dividend. It is reported apart and counts once it has been repeated.
+export function yearOfDividends(list, now) {
+  const sorted = [...list].sort((a, b) => a.date - b.date);
+  let recent = inWindow(sorted, now - 365 * DAY, now);
+  const newest = recent.at(-1), at = (e) => e.date * 1000;
+  // The newest payment repeats the oldest one of the window only when no other payment is closer to
+  // its date a year ago, and the season is known from an earlier year or the two are all there is.
+  const nearYearBefore = (e) => sorted.filter((old) => old !== e)
+    .map((old) => ({ old, days: Math.abs(at(e) - at(old) - 365 * DAY) / DAY }))
+    .filter((x) => x.days <= 45).sort((a, b) => a.days - b.days)[0]?.old;
+  const oldest = recent[0];
+  const repeated = recent.length > 1 && nearYearBefore(newest) === oldest &&
+    (nearYearBefore(oldest) || (recent.length === 2 && at(newest) - at(oldest) >= 345 * DAY));
+  // Over 20 days early and clearly smaller than that season in both earlier years is an extra payment
+  // before the regular one, which stays until it is paid again or leaves the 365 days. A smaller
+  // payment on about the usual day is a cut.
+  if (repeated && at(newest) - at(oldest) < 345 * DAY && newest.amount < Math.min(oldest.amount, nearYearBefore(oldest)?.amount ?? Infinity) * 0.9) {
+    const rest = yearOfDividends(sorted.slice(0, sorted.lastIndexOf(newest)), now);
+    return { amount: rest.amount, extra: rest.extra + newest.amount };
+  }
+  if (repeated) recent = recent.slice(1);
+  const all = { amount: total(recent), extra: 0 };
+  if (recent.length < 2) return all;
+  const start = repeated ? Math.max(at(newest) - 345 * DAY, at(oldest)) : Math.min(at(newest) - 345 * DAY, at(oldest) - 1000);
+  const before = inWindow(sorted, start - 365 * DAY, start), earlier = inWindow(sorted, start - 730 * DAY, start - 365 * DAY);
+  if (!before.length || before.length !== earlier.length || recent.length <= before.length) return all;
+  // An extra payment may fall near the regular one, on either side of it, so an old payment is
+  // matched with the closest amount of its season; the date only decides between equal amounts.
+  const pairs = [];
+  for (const old of before) for (const e of recent) {
+    const days = Math.abs(e.date - old.date - 365 * DAY / 1000) * 1000 / DAY;
+    if (days <= 45) pairs.push({ old, e, gap: Math.abs(Math.log(e.amount / old.amount)), days });
+  }
+  pairs.sort((a, b) => a.gap - b.gap || a.days - b.days);
+  const matched = new Map();
+  for (const { old, e } of pairs)
+    if (!matched.has(old) && ![...matched.values()].includes(e)) matched.set(old, e);
+  const regular = [...matched.values()];
+  // Every old payment must have come again, each undiminished: otherwise the yearly sum was split.
+  if (regular.length < before.length || [...matched].some(([old, e]) => e.amount < old.amount * 0.9)) return all;
+  return { amount: total(regular), extra: total(recent) - total(regular) };
+}
+
 function dividendScore(bars, events, currency, now) {
   const closes = bars.map((b) => b.close);
   if (closes.length < 200) return unavailable("too-little-history");
@@ -121,7 +171,7 @@ function dividendScore(bars, events, currency, now) {
   if (!list.length) return unavailable("no-dividend-events");
   if (!list.every((e) => positive(e?.amount) && validTime(e.date * 1000, now) && (!e.currency || e.currency === currency)))
     return { status: "error", reason: "invalid-dividend-event" };
-  const amount = list.filter((e) => e.date * 1000 >= now - 365 * DAY).reduce((sum, e) => sum + e.amount, 0);
+  const { amount, extra } = yearOfDividends(list, now);
   const yieldPct = (amount / closes.at(-1)) * 100;
   const year = new Date(now).getUTCFullYear();
   const years = new Set(list.map((e) => new Date(e.date * 1000).getUTCFullYear()).filter((y) => y >= year - 4 && y <= year)).size;
@@ -133,7 +183,7 @@ function dividendScore(bars, events, currency, now) {
   return {
     status: "ok", observedAt: bars.at(-1).time, score,
     label: score >= 75 ? "VAHVA SEURANTA" : score >= 60 ? "SEURAA" : "NEUTRAALI",
-    amount, currency, yield_pct: yieldPct, dividend_years: years, return_12m: return12m, max_drawdown: drawdown,
+    amount, currency, yield_pct: yieldPct, extra_yield_pct: (extra / closes.at(-1)) * 100, dividend_years: years, return_12m: return12m, max_drawdown: drawdown,
   };
 }
 
