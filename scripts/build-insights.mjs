@@ -7,8 +7,9 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { chartInstrumentData } from "../worker/instrument-data.mjs";
+import { isEasy, listingCountry, listingTax } from "../engine/dividend-tax.mjs";
 
-export const METHOD_VERSION = "3.0";
+export const METHOD_VERSION = "3.1";
 const PREVIOUS = "https://naatti21.github.io/osakevahti/insights.json";
 const REFRESH_HOURS = 4;
 const LIST_SIZE = 15;
@@ -16,23 +17,31 @@ const MORE_SIZE = 60; // further companies, for the market filter in the app
 const HOME_MARKET = "Suomi";
 const CANDIDATES = { dividends: 90, rockets: 120 };
 const HOME_CANDIDATES = 25; // the home market is always represented, also in a weak year
+const MARKET_PLACES = 20; // dividend companies kept for every market, for the country filter in the app
 const USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36";
 
-// Order matters: when one company is listed in several markets, the first market wins.
-// London is left out because its prices are in pence, which the scoring refuses.
+// Order matters: when one company is listed in several markets, the first market wins,
+// unless another of them is in the company's home country. A Helsinki listing always wins.
+// "home" markets list many foreign companies, so dividends there accept only shares whose own
+// country is known to be this one. Its withholding tax is what the app then shows.
 export const MARKETS = [
-  { name: "Suomi", exchanges: ["HEL"], dividends: true },
-  { name: "Ruotsi", exchanges: ["STO"], dividends: true },
-  { name: "Tanska", exchanges: ["CPH"], dividends: true },
-  { name: "Norja", exchanges: ["OSL"], dividends: true },
-  { name: "USA", exchanges: ["NMS", "NGM", "NCM", "NYQ", "ASE"], minMarketCap: 2e9 },
-  { name: "Alankomaat", exchanges: ["AMS"] },
-  { name: "Ranska", exchanges: ["PAR"] },
-  { name: "Saksa", exchanges: ["GER"] },
+  { name: "Suomi", country: "FI", exchanges: ["HEL"], dividends: true },
+  { name: "Ruotsi", country: "SE", exchanges: ["STO"], dividends: true },
+  { name: "Tanska", country: "DK", exchanges: ["CPH"], dividends: true },
+  { name: "Norja", country: "NO", exchanges: ["OSL"], dividends: true },
+  { name: "USA", country: "US", exchanges: ["NMS", "NGM", "NCM", "NYQ", "ASE"], minMarketCap: 2e9, reports: "USD", dividends: true, home: true },
+  { name: "Alankomaat", country: "NL", exchanges: ["AMS"], dividends: true, home: true },
+  { name: "Iso-Britannia", country: "GB", exchanges: ["LSE"], minMarketCap: 3e8, currency: "GBp", dividends: true, home: true, rockets: false },
+  { name: "Kanada", country: "CA", exchanges: ["TOR"], minMarketCap: 3e8, currency: "CAD", dividends: true, home: true, rockets: false },
+  { name: "Puola", country: "PL", exchanges: ["WSE"], currency: "PLN", reports: "PLN", dividends: true, home: true, rockets: false },
+  { name: "Ranska", country: "FR", exchanges: ["PAR"] },
+  { name: "Saksa", country: "DE", exchanges: ["GER"] },
 ];
 // Rounded rates, used only for the turnover limits below, never for money shown to a user.
-const EUR = { EUR: 1, USD: 0.9, SEK: 0.09, NOK: 0.085, DKK: 0.134 };
+const EUR = { EUR: 1, USD: 0.9, SEK: 0.09, NOK: 0.085, DKK: 0.134, GBp: 0.0115, CAD: 0.62, PLN: 0.235 };
 const MIN_TURNOVER = { dividends: 100_000, rockets: 5_000_000 }; // EUR per day
+
+const DIVIDEND_MARKETS = MARKETS.filter((m) => m.dividends).map((m) => m.name);
 
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const num = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
@@ -45,20 +54,40 @@ export function companyKey(quote) {
 }
 const turnover = (q) => (num(q.regularMarketPrice) ?? 0) * (num(q.averageDailyVolume3Month) ?? 0) * (EUR[q.currency] ?? 0);
 
-// The most liquid share class of each company, at the first market that lists it.
+const country = (q) => MARKETS.find((m) => m.name === q.marketName)?.country;
+const atHome = (q) => listingCountry(q.symbol)?.country === country(q);
+// Funds pay out by other rules and are not companies, though Yahoo calls them shares.
+// Names ending in "Ord" are London investment trusts.
+const FUND = /\b(fund|split|(income|investment|investments|inv|invmt) (trust|tr)|greencoat)\b| Ord$/i, PREFERRED = /-P[A-Z]*(\.TO)?$/;
+export function dividendEligible(q) {
+  const market = MARKETS.find((m) => m.name === q.marketName);
+  if (!market?.dividends) return false;
+  if (!market.home) return true;
+  const home = listingCountry(q.symbol);
+  return home?.country === market.country && (!home.assumed || market.reports) &&
+    (!market.currency || q.currency === market.currency) &&
+    !FUND.test(q.longName || q.shortName || "") && !PREFERRED.test(q.symbol) &&
+    // No complete list of foreign companies exists for New York and Warsaw. Most of them show by
+    // their reporting currency; the app still marks the home country there as assumed.
+    (!market.reports || q.financialCurrency === market.reports) && isEasy(listingTax(q.symbol));
+}
+
+// The most liquid share class of each company, at its home market or the first that lists it.
 export function uniqueCompanies(quotes, minimumTurnover) {
   const best = new Map();
   for (const q of quotes) {
     if (q.quoteType !== "EQUITY" || turnover(q) < minimumTurnover) continue;
     const key = companyKey(q), old = best.get(key);
-    if (!old || (old.marketName === q.marketName && turnover(q) > turnover(old))) best.set(key, q);
+    if (!old || (old.marketName === q.marketName ? turnover(q) > turnover(old) :
+      old.marketName !== HOME_MARKET && atHome(q) && !atHome(old))) best.set(key, q);
   }
   return [...best.values()];
 }
 
 // Assumes five dividend years, so a share is never dropped for history not yet fetched.
 export function roughDividendScore(q) {
-  const yieldPct = (num(q.trailingAnnualDividendYield) ?? 0) * 100;
+  // Yahoo divides a dividend in pounds by a price in pence.
+  const yieldPct = (num(q.trailingAnnualDividendYield) ?? 0) * (q.currency === "GBp" ? 10_000 : 100);
   if (yieldPct <= 0) return 0;
   const change = num(q.fiftyTwoWeekChangePercent) ?? 0, fromHigh = (num(q.fiftyTwoWeekHighChangePercent) ?? 0) * 100;
   return clamp(yieldPct / 7) * 35 - (yieldPct > 10 ? 10 : 0) + 30 + clamp((change + 25) / 55) * 20 + clamp((fromHigh + 45) / 45) * 15;
@@ -73,8 +102,9 @@ export function candidates(quotes, kind) {
   const rough = kind === "dividends" ? roughDividendScore : roughRadarScore;
   const sorted = quotes.map((q) => [rough(q), q]).filter(([score]) => score > 0)
     .sort((a, b) => b[0] - a[0]).map(([, q]) => q);
-  const home = sorted.filter((q) => q.marketName === HOME_MARKET).slice(0, HOME_CANDIDATES);
-  return [...new Set([...sorted.slice(0, CANDIDATES[kind]), ...home])];
+  const own = (kind === "dividends" ? DIVIDEND_MARKETS : [HOME_MARKET])
+    .flatMap((name) => sorted.filter((q) => q.marketName === name).slice(0, HOME_CANDIDATES));
+  return [...new Set([...sorted.slice(0, CANDIDATES[kind]), ...own])];
 }
 
 export function dividendRow(q, data) {
@@ -100,11 +130,12 @@ export function rocketRow(q, data) {
 }
 
 // listed_since is unknown (null) for everything on the first list made with this method.
-export function rank(rows, previousRows, now) {
+export function rank(rows, previousRows, now, kept = []) {
   const before = new Map((previousRows || []).map((x) => [x.ticker, x.listed_since ?? null]));
   const since = (ticker) => (!previousRows ? null : before.has(ticker) ? before.get(ticker) : now.toISOString());
   return rows.filter(Boolean).sort((a, b) => b.score - a.score)
-    .filter((x, i) => i < LIST_SIZE + MORE_SIZE || x.market === HOME_MARKET)
+    .filter((x, i, all) => i < LIST_SIZE + MORE_SIZE || x.market === HOME_MARKET ||
+      (kept.includes(x.market) && all.filter((y) => y.market === x.market).indexOf(x) < MARKET_PLACES))
     .map((x) => ({ ...x, listed_since: since(x.ticker) }));
 }
 
@@ -177,10 +208,10 @@ export async function buildInsights({ yahoo, previous = null, now = new Date(), 
     if (!found.length) throw new Error("Empty list for " + market.name);
     quotes.push(...found);
   }
-  const dividendMarkets = MARKETS.filter((m) => m.dividends).map((m) => m.name);
+  const rocketMarkets = MARKETS.filter((m) => m.rockets !== false).map((m) => m.name);
   const universe = {
-    dividends: uniqueCompanies(quotes.filter((q) => dividendMarkets.includes(q.marketName)), MIN_TURNOVER.dividends),
-    rockets: uniqueCompanies(quotes, MIN_TURNOVER.rockets),
+    dividends: uniqueCompanies(quotes.filter(dividendEligible), MIN_TURNOVER.dividends),
+    rockets: uniqueCompanies(quotes.filter((q) => rocketMarkets.includes(q.marketName)), MIN_TURNOVER.rockets),
   };
   const errors = { dividends: {}, rockets: {} }, lists = {}, analysed = {};
   const comparable = previous?.method_version === METHOD_VERSION ? previous : null;
@@ -192,7 +223,7 @@ export async function buildInsights({ yahoo, previous = null, now = new Date(), 
     });
     analysed[kind] = rows.filter(Boolean).length;
     if (analysed[kind] < picked.length / 2) throw new Error(`Only ${analysed[kind]}/${picked.length} ${kind} could be scored`);
-    const all = rank(rows, comparable && [...comparable[kind], ...comparable[kind + "_more"]], now);
+    const all = rank(rows, comparable && [...comparable[kind], ...comparable[kind + "_more"]], now, kind === "dividends" ? DIVIDEND_MARKETS : []);
     lists[kind] = all.slice(0, LIST_SIZE);
     lists[kind + "_more"] = all.slice(LIST_SIZE);
   }
@@ -200,7 +231,7 @@ export async function buildInsights({ yahoo, previous = null, now = new Date(), 
     generated_at: now.toISOString(), method_version: METHOD_VERSION, ...lists,
     dividend_universe_count: universe.dividends.length, rocket_universe_count: universe.rockets.length,
     dividend_analysed_count: analysed.dividends, rocket_analysed_count: analysed.rockets,
-    dividend_markets: dividendMarkets, rocket_markets: MARKETS.map((m) => m.name), errors,
+    dividend_markets: DIVIDEND_MARKETS, rocket_markets: rocketMarkets, errors,
   };
 }
 
