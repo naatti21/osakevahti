@@ -52,7 +52,7 @@ Päivitetty 2027-01-02. Lue tämä ensin ja päivitä samassa PR:ssä, kun jokin
   markkinahaku korjaa Yahoon 100 kertaa liian pienen osinkotuoton.
 - ISINin maatunnus voi erehtyä: amerikkalaisella talletustodistuksella on US-ISIN ja Experianilla (Jersey) GB-ISIN.
   Lontoon yhtiöiden kotipaikka on tarkistettu GLEIF-rekisteristä (api.gleif.org, haku ISINillä). Varsovan
-  yhtiöille lähteissä ei ole ISIN-listaa, joten kortti sanoo kotimaan päätellyksi.
+  yhtiöille lähteissä ei ole ISIN-listaa, joten kortti sanoo kotimaan päätellyksi. Sama koskee New Yorkia, koska ADR-luettelo ei ole täydellinen.
 
 ## Avoimet
 

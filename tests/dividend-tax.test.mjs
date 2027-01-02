@@ -22,9 +22,9 @@ test('the home country decides, and an assumed one is marked',()=>{
   assert.equal(home('FRO.OL'),'CY');assert.equal(home('GRLA.CO'),'GL');
   assert.deepEqual(listingCountry('ULVR.L'),{country:'GB',assumed:false});
   assert.deepEqual(listingCountry('UNKNOWN.L'),{country:'GB',assumed:true});
-  assert.equal(home('GLEN.L'),'JE');assert.equal(home('EXPN.L'),'JE');assert.equal(listingCountry('FRES.L').assumed,true);assert.equal(home('ENB'),'CA');assert.equal(home('AAPL.TO'),'US');assert.equal(home('ACN'),'IE');assert.equal(home('ZAB.WA'),'LU');
+  assert.equal(home('GLEN.L'),'JE');assert.equal(home('EXPN.L'),'JE');assert.equal(listingCountry('FRES.L').assumed,true);assert.equal(home('ENB'),'CA');assert.equal(home('AAPL.TO'),'US');assert.equal(home('ACN'),'IE');assert.equal(home('ASML'),'NL');assert.equal(home('HSBC'),'GB');assert.deepEqual(listingCountry('KO'),{country:'US',assumed:true});assert.equal(home('ZAB.WA'),'LU');
   assert.equal(listingCountry('KNEBV.HE').assumed,false);
-  for(const unknown of ['GIG-SDB.ST','ELMUF','EIA.DU','','UL','TSM','CHP-UN.TO'])assert.equal(listingCountry(unknown),null);
+  for(const unknown of ['GIG-SDB.ST','ELMUF','EIA.DU','','UL','TSM','CHP-UN.TO','BBD','BBDO','MUFG'])assert.equal(listingCountry(unknown),null);
   assert.equal(listingTax('EUNL.DE','ETF').verdict,'Vain AOT');
 });
 test('easy means no tax work, and REITs and partnerships of an easy country are not',()=>{
