@@ -50,7 +50,8 @@ Päivitetty 2027-01-02. Lue tämä ensin ja päivitä samassa PR:ssä, kun jokin
 - Yahoon markkinahaku vaatii istuntotunnisteen, jonka haku voi vastata HTTP 429. Silloin edellinen lista jää voimaan.
 - Lontoon kurssit ovat Yahoossa pennyinä ja osingot puntina. `worker/instrument-data.mjs` muuttaa kurssit punniksi, ja
   markkinahaku korjaa Yahoon 100 kertaa liian pienen osinkotuoton.
-- ISINin maatunnus voi erehtyä: amerikkalaisella talletustodistuksella on US-ISIN ja INPP:llä GB-ISIN. Varsovan
+- ISINin maatunnus voi erehtyä: amerikkalaisella talletustodistuksella on US-ISIN ja Experianilla (Jersey) GB-ISIN.
+  Lontoon yhtiöiden kotipaikka on tarkistettu GLEIF-rekisteristä (api.gleif.org, haku ISINillä). Varsovan
   yhtiöille lähteissä ei ole ISIN-listaa, joten kortti sanoo kotimaan päätellyksi.
 
 ## Avoimet

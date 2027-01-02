@@ -22,7 +22,7 @@ test('the home country decides, and an assumed one is marked',()=>{
   assert.equal(home('FRO.OL'),'CY');assert.equal(home('GRLA.CO'),'GL');
   assert.deepEqual(listingCountry('ULVR.L'),{country:'GB',assumed:false});
   assert.deepEqual(listingCountry('UNKNOWN.L'),{country:'GB',assumed:true});
-  assert.equal(home('GLEN.L'),'JE');assert.equal(home('ENB'),'CA');assert.equal(home('AAPL.TO'),'US');assert.equal(home('ACN'),'IE');assert.equal(home('ZAB.WA'),'LU');
+  assert.equal(home('GLEN.L'),'JE');assert.equal(home('EXPN.L'),'JE');assert.equal(listingCountry('FRES.L').assumed,true);assert.equal(home('ENB'),'CA');assert.equal(home('AAPL.TO'),'US');assert.equal(home('ACN'),'IE');assert.equal(home('ZAB.WA'),'LU');
   assert.equal(listingCountry('KNEBV.HE').assumed,false);
   for(const unknown of ['GIG-SDB.ST','ELMUF','EIA.DU','','UL','TSM','CHP-UN.TO'])assert.equal(listingCountry(unknown),null);
   assert.equal(listingTax('EUNL.DE','ETF').verdict,'Vain AOT');
@@ -30,5 +30,5 @@ test('the home country decides, and an assumed one is marked',()=>{
 test('easy means no tax work, and REITs and partnerships of an easy country are not',()=>{
   assert.deepEqual(taxCountries().filter(isEasy).map(c=>c.country),['FI','GB','SE','NL','US','CA','PL']);
   for(const t of ['LGEN.L','ENB.TO','PKN.WA','KO','TELIA1.HE'])assert.ok(isEasy(listingTax(t)),t);
-  for(const t of ['LAND.L','EPD','UL','DANSKE.CO','GLEN.L'])assert.ok(!isEasy(listingTax(t)),t);
+  for(const t of ['LAND.L','SGRO.PA','EPD','UL','DANSKE.CO','GLEN.L'])assert.ok(!isEasy(listingTax(t)),t);
 });
