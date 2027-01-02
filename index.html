@@ -2933,8 +2933,9 @@ function saveHolding(){
     alert("Valittu NAV-lähde on euromääräinen. Vahvista rahaston valuutaksi EUR tai jätä NAV-lähde yhdistämättä.");
     return;
   }
-  if(fundEdit&&selectedFundSource&&!fundBindingMatches({name:$("name").value.trim(),currency:$("currency").value},selectedFundSource)){
-    alert("Rahaston koko nimi, osuuslaji tai valuutta ei vastaa NAV-lähdettä. Jätä epävarma lähde yhdistämättä.");
+  if(fundEdit&&selectedFundSource&&!fundBindingMatches({name:$("name").value.trim(),currency:$("currency").value,
+      isin:editedFundIsin,shareClass:old.instrument?.shareClass||old.shareClass},selectedFundSource)){
+    alert("Rahaston koko nimi, ISIN, osuuslaji tai valuutta ei vastaa NAV-lähdettä. Jätä epävarma lähde yhdistämättä.");
     return;
   }
   if(fundEdit&&selectedFundSource!==originalFundSource){

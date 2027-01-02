@@ -97,6 +97,19 @@ test('Storebrand Japan is found by name, linked after a yes and gets its euro NA
  const saved=await stored(page);
  expect(saved).toMatchObject({fundQuoteKey:'STOREBRAND_JAPAN_A_EUR',isin:'SE0013801479',quantity:.37,buyPrice:200.25,account:'Nordnet Fund 1',name:'Storebrand Japan'});
  await expect(page.locator('#navLinkStatus')).toContainText('0 vahvistamatta');
+ // The short name stays, so later edits must be accepted by the same ISIN, and only by it.
+ const edit=async(quantity,isin)=>{
+  await page.evaluate(id=>openDlg(id),h.id);
+  await page.locator('#qty').fill(quantity);if(isin!==undefined)await page.locator('#fundIsin').fill(isin);
+  await page.locator('#form button[type="submit"]').click();
+ };
+ await edit('0.5');
+ await expect.poll(async()=>(await stored(page)).quantity).toBe(.5);
+ expect(await stored(page)).toMatchObject({fundQuoteKey:'STOREBRAND_JAPAN_A_EUR',isin:'SE0013801479',name:'Storebrand Japan'});
+ const messages=[];page.on('dialog',d=>{messages.push(d.message());d.accept()});
+ await edit('0.7','SE0013801487');
+ await expect.poll(()=>messages.at(-1)).toContain('ei vastaa NAV-lähdettä');
+ expect(await stored(page)).toMatchObject({quantity:.5,isin:'SE0013801479'});
 });
 test('a krona holding can not be linked to the euro NAV',async({page})=>{
  await prepare(page);await feed(page);
