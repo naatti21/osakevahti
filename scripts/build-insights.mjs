@@ -57,7 +57,8 @@ const turnover = (q) => (num(q.regularMarketPrice) ?? 0) * (num(q.averageDailyVo
 const country = (q) => MARKETS.find((m) => m.name === q.marketName)?.country;
 const atHome = (q) => listingCountry(q.symbol)?.country === country(q);
 // Funds pay out by other rules and are not companies, though Yahoo calls them shares.
-const FUND = /\b(fund|split|income trust)\b/i, PREFERRED = /-P[A-Z]*(\.TO)?$/;
+// Names ending in "Ord" are London investment trusts.
+const FUND = /\b(fund|split|(income|investment|investments|inv|invmt) (trust|tr)|greencoat)\b| Ord$/i, PREFERRED = /-P[A-Z]*(\.TO)?$/;
 export function dividendEligible(q) {
   const market = MARKETS.find((m) => m.name === q.marketName);
   if (!market?.dividends) return false;

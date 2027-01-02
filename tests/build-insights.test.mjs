@@ -76,6 +76,7 @@ test('a company is taken from its home exchange, and foreign listings do not pas
   const ok=(...x)=>dividendEligible(quote(...x));
   for(const x of [['ULVR.L','Unilever PLC','Iso-Britannia',gb],['ENB.TO','Enbridge Inc.','Kanada',ca],['PKN.WA','Orlen S.A.','Puola',pl],['KO','Coca-Cola','USA'],['INGA.AS','ING','Alankomaat'],['TELIA.ST','Telia','Ruotsi']])assert.ok(ok(...x),x[0]);
   for(const [why,...x] of [['a receipt','UL','Unilever PLC','USA'],['Jersey','GLEN.L','Glencore plc','Iso-Britannia',gb],['unchecked country','XXXX.L','Some Fund Ltd','Iso-Britannia',gb],
+    ['Jersey behind a British ISIN','EXPN.L','Experian plc','Iso-Britannia',gb],['investment trust','CTY.L','The City of London Investment Trust plc','Iso-Britannia',gb],['investment trust','HICL.L','HICL Infrastructure PLC Ord','Iso-Britannia',gb],
     ['dollar line','ULVR.L','Unilever PLC','Iso-Britannia',{currency:'USD'}],['REIT has its own tax','LAND.L','Land Securities','Iso-Britannia',gb],['partnership','EPD','Enterprise Products Partners L.P.','USA'],
     ['US receipt in Toronto','AAPL.TO','Apple Inc.','Kanada',ca],['foreign in Warsaw','AAPL.WA','Apple Inc.','Puola',{currency:'PLN',financialCurrency:'USD'}],['Luxembourg','ZAB.WA','Zabka Group S.A.','Puola',pl],
     ['fund','PTY','PIMCO Corporate & Income Opportunity Fund','USA'],['split fund','LBS.TO','Life & Banc Split Corp.','Kanada',ca],['preferred share','PWF-PT.TO','Power Financial','Kanada',ca],['no dividend list','MC.PA','LVMH','Ranska']])assert.ok(!ok(...x),why);
