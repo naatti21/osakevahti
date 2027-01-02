@@ -104,8 +104,18 @@ test('missing or invalid dividends are never scored as zero',()=>{
   assert.equal(read(r=>{r.events.dividends.a.amount=-2}).dividends.status,'error');
   assert.equal(read(r=>{r.events.dividends.a.currency='USD'}).dividends.status,'error');
 });
-test('wrong identity, pence quotes, bad prices and future times are refused',()=>{
-  for(const meta of [{symbol:'OTHER'},{currency:'GBp'},{regularMarketPrice:0},{regularMarketPrice:null},{regularMarketTime:null},{regularMarketTime:now/1000+7200}])
+test('London pence become pounds everywhere, and ratios do not change',()=>{
+  const plain=read(),x=read(r=>{r.meta.currency='GBp';r.events.dividends.a.currency='GBp'});
+  assert.equal(x.quote.status,'ok');assert.equal(x.quote.value.currency,'GBP');assert.equal(x.currency,'GBP');
+  near(x.quote.value.price,1.4);near(x.quote.value.changePct,plain.quote.value.changePct);
+  near(x.risk.atr14,plain.risk.atr14/100);near(x.risk.high20,plain.risk.high20/100);near(x.risk.low20,plain.risk.low20/100);
+  near(x.dividends.amount,.07);near(x.dividends.yield_pct,plain.dividends.yield_pct);near(x.dividends.score,plain.dividends.score);
+  near(x.radar.score,plain.radar.score);
+  // A dividend that already is in pounds is not divided again.
+  near(read(r=>{r.meta.currency='GBp';r.events.dividends.a={date:now/1000-30*86400,amount:.02,currency:'GBP'}}).dividends.amount,.07);
+});
+test('wrong identity, other fractional units, bad prices and future times are refused',()=>{
+  for(const meta of [{symbol:'OTHER'},{currency:'ZAc'},{regularMarketPrice:0},{regularMarketPrice:null},{regularMarketTime:null},{regularMarketTime:now/1000+7200}])
     assert.equal(read(r=>Object.assign(r.meta,meta)).quote.status,'error',JSON.stringify(meta));
   assert.equal(read(r=>{r.meta.instrumentType='INDEX'}).quote.status,'unavailable');
   assert.equal(read(r=>{r.meta.regularMarketTime-=5*86400}).quote.status,'stale');
