@@ -29,11 +29,11 @@ export const MARKETS = [
   { name: "Ruotsi", country: "SE", exchanges: ["STO"], dividends: true },
   { name: "Tanska", country: "DK", exchanges: ["CPH"], dividends: true },
   { name: "Norja", country: "NO", exchanges: ["OSL"], dividends: true },
-  { name: "USA", country: "US", exchanges: ["NMS", "NGM", "NCM", "NYQ", "ASE"], minMarketCap: 2e9, dividends: true, home: true },
+  { name: "USA", country: "US", exchanges: ["NMS", "NGM", "NCM", "NYQ", "ASE"], minMarketCap: 2e9, reports: "USD", dividends: true, home: true },
   { name: "Alankomaat", country: "NL", exchanges: ["AMS"], dividends: true, home: true },
   { name: "Iso-Britannia", country: "GB", exchanges: ["LSE"], minMarketCap: 3e8, currency: "GBp", dividends: true, home: true, rockets: false },
   { name: "Kanada", country: "CA", exchanges: ["TOR"], minMarketCap: 3e8, currency: "CAD", dividends: true, home: true, rockets: false },
-  { name: "Puola", country: "PL", exchanges: ["WSE"], currency: "PLN", dividends: true, home: true, rockets: false },
+  { name: "Puola", country: "PL", exchanges: ["WSE"], currency: "PLN", reports: "PLN", dividends: true, home: true, rockets: false },
   { name: "Ranska", country: "FR", exchanges: ["PAR"] },
   { name: "Saksa", country: "DE", exchanges: ["GER"] },
 ];
@@ -64,11 +64,12 @@ export function dividendEligible(q) {
   if (!market?.dividends) return false;
   if (!market.home) return true;
   const home = listingCountry(q.symbol);
-  return home?.country === market.country && (!home.assumed || market.country === "PL") &&
+  return home?.country === market.country && (!home.assumed || market.reports) &&
     (!market.currency || q.currency === market.currency) &&
     !FUND.test(q.longName || q.shortName || "") && !PREFERRED.test(q.symbol) &&
-    // Warsaw also trades foreign shares in zloty; those companies report in their own currency.
-    (market.country !== "PL" || q.financialCurrency === "PLN") && isEasy(listingTax(q.symbol));
+    // No complete list of foreign companies exists for New York and Warsaw. Most of them show by
+    // their reporting currency; the app still marks the home country there as assumed.
+    (!market.reports || q.financialCurrency === market.reports) && isEasy(listingTax(q.symbol));
 }
 
 // The most liquid share class of each company, at its home market or the first that lists it.
