@@ -4,12 +4,16 @@ Päivitetty 2027-01-02. Lue tämä ensin ja päivitä samassa PR:ssä, kun jokin
 
 ## Nykytila
 
-- Alpha v2.21.0 on kehityskanava ja selvästi tuotantoa (`main`) edellä. Kanavat: [README](README.md#kanavat).
+- Alpha v2.22.0 on kehityskanava ja selvästi tuotantoa (`main`) edellä. Kanavat: [README](README.md#kanavat).
 - Alpha hakee minkä tahansa osakkeen tai ETF:n Workerin reitiltä `/instrument`. Worker julkaistaan vain `main`ista.
   Vanha Worker vastaa joka polkuun kiinteällä listalla; Alpha tunnistaa sen ja kertoo, ettei hakua vielä tueta.
 
 - Osinkokoneet ja Rocket Radar tulevat koko markkinan hausta (`scripts/build-insights.mjs` `main`issa, enintään 4 h välein).
-  Haku julkaisee 75 parasta sekä kaikki pisteytetyt suomalaiset. Riskivertailu lasketaan selaimessa `/instrument`-vastauksista.
+  Haku julkaisee 75 parasta, kaikki pisteytetyt suomalaiset ja 20 parasta jokaisesta osinkomaasta. Osinkomaat ovat
+  Suomi, Ruotsi, Tanska, Norja, USA, Alankomaat, Iso-Britannia, Kanada ja Puola. Viidestä viimeisestä mukaan pääsevät vain
+  yhtiöt, joiden oma kotimaa on sama maa. Riskivertailu lasketaan selaimessa `/instrument`-vastauksista.
+- Osinkokoneiden suodatin käyttää yhtiön kotimaata, Rocket Radarin pörssiä. "Helpot maat" = lähdevero ei jää sijoittajan
+  selvitettäväksi. `engine/dividend-tax.mjs` on samana tiedostona Alphassa ja `main`issa: muuta molempia.
 
 - Osinkotuotto lasketaan yhden vuoden osingoista (`yearOfDividends`). Säännöllisen osingon päälle tullut uusi väli- tai
   lisäosinko jää erilleen kenttään `extra_yield_pct`, kunnes se toistuu. Korjaus vaikuttaa listoihin ja Workeriin vasta,
@@ -44,8 +48,10 @@ Päivitetty 2027-01-02. Lue tämä ensin ja päivitä samassa PR:ssä, kun jokin
 - `tests/phase1/` ei ole Alphan portissa. Siellä on kolme testiä, jotka odottavat vanhaa NAV-päivän käsittelyä.
 
 - Yahoon markkinahaku vaatii istuntotunnisteen, jonka haku voi vastata HTTP 429. Silloin edellinen lista jää voimaan.
-- Lontoon kurssit ovat Yahoossa pennyinä. `worker/instrument-data.mjs` muuttaa ne punniksi; toimii vasta, kun se on `main`issa.
-  Lontoo ei ole mukana markkinahaussa.
+- Lontoon kurssit ovat Yahoossa pennyinä ja osingot puntina. `worker/instrument-data.mjs` muuttaa kurssit punniksi, ja
+  markkinahaku korjaa Yahoon 100 kertaa liian pienen osinkotuoton.
+- ISINin maatunnus voi erehtyä: amerikkalaisella talletustodistuksella on US-ISIN ja INPP:llä GB-ISIN. Varsovan
+  yhtiöille lähteissä ei ole ISIN-listaa, joten kortti sanoo kotimaan päätellyksi.
 
 ## Avoimet
 
