@@ -173,8 +173,11 @@ function dividendScore(bars, events, currency, now) {
     return { status: "error", reason: "invalid-dividend-event" };
   const { amount, extra } = yearOfDividends(list, now);
   const yieldPct = (amount / closes.at(-1)) * 100;
-  const year = new Date(now).getUTCFullYear();
-  const years = new Set(list.map((e) => new Date(e.date * 1000).getUTCFullYear()).filter((y) => y >= year - 4 && y <= year)).size;
+  // Five calendar years. The current one counts only after its first dividend: otherwise every
+  // company would lose a year on 1 January and get it back when it pays.
+  const paid = new Set(list.map((e) => new Date(e.date * 1000).getUTCFullYear()));
+  const thisYear = new Date(now).getUTCFullYear(), last = paid.has(thisYear) ? thisYear : thisYear - 1;
+  const years = [...paid].filter((y) => y >= last - 4 && y <= last).length;
   const return12m = change(closes, closes.length > 253 ? 252 : Math.min(200, closes.length - 1));
   const drawdown = maxDrawdown(closes.slice(-252));
   let yieldScore = clamp(yieldPct / 7) * 35;

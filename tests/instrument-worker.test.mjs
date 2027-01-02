@@ -87,6 +87,18 @@ test('an extra dividend is reported apart from the yield',()=>{
   const x=read(r=>{r.events.dividends=[[1010,4],[645,4],[280,4],[100,1]].map(([n,amount])=>({date:day(n),amount}))}).dividends;
   assert.equal(x.amount,4);near(x.yield_pct,4/139.9*100);near(x.extra_yield_pct,1/139.9*100);
 });
+test('the turn of the year does not take a dividend year away',()=>{
+  const at=(time,years)=>{const shift=time-now;
+    const data=chart(r=>{r.meta.regularMarketTime+=shift/1000;r.timestamp=r.timestamp.map(t=>t+shift/1000);
+      r.events.dividends=Object.fromEntries(years.map(y=>[y,{date:Date.UTC(y,3,10)/1000,amount:1}]))});
+    return chartInstrumentData('NEWX.HE',data,time).dividends.dividend_years};
+  const five=[2022,2023,2024,2025,2026];
+  assert.equal(at(Date.UTC(2026,11,31,17),five),5);
+  assert.equal(at(Date.UTC(2027,0,1,17),five),5);
+  assert.equal(at(Date.UTC(2027,3,11,17),[...five,2027]),5);
+  assert.equal(at(Date.UTC(2027,0,1,17),[2022,2023,2024,2026]),4); // a year without a dividend is still missing
+  assert.equal(at(Date.UTC(2028,0,1,17),five),4);
+});
 test('missing or invalid dividends are never scored as zero',()=>{
   assert.equal(read(r=>{delete r.events}).dividends.reason,'no-dividend-events');
   assert.equal(read(r=>{r.events.dividends.a.amount=-2}).dividends.status,'error');

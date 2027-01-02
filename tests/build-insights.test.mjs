@@ -6,7 +6,7 @@ const quote=(symbol,name,marketName,extra={})=>({symbol,longName:name,marketName
   regularMarketPrice:10,averageDailyVolume3Month:1_000_000,trailingAnnualDividendYield:0.05,fiftyTwoWeekChangePercent:10,
   fiftyTwoWeekHighChangePercent:-0.05,fiftyDayAverageChangePercent:0.1,twoHundredDayAverageChangePercent:0.2,...extra});
 const listing=(symbol,score)=>({name:symbol+' Oyj',
-  dividends:{status:'ok',score,label:'SEURAA',yield_pct:5,dividend_years:5,return_12m:10,max_drawdown:-9},
+  dividends:{status:'ok',score,label:'SEURAA',yield_pct:5,extra_yield_pct:1.234,dividend_years:5,return_12m:10,max_drawdown:-9},
   radar:{status:'ok',score,label:'SEURAA',m1:1,m3:2,m6:3,volume_ratio:1,distance_high:-5,volatility:1.5,risk:'kohtalainen'}});
 const market=(over={})=>({open:async()=>{},
   list:async m=>Array.from({length:4},(_,i)=>quote(m.name+i,`${m.name} Company ${i}`,m.name)),
@@ -31,6 +31,7 @@ test('companies without a dividend are not candidates and the home market is alw
 test('the whole market is ranked by score and the counts describe the real scan',async()=>{
   const data=await buildInsights({yahoo:market(),log:()=>{}});
   assert.equal(data.dividends[0].ticker,'Ruotsi2');assert.equal(data.rockets[0].score,90);
+  assert.equal(data.dividends[0].extra_yield_pct,1.23); // the app shows the part left out of the yield
   assert.equal(data.dividend_universe_count,16);assert.equal(data.rocket_universe_count,MARKETS.length*4);
   assert.equal(data.dividends.length,15);assert.equal(data.dividends_more.length,1);
   assert.ok(data.dividends.every(x=>x.listed_since===null),'nothing is "new" on the first list');

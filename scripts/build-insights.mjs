@@ -83,7 +83,7 @@ export function dividendRow(q, data) {
   const sign = d.return_12m >= 0 ? "+" : "";
   return {
     ticker: q.symbol, name: data.name, market: q.marketName, score: round(d.score, 1), label: d.label,
-    yield_pct: round(d.yield_pct), dividend_years: d.dividend_years,
+    yield_pct: round(d.yield_pct), extra_yield_pct: round(d.extra_yield_pct), dividend_years: d.dividend_years,
     return_12m: round(d.return_12m), max_drawdown: round(d.max_drawdown),
     reason: `TTM-osinko ${d.yield_pct.toFixed(1)} %, osinkoa ${d.dividend_years}/5 viime vuodesta, 12 kk ${sign}${d.return_12m.toFixed(1)} %.`,
   };
