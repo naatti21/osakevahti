@@ -3,7 +3,7 @@ import {test,expect} from '@playwright/test';
 // Synthetic-only UX oracles. No real holdings, credentials or deployments.
 test('Alpha uses one semantic version and keeps optional technical settings collapsed',async({page})=>{
   await page.goto('/index.html');
-  await expect(page.locator('header .eyebrow')).toHaveText('ALPHA · v2.20.1');
+  await expect(page.locator('header .eyebrow')).toHaveText('ALPHA · v2.21.0');
   await page.locator('.nav[data-view="settingsView"]').click();
   const advanced=page.locator('#settingsView .techOptions');
   await expect(advanced).not.toHaveAttribute('open', '');
@@ -47,7 +47,7 @@ test('dividend and momentum vocabulary is available but not cluttering cards',as
   await page.goto('/index.html');
   await page.locator('.nav[data-view="newsView"]').click();
   await page.locator('.insightTab[data-panel="dividendPanel"]').click();
-  const dividend=page.locator('#dividendPanel details.learnHelp:not(.universeManager)');
+  const dividend=page.locator('#dividendPanel details.learnHelp:not(.universeManager):not(#taxGuide)');
   await expect(dividend).not.toHaveAttribute('open','');
   await dividend.locator('summary').click();
   await expect(dividend.locator('.detailsBody')).toContainText('Max pudotus');

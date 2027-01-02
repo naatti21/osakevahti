@@ -1,10 +1,10 @@
 # Osakevahdin tila
 
-Päivitetty 2026-12-31. Lue tämä ensin ja päivitä samassa PR:ssä, kun jokin alla oleva muuttuu.
+Päivitetty 2027-01-02. Lue tämä ensin ja päivitä samassa PR:ssä, kun jokin alla oleva muuttuu.
 
 ## Nykytila
 
-- Alpha v2.20.1 on kehityskanava ja selvästi tuotantoa (`main`) edellä. Kanavat: [README](README.md#kanavat).
+- Alpha v2.21.0 on kehityskanava ja selvästi tuotantoa (`main`) edellä. Kanavat: [README](README.md#kanavat).
 - Alpha hakee minkä tahansa osakkeen tai ETF:n Workerin reitiltä `/instrument`. Worker julkaistaan vain `main`ista.
   Vanha Worker vastaa joka polkuun kiinteällä listalla; Alpha tunnistaa sen ja kertoo, ettei hakua vielä tueta.
 
@@ -14,6 +14,14 @@ Päivitetty 2026-12-31. Lue tämä ensin ja päivitä samassa PR:ssä, kun jokin
 - Osinkotuotto lasketaan yhden vuoden osingoista (`yearOfDividends`). Säännöllisen osingon päälle tullut uusi väli- tai
   lisäosinko jää erilleen kenttään `extra_yield_pct`, kunnes se toistuu. Korjaus vaikuttaa listoihin ja Workeriin vasta,
   kun sama `worker/instrument-data.mjs` on `main`issa.
+
+- Osinkokortit näyttävät lähdeveron ja paremman tilin (`engine/dividend-tax.mjs`). Säännöt ovat Verohallinnolta ja
+  perittävät prosentit Nordnetiltä, tarkistettu 2.1.2027. Maa on yhtiön kotimaa: ulkomaiset yhtiöt Pohjoismaiden ja
+  Euronextin listoilla on luetteloitu ISINin mukaan. Maa, jolle ei ole lähdettä, ei saa lukuja.
+  Tarkista luvut vuosittain ja kun verosopimus muuttuu (Ranskan uusi sopimus 1.1.2027).
+
+- Storebrand Japan A EUR puuttuu Rahastoraportista. Sen NAV tulee `market-data.json`-syötteestä (Nordnetin sivu), ja
+  rahastohaku löytää sen nimellä ja ISINillä (`OWN_FEED_FUNDS`, `engine/public-nav-backup.mjs`).
 
 - Hälytykset: Workerin Durable Object `AlertBox` tarkistaa kurssit 5 min välein ja lähettää push-ilmoitukset.
   Palvelimella on vain tunnukset, nimet, rajat ja push-osoite. Laitteen tunniste on `localStorage`ssa (`osakevahti.alpha.alerts.v1`).
@@ -36,7 +44,8 @@ Päivitetty 2026-12-31. Lue tämä ensin ja päivitä samassa PR:ssä, kun jokin
 - `tests/phase1/` ei ole Alphan portissa. Siellä on kolme testiä, jotka odottavat vanhaa NAV-päivän käsittelyä.
 
 - Yahoon markkinahaku vaatii istuntotunnisteen, jonka haku voi vastata HTTP 429. Silloin edellinen lista jää voimaan.
-- Lontoon osakkeet puuttuvat hausta ja pisteistä, koska niiden kurssit ovat pensseinä.
+- Lontoon kurssit ovat Yahoossa pennyinä. `worker/instrument-data.mjs` muuttaa ne punniksi; toimii vasta, kun se on `main`issa.
+  Lontoo ei ole mukana markkinahaussa.
 
 ## Avoimet
 

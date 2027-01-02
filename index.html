@@ -114,6 +114,14 @@ input,select{width:100%;padding:11px 12px;border-radius:11px;border:1px solid va
 .metricBox span{display:block;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .metricBox strong{display:block;margin-top:2px;font-size:11px;white-space:nowrap}
 .insightReason{font-size:12px;line-height:1.35;color:#b7bec6;margin-top:7px}
+.taxNote{margin-top:9px;padding:8px 10px;border-left:3px solid var(--muted);background:var(--panel2);border-radius:0 10px 10px 0;font-size:12px;line-height:1.4}
+.taxNote strong{display:block}.taxNote span{color:var(--muted)}.taxNote p{margin:3px 0 0;color:#b7bec6}
+.taxNote[data-tax="both"],.taxNote[data-tax="aot"]{border-color:var(--accent)}.taxNote[data-tax="hassle"]{border-color:var(--warn)}
+.taxGroup{font-size:13px;margin:14px 0 4px;color:var(--accent)}.taxGroup[data-tax="hassle"]{color:var(--warn)}
+.taxTable{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.taxTable th,.taxTable td{padding:5px 2px;text-align:right;border-bottom:1px solid var(--line);font-weight:400}
+.taxTable th:first-child{text-align:left}.taxTable thead th{color:var(--muted);font-size:11px;vertical-align:bottom}
+#taxGuideSources{padding-left:18px}#taxGuideSources a{color:inherit}#taxGuideSources li{margin:6px 0}
 .rank{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:8px;background:#0e1216;border:1px solid var(--line);font-size:12px;font-weight:900;margin-right:7px}
 .radarHot{color:var(--ok)}.radarWatch{color:var(--warn)}.radarNeutral{color:var(--muted)}
 .insightUpdated{font-size:12px;color:var(--muted);margin:0 2px 8px}
@@ -211,7 +219,7 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
 </head>
 <body>
 <header class="top">
-  <div><div class="eyebrow">ALPHA · v2.20.1</div><h1>Osakevahti Alpha</h1></div>
+  <div><div class="eyebrow">ALPHA · v2.21.0</div><h1>Osakevahti Alpha</h1></div>
   <button id="refreshBtn" title="Päivitä">↻</button>
 </header>
 
@@ -317,6 +325,16 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
       <div id="dividendWatchList" class="watchList"></div>
     </div></details>
     <details class="learnHelp"><summary>Selitä Osinkokoneiden luvut</summary><div class="detailsBody"><p><strong>TTM</strong> tarkoittaa viimeisiä 12 kuukautta. <strong>Osinkotuotto</strong> vertaa yhden vuoden osinkoja käytettyyn kurssiin. Uusi väliosinko tai lisäosinko näytetään erikseen. Tuleva osinko voi muuttua.</p><p><strong>Osinkovuosia</strong> kertoo, monenako viidestä tarkastellusta kalenterivuodesta osinkoa maksettiin.</p><p><strong>12 kk</strong> kuvaa osakekurssin muutosta, ei osingot sisältävää kokonaistuottoa.</p><p><strong>Max pudotus</strong> kertoo suurimman historiallisen huipusta pohjaan -laskun tarkastelujaksolla. Ei tulevan tappion ylärajaa.</p><p><strong>Pisteet</strong> ovat säännöillä laskettu seulontaluku, eivät nousutodennäköisyys tai arvio osingon kestävyydestä. Lista koskee ennalta valittuja yhtiöitä.</p></div></details>
+    <details class="learnHelp" id="taxGuide"><summary>Lähdevero ja tilin valinta maittain</summary><div class="detailsBody">
+      <p>Maa on yhtiön kotimaa, ei pörssi: Helsingissä noteerattu Telia on ruotsalainen. Luvut ovat prosentteja osingosta.</p>
+      <p><strong>AOT:</strong> pörssiyhtiön osingosta 85 % on veronalaista, joten vero on 25,5 % (30 %:n pääomatulovero). Ulkomailla peritty lähdevero vähennetään siitä verosopimuksen enimmäismäärään asti.</p>
+      <p><strong>OST:</strong> ulkomaista lähdeveroa ei hyvitetä koskaan. Muu vero, 30 % tuotosta, maksetaan vasta kun rahaa nostetaan tililtä, joten osingon voi sijoittaa uudelleen.</p>
+      <div id="taxGuideBody"></div>
+      <p><strong>Työläissä maissa</strong> sarake AOT yht. on vero ilman palautusta. Hyvityksen ylittävän osan voi hakea takaisin yhtiön kotimaasta itse. OST:lle haettu palautus verotetaan nostettuna tuottona.</p>
+      <p>Ranskan 15 %:n hyvitys perustuu uuteen verosopimukseen, jota sovelletaan 1.1.2027 alkaen. Yli 30 000 euron vuotuisissa pääomatuloissa veroprosentti on 34, jolloin yhteisverot ovat suuremmat. Poikkeuksia ovat esimerkiksi kiinteistörahastot ja rinnakkaislistaukset.</p>
+      <p>Lähteet, tarkistettu <span id="taxGuideChecked"></span>:</p><ul id="taxGuideSources"></ul>
+      <p class="muted small">Yleistä tietoa, ei henkilökohtaista veroneuvontaa.</p>
+    </div></details>
     <div id="dividendUpdated" class="insightUpdated"></div>
     <div id="dividendMarkets" class="marketChips" role="group" aria-label="Rajaa osinkolista markkinan mukaan"></div>
     <div id="dividendList" class="stack"></div>
@@ -462,7 +480,7 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
     <summary>Huolto</summary>
     <div class="detailsBody">
       <button id="resetBtn" class="danger">Tyhjennä kaikki paikallinen data</button>
-      <p class="muted small" style="margin:12px 0 0">Osakevahti Alpha · v2.20.1 · pikanäkymä näyttää aina viimeisimmän kurssin, myös markkinoiden ollessa kiinni. Tarkemmat luvut voi avata erikseen.</p>
+      <p class="muted small" style="margin:12px 0 0">Osakevahti Alpha · v2.21.0 · pikanäkymä näyttää aina viimeisimmän kurssin, myös markkinoiden ollessa kiinni. Tarkemmat luvut voi avata erikseen.</p>
     </div>
   </details>
 </section>
@@ -522,7 +540,7 @@ details{border:1px solid var(--line);border-radius:16px;background:var(--panel);
       <option value="NORDNET_KEHITTYVAT_MARKKINAT_INDEKSI">Nordnet Kehittyvät Markkinat Indeksi</option>
       <option value="NORDNET_MAAILMA_INDEKSI_125">Nordnet Maailma Indeksi 125</option>
       <option value="NORDNET_SUOMI_INDEKSI">Nordnet Suomi Indeksi</option>
-      <option value="STOREBRAND_JAPAN_A_EUR">Storebrand Japan A EUR</option>
+      <option value="STOREBRAND_JAPAN_A_EUR" data-isin="SE0013801479">Storebrand Japan A EUR</option>
     </select>
     <p class="muted small">Valitse vain täsmälleen oikea rahasto. Tallennuksen jälkeen päivitä kurssit. Lähde ei vahvista NAV:n arvostusvuotta, jos se puuttuu rahastosivulta.</p>
   </div>
@@ -616,6 +634,9 @@ const navConsentReady=import("./engine/nav-consent.mjs").then(m=>{
   if(typeof render==="function")render();
   return m;
 }).catch(err=>{console.info("Kokeellinen NAV ei käytettävissä:",String(err));return null});
+let dividendTax=null;
+import("./engine/dividend-tax.mjs").then(m=>{dividendTax=m;renderTaxGuide();if(insights)renderInsights()})
+  .catch(err=>console.info("Verotieto ei käytettävissä:",String(err)));
 let navConsentReader=null,navConsentCurrentId=null,navConsentSearchSerial=0;
 let navConsentProposals=new Map(),navConsentScanDone=false,navConsentScanInFlight=null;
 let navConsentScanStatus="",navConsentBackupConfirmed=false;
@@ -859,7 +880,7 @@ function exactFundName(value,currency=""){
 }
 function fundSourceIdentity(key){
   const option=[...$("fundPriceSource").options].find(o=>o.value===key&&key);
-  return option?{name:option.textContent.trim(),currency:"EUR",aliases:option.dataset.sourceName?[option.dataset.sourceName]:[],shareClass:option.dataset.shareClass||""}:null;
+  return option?{name:option.textContent.trim(),currency:"EUR",aliases:option.dataset.sourceName?[option.dataset.sourceName]:[],shareClass:option.dataset.shareClass||"",isin:option.dataset.isin||""}:null;
 }
 function fundSourceNameMatches(name,currency,source){
   return !!source&&[source.name,...source.aliases].some(candidate=>exactFundName(name,currency)===exactFundName(candidate,source.currency));
@@ -870,7 +891,10 @@ function fundSourceClass(source){
 function fundBindingMatches(h,key){
   const source=fundSourceIdentity(key);
   const explicitClass=h.instrument?.shareClass||h.shareClass;
-  return fundSourceNameMatches(h.name,h.currency,source)&&h.currency===source.currency&&
+  // The same ISIN is a stronger proof than the name; a different one always refuses.
+  const isin=normalizedIdText(h.instrument?.isin||h.isin),known=source?.isin||"";
+  if(isin&&known&&isin!==known)return false;
+  return (!!known&&isin===known||fundSourceNameMatches(h.name,h.currency,source))&&h.currency===source.currency&&
     (!h.instrument?.currency||normalizedIdText(h.instrument.currency)===normalizedIdText(h.currency))&&
     (!explicitClass||normalizedIdText(explicitClass)===normalizedIdText(fundSourceClass(source)));
 }
@@ -1456,7 +1480,7 @@ async function scanLegacyFundNav(){
   const button=$("navLinkAutoScan");button.disabled=true;renderNavConsentList();
   navConsentScanInFlight=(async()=>{
     try{
-      const {createFundBackup}=await import("./engine/public-nav-backup.mjs?nav-reader=2");
+      const {createFundBackup}=await import("./engine/public-nav-backup.mjs?nav-reader=3");
       // Old PWA tabs may still have a previous module cached; versioned import
       // and an explicit capability check avoid a misleading "source offline" error.
       if(!navConsentReader||typeof navConsentReader.suggest!=="function")
@@ -1517,11 +1541,16 @@ function onNewFundsSaved(newIds){
     renderNavConsentList();
   });
 }
+// A fund whose NAV comes from Osakevahti's own feed needs no further confirmation.
+function ownFeedLinked(h){
+  const key=String(h.fundQuoteKey||"");
+  return !!fundSourceIdentity(key)?.isin&&fundBindingMatches(h,key);
+}
 function renderNavConsentList(){
   const list=$("navLinkList"),status=$("navLinkStatus"),quick=$("navQuickLink");
   if(!list||!status)return;
   const funds=state.holdings.filter(h=>h.assetType==="fund");
-  const pending=funds.filter(h=>!h.navBinding);
+  const pending=funds.filter(h=>!h.navBinding&&!ownFeedLinked(h));
   const linked=funds.length-pending.length;
   status.textContent=funds.length?funds.length+" rahastoa · "+linked+
     " NAV-seurantaa hyväksytty · "+pending.length+" vahvistamatta. "+
@@ -1532,7 +1561,8 @@ function renderNavConsentList(){
   list.replaceChildren();
   for(const h of funds){
     const proposal=navConsentProposals.get(String(h.id));
-    const suggestion=!h.navBinding?proposal?.candidates?.[0]:null;
+    const ownFeed=!h.navBinding&&ownFeedLinked(h);
+    const suggestion=!h.navBinding&&!ownFeed?proposal?.candidates?.[0]:null;
     const row=document.createElement("div");row.className="navLinkRow";
     const left=document.createElement("div"),name=document.createElement("strong");
     name.textContent=h.name||h.symbol||"Rahasto";
@@ -1540,9 +1570,8 @@ function renderNavConsentList(){
     const current=navConsentCore?.usableNavObservation(h);
     meta.textContent=h.navBinding?
       "ISIN "+h.navBinding.isin+" · "+(current?"≈ NAV "+current.price+" "+h.currency+" · "+current.navDate:"Vanha hinta käytössä / NAV odottaa"):
-      suggestion?.sourceStatus==="identity-only"?
-        "ISIN "+suggestion.isin+" · "+suggestion.shareClass+
-        " tunnistettu · automaattinen EUR-NAV puuttuu, vanha hinta säilyy":
+      ownFeed?"NAV päivittyy automaattisesti"+(h.navDate&&validPositive(h.currentPrice)?" · "+h.currentPrice+" "+h.currency+" · "+h.navDate:"")+
+        " · "+(h.quoteProvider||"Nordnetin rahastosivu"):
       suggestion?
         "Ehdotus: "+suggestion.name+" · "+suggestion.isin+" · "+suggestion.currency+
           " · "+(proposal?.ambiguous?"useita samankaltaisia osumia":"tarkista osuuslaji"):
@@ -1550,9 +1579,9 @@ function renderNavConsentList(){
     left.append(name,meta);
     const action=document.createElement("button");action.type="button";
     action.textContent=h.navBinding?"Poista NAV":
-      suggestion?.sourceStatus==="identity-only"?"Tarkista / NAV käsin":
       suggestion?"Tarkista ehdotus":"Hae / tarkista";
     action.onclick=()=>h.navBinding?removeLegacyNavConsent(h.id):openLegacyNavConsent(h.id);
+    if(ownFeed){action.textContent="Avaa rahasto";action.onclick=()=>openDlg(h.id)}
     row.append(left,action);list.append(row);
   }
 }
@@ -1569,11 +1598,7 @@ function openLegacyNavConsent(id){
   $("navLinkDlg").showModal();
   const proposal=navConsentProposals.get(String(id));
   if(proposal?.candidates?.length){
-    const missingSource=proposal.status==="no_nav_source";
-    $("navLinkSearchStatus").textContent=missingSource?
-      "Tunnus on tunnistettu, mutta Storebrand Japan A EUR:n automaattinen EUR-NAV-lähde puuttuu. "+
-      "Älä hyväksy SEK-hintaa euroarvoksi. Voit päivittää vanhan hinnan käsin.":
-      "Löytyi "+proposal.candidates.length+
+    $("navLinkSearchStatus").textContent="Löytyi "+proposal.candidates.length+
       " ehdotusta. Tarkista oikea osuuslaji pankista, ei vain nimen perusteella.";
     showLegacyNavCandidates(proposal.candidates,h);
   }else{
@@ -1592,29 +1617,15 @@ function showLegacyNavCandidates(rows,h){
       const title=document.createElement("strong");title.textContent=c.name||"Nimi puuttuu";
       const detail=document.createElement("small");detail.textContent=[
         c.isin,c.currency,"Osuuslaji: "+(c.shareClass||"ei ilmoitettu"),
-        c.sourceStatus==="identity-only"?"Ei automaattista EUR NAV-lähdettä":
+        c.sourceStatus==="own-feed"?"NAV Nordnetin rahastosivulta":
         c.navDate?"≈ NAV "+c.price+" · "+c.navDate:"NAV puuttuu"
       ].join(" · ");
       b.append(title,detail);
       const existing=normalizedIdText(h.instrument?.isin||h.isin);
-      if(c.sourceStatus==="identity-only"){
-        b.disabled=true;
-        b.title="Tiedossa on vain osuuslajin identiteetti. Päivitetty automaattinen EUR-NAV puuttuu.";
-        const manual=document.createElement("button");
-        manual.type="button";
-        manual.textContent="Syötä tai tarkista NAV käsin · "+c.name;
-        manual.onclick=()=>{$("navLinkDlg").close();openDlg(h.id)};
-        box.insertBefore(b,more);box.insertBefore(manual,more);
-        const anchor=document.createElement("a");
-        anchor.href=c.issuerUrl;anchor.target="_blank";anchor.rel="noopener noreferrer";
-        anchor.textContent="Liikkeeseenlaskijan rahastosivu – huom. SEK-merkintä";
-        box.insertBefore(anchor,more);
-      }else{
         if(c.currency!==h.currency||(existing&&existing!==c.isin)){
           b.disabled=true;b.title="Valuutta tai aiempi ISIN on ristiriidassa ehdotuksen kanssa";
-        }else b.onclick=()=>acceptLegacyNavConsent(c);
+        }else b.onclick=()=>c.sourceStatus==="own-feed"?linkOwnFeedFund(c):acceptLegacyNavConsent(c);
         box.insertBefore(b,more);
-      }
     }
     shown=top;
     more.textContent="Näytä lisää ("+(rows.length-shown)+" jäljellä)";
@@ -1631,7 +1642,7 @@ async function searchLegacyFundNav(){
   if(!h||query.length<3){status.textContent="Kirjoita vähintään kolme merkkiä rahaston nimestä.";return}
   const btn=$("navLinkSearch");btn.disabled=true;status.textContent="Haetaan nimiehdokkaita…";
   try{
-    const {createFundBackup}=await import("./engine/public-nav-backup.mjs?nav-reader=2");
+    const {createFundBackup}=await import("./engine/public-nav-backup.mjs?nav-reader=3");
     navConsentReader??=createFundBackup();
     const rows=await navConsentReader.search(query,{limit:100});
     if(serial!==navConsentSearchSerial||!$("navLinkDlg").open)return;
@@ -1641,10 +1652,29 @@ async function searchLegacyFundNav(){
   }catch(e){if(serial===navConsentSearchSerial)status.textContent="Nimihaku epäonnistui: "+String(e?.message||e)}
   finally{btn.disabled=false}
 }
+// Connects a fund to the feed that already publishes its NAV. Quantity, purchase
+// price, account and the previous price stay as they are until the next update.
+function linkOwnFeedFund(c){
+  const h=state.holdings.find(x=>x.id===navConsentCurrentId&&x.assetType==="fund");
+  if(!h)return;
+  const linked=JSON.parse(JSON.stringify(h));
+  ensureInstrumentIdentity(linked);
+  linked.instrument.isin=linked.isin=c.isin;linked.fundQuoteKey=c.feedKey;
+  const status=$("navLinkSearchStatus");
+  if(!fundBindingMatches(linked,c.feedKey)){status.textContent="Mitään ei tallennettu: osuuslaji tai valuutta ei vastaa omistusta.";return}
+  if(!window.confirm("Yhdistetäänkö NAV-hinta?\n\n"+(h.name||"Rahasto")+" → "+c.name+"\n"+c.isin+" · "+c.currency+
+    "\n\nTarkista ISIN pankista. Osuusmäärä, hankintahinta ja tili eivät muutu."))return;
+  const candidate={...state,holdings:state.holdings.map(x=>x.id===h.id?linked:x)};
+  try{
+    validateBackupForRestore(candidate,{allowMissingCurrency:true});
+    localStorage.setItem(KEY,JSON.stringify(candidate));
+  }catch(e){status.textContent="Mitään ei tallennettu: "+String(e?.message||e);return}
+  state=candidate;navConsentCurrentId=null;navConsentSearchSerial++;
+  navConsentProposals.delete(String(h.id));
+  $("navLinkDlg").close();render();
+  refreshMarket(false).catch(()=>{});
+}
 async function acceptLegacyNavConsent(c){
-  // Fail closed even if a stale DOM event attempts to treat an identity-only
-  // Storebrand reference as a valid automatic Rahastoraportti NAV provider.
-  if(c?.sourceStatus==="identity-only")return;
   const h=state.holdings.find(x=>x.id===navConsentCurrentId&&x.assetType==="fund");
   if(!h)return;
   const status=$("navLinkSearchStatus");
@@ -1663,7 +1693,7 @@ async function acceptLegacyNavConsent(c){
     // global market refresh. Search has warmed the same public NAV snapshot,
     // so apply the user's just-approved observation before the single write.
     try{
-      const {createFundBackup}=await import("./engine/public-nav-backup.mjs?nav-reader=2");
+      const {createFundBackup}=await import("./engine/public-nav-backup.mjs?nav-reader=3");
       navConsentReader??=createFundBackup();
       const quote=await navConsentReader.lookup({assetType:"fund",
         instrument:{isin:c.isin},currency:h.currency,navDate:"",currentPrice:null});
@@ -2409,9 +2439,11 @@ async function searchCompanies(text){
  const url=new URL(MARKET_WORKER_URL+"/resolve");url.searchParams.set("q",text);
  const res=await fetch(url,{credentials:"omit",cache:"no-store",headers:{Accept:"application/json"},signal:AbortSignal.timeout(10000)});
  if(!res.ok)throw new Error("Haku HTTP "+res.status);
- const list=(await res.json()).candidates;
- return (Array.isArray(list)?list:[]).filter(c=>tickerCode(c.symbol)&&["EQUITY","ETF"].includes(String(c.quote_type||"").toUpperCase()))
+ const list=(await res.json()).candidates,all=Array.isArray(list)?list:[];
+ const rows=all.filter(c=>tickerCode(c.symbol)&&["EQUITY","ETF"].includes(String(c.quote_type||"").toUpperCase()))
   .map((c,i)=>({c,i})).sort((a,b)=>companyMarketRank(a.c)-companyMarketRank(b.c)||a.i-b.i).map(x=>x.c);
+ const fund=all.find(c=>String(c.quote_type||"").toUpperCase()==="MUTUALFUND");
+ return {rows,fund:fund?String(fund.longname||fund.shortname||""):""};
 }
 async function findCompany(k,text){
  const note=$(watchId(k)+"WatchFeedback"),box=$(watchId(k)+"WatchResults"),q=String(text||"").trim(),t=tickerCode(q);
@@ -2421,11 +2453,12 @@ async function findCompany(k,text){
  if(listed(t))return addCompany(k,t);
  const run=note.dataset.run=String(Date.now()+Math.random());
  note.textContent="Haetaan: "+q+"…";
- let found=[];
- try{found=await searchCompanies(q)}
+ let found=[],fund="";
+ try{({rows:found,fund}=await searchCompanies(q))}
  catch(err){if(note.dataset.run!==run)return;if(!t){note.textContent="Haku ei onnistunut: "+String(err?.message||err)+". Yritä hetken päästä uudelleen.";return}}
  if(note.dataset.run!==run)return;
  const exact=found.find(c=>tickerCode(c.symbol)===t);
+ if(!found.length&&fund){note.textContent=fund+" on rahasto. Tämä lista vertaa osakkeita. Lisää rahasto salkkuun painikkeella Lisää omistus, niin sen NAV-hinta haetaan.";return}
  if(exact||(!found.length&&t))return addCompany(k,t);
  if(!found.length){note.textContent="Yhtiötä \""+q+"\" ei löytynyt. Kokeile koko nimeä tai pörssitunnusta.";return}
  note.textContent="Valitse oikea yhtiö:";
@@ -2644,6 +2677,20 @@ function renderMarketChips(kind){
   $(watchId(kind)+"Markets").innerHTML=markets.length<2?"":["",...markets].map(m=>
     `<button type="button" class="marketChip" data-market-chip="${esc(m)}" data-watch-kind="${kind}" aria-pressed="${insightView[kind].market===m}">${esc(m||"Kaikki")}</button>`).join("");
 }
+// Account advice from engine/dividend-tax.mjs. It never changes points or ranking.
+function taxNote(x){
+  if(!dividendTax)return "";
+  const t=dividendTax.listingTax(x.ticker,x.own?instrumentClient?.peek(x.ticker)?.instrumentType:"");
+  return `<div class="taxNote" data-tax="${t.kind}"><strong>${esc(t.verdict)}</strong><span>${esc(t.name)}${t.assumed?" · kotimaa päätelty pörssistä, tarkista":""}</span><p>${esc(t.text)}${t.total?" "+esc(t.total):""}</p></div>`;
+}
+function renderTaxGuide(){
+  const pc=v=>String(Math.round(v*10)/10).replace(".",",");
+  const all=dividendTax.taxCountries(),groups=["both","aot","hassle"];
+  $("taxGuideBody").innerHTML=groups.map(kind=>`<h3 class="taxGroup" data-tax="${kind}">${esc(dividendTax.TAX_VERDICTS[kind])}</h3><table class="taxTable"><thead><tr><th>Kotimaa</th><th>Lähde&shy;vero</th><th>Hyvi&shy;tys</th><th>AOT yht.</th><th>OST yht.</th></tr></thead><tbody>`+
+    all.filter(c=>c.kind===kind).map(c=>`<tr><th scope="row">${esc(c.name)}</th><td>${pc(c.withheld)}</td><td>${pc(Math.min(c.credit,c.withheld))}</td><td>${pc(c.aotTotal)}</td><td>${pc(c.ostTotal)}</td></tr>`).join("")+"</tbody></table>").join("");
+  $("taxGuideSources").innerHTML=dividendTax.TAX_SOURCES.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a></li>`).join("");
+  $("taxGuideChecked").textContent=new Date(dividendTax.TAX_CHECKED+"T12:00:00Z").toLocaleDateString("fi-FI");
+}
 function renderInsights(){
   renderRiskCompare();
   renderAlerts();
@@ -2684,7 +2731,7 @@ function renderInsights(){
         <div class="metricBox"><span>${metricHelpHtml("ret12","12 kk")}</span><strong class="${n(x.return_12m)>=0?"pos":"neg"}">${pct(x.return_12m)}</strong></div>
         <div class="metricBox"><span>${metricHelpHtml("drawdown","Max pudotus")}</span><strong class="neg">${pct(x.max_drawdown)}</strong></div>
       </div>
-      <div class="insightReason">${esc(x.reason||"").replace(/^TTM-osinko/,metricHelpHtml("ttm","TTM-osinko"))}</div>${n(x.extra_yield_pct)>=.05?`<div class="insightReason">Lisäksi maksettu ylimääräinen erä tai väliosinko, ${n(x.extra_yield_pct).toFixed(1)} %. Se ei ole mukana tuotossa eikä pisteissä.</div>`:""}${cardAction(x,"dividends")}`;
+      <div class="insightReason">${esc(x.reason||"").replace(/^TTM-osinko/,metricHelpHtml("ttm","TTM-osinko"))}</div>${n(x.extra_yield_pct)>=.05?`<div class="insightReason">Lisäksi maksettu ylimääräinen erä tai väliosinko, ${n(x.extra_yield_pct).toFixed(1)} %. Se ei ole mukana tuotossa eikä pisteissä.</div>`:""}${taxNote(x)}${cardAction(x,"dividends")}`;
     divList.appendChild(d);
   });
 
@@ -2812,9 +2859,10 @@ async function runAlphaInstrumentSearch(){
     const btn=document.createElement("button");
     btn.type="button";btn.className="importCandidate";btn.dataset.alphaInstrumentCandidate=symbol;
     btn.innerHTML="<strong>"+esc(label)+"</strong><span>"+esc(c.longname||c.shortname||"Nimi puuttuu")+
-      " · "+esc(c.quote_type||c.instrument_type||"tyyppi tuntematon")+
+      " · "+esc(({EQUITY:"Osake",ETF:"ETF",MUTUALFUND:"Rahasto"})[String(c.quote_type||c.instrument_type||"").toUpperCase()]||"tyyppi tuntematon")+
       (supported?"":" · Valuutta pitää tarkistaa käsin")+"</span>";
     btn.onclick=()=>{
+      if(String(c.quote_type||c.instrument_type||"").toUpperCase()==="MUTUALFUND")return chooseFundCandidate(c,currency,supported,query);
       if(!symbol || !currency || !supported){
         status.textContent="Tämän ehdokkaan valuuttaa ei voida vahvistaa tuetuksi. Kokeile toista listausta tai syötä tiedot käsin.";
         return;
@@ -2825,10 +2873,26 @@ async function runAlphaInstrumentSearch(){
       $("providerSymbol").value=symbol;
       $("currency").value=currency;
       status.textContent="Valittu "+label+". Täytä määrä ja keskihinta; Tallenna-painike kysyy vielä Kyllä/Ei.";
+      if(c.currency==="GBp")alert("Lontoon kurssit ovat pennyinä. Syötä keskihinta puntina: 5074 pennyä on 50,74 GBP.");
       boxCollapseAfterChoice();
     };
     results.appendChild(btn);
   }
+}
+// A fund has no exchange price. Saved as a share it would never get one, so the
+// form is switched to a fund and the NAV source is offered after saving.
+function chooseFundCandidate(c,currency,supported,query){
+  const status=$("instrumentSearchStatus");
+  if($("id").value){status.textContent="Tämä on rahasto, eikä osaketta voi muuttaa rahastoksi. Lisää rahasto uutena omistuksena.";return}
+  if(!supported){status.textContent="Rahaston valuuttaa ei voida vahvistaa. Kokeile toista osuuslajia.";return}
+  const name=String(c.longname||c.shortname||"").trim(),isin=normalizedIdText(query);
+  const known=[...$("fundPriceSource").options].find(o=>o.dataset.isin&&fundSourceNameMatches(name,currency,fundSourceIdentity(o.value)));
+  manualInstrumentChoice=null;
+  $("newHoldingType").value="fund";$("symbol").value="";$("providerSymbol").value="";
+  $("name").value=name;$("currency").value=currency;
+  $("fundIsin").value=validImportIsin(isin)?isin:known?.dataset.isin||"";
+  updateNewHoldingTypeView();boxCollapseAfterChoice();
+  $("fundEditInfo").textContent="Valittu rahasto "+name+". Täytä osuudet ja keskihinta. Tallennuksen jälkeen sovellus ehdottaa NAV-lähdettä.";
 }
 function boxCollapseAfterChoice() {
   $("alphaInstrumentSearch").classList.add("hidden");
@@ -3309,7 +3373,7 @@ async function runMarketRefresh(showErrors=false){
   // missing or >7 days old. No holdings/account/cost data leaves this device.
   if(funds.length){
     try{
-      const navModule=await import("./engine/public-nav-backup.mjs?nav-reader=2");
+      const navModule=await import("./engine/public-nav-backup.mjs?nav-reader=3");
       const pending=funds.filter(h=>navModule.shouldTryFundBackup(h));
       if(pending.length){
         alphaPublicNavReader??=navModule.createFundBackup();
@@ -3345,7 +3409,7 @@ async function runMarketRefresh(showErrors=false){
   // overwrite legacy quotes, purchase cost, quantity or account.
   if(navConsentCore&&funds.some(h=>h.navOptIn===true&&h.navBinding)){
     try{
-      const {createFundBackup}=await import("./engine/public-nav-backup.mjs?nav-reader=2");
+      const {createFundBackup}=await import("./engine/public-nav-backup.mjs?nav-reader=3");
       navConsentReader??=createFundBackup();
       for(const h of funds.filter(h=>h.navOptIn===true&&h.navBinding)){
         const result=await navConsentReader.lookup({assetType:"fund",

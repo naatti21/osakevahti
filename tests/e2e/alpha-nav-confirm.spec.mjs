@@ -103,7 +103,7 @@ test("NAV reader version is isolated from a previously cached module without sug
  const requests=await setup(page);
  await expect(page.locator("#navLinkStatus")).toContainText("1/2 rahastolle löytyi ehdokkaita");
  const capability=await page.evaluate(async()=>{
-   const m=await import("./engine/public-nav-backup.mjs?nav-reader=2");
+   const m=await import("./engine/public-nav-backup.mjs?nav-reader=3");
    return typeof m.createFundBackup().suggest;
  });
  expect(capability).toBe("function");

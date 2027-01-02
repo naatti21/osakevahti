@@ -9,7 +9,7 @@ import { readFile } from 'node:fs/promises';
 test.use({ serviceWorkers: 'allow' });
 
 const KEY = 'osakevahti.single.v1';
-const CACHE = 'osakevahti-shell-v2.20.1-alpha-yield1';
+const CACHE = 'osakevahti-shell-v2.21.0-alpha-tax1';
 const assetTypes = {
   'sw.js': 'text/javascript; charset=utf-8',
   'index.html': 'text/html; charset=utf-8',
@@ -22,6 +22,7 @@ const assetTypes = {
   'engine/public-nav-backup.mjs': 'text/javascript; charset=utf-8',
   'engine/nav-consent.mjs': 'text/javascript; charset=utf-8',
   'engine/instrument-client.mjs': 'text/javascript; charset=utf-8',
+  'engine/dividend-tax.mjs': 'text/javascript; charset=utf-8',
   'manifest.webmanifest': 'application/manifest+json',
   'icon-192.png': 'image/png',
   'icon-512.png': 'image/png'

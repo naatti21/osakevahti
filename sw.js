@@ -1,4 +1,4 @@
-const CACHE = "osakevahti-shell-v2.20.1-alpha-yield1";
+const CACHE = "osakevahti-shell-v2.21.0-alpha-tax1";
 const SHELL = [
   "./",
   "./index.html",
@@ -9,9 +9,10 @@ const SHELL = [
   "./engine/csv.mjs",
   "./engine/holdings.mjs",
   "./engine/public-nav-backup.mjs",
-  "./engine/public-nav-backup.mjs?nav-reader=2",
+  "./engine/public-nav-backup.mjs?nav-reader=3",
   "./engine/nav-consent.mjs",
   "./engine/instrument-client.mjs",
+  "./engine/dividend-tax.mjs",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png"

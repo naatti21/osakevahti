@@ -101,7 +101,7 @@ jobs:
           const files=fs.readdirSync(dir).sort();
           if(JSON.stringify(files)!==JSON.stringify(allow)) throw Error('Unexpected Alpha upload files');
           const engine=fs.readdirSync(dir+'/engine').sort();
-          const pinned=['acceptance.mjs','csv.mjs','holdings.mjs','instrument-client.mjs','nav-consent.mjs','numbers.mjs','public-nav-backup.mjs'];
+          const pinned=['acceptance.mjs','csv.mjs','dividend-tax.mjs','holdings.mjs','instrument-client.mjs','nav-consent.mjs','numbers.mjs','public-nav-backup.mjs'];
           if(JSON.stringify(engine)!==JSON.stringify(pinned)) throw Error('Unexpected Engine module in Alpha upload');
           const manifest=JSON.parse(fs.readFileSync(dir+'/manifest.webmanifest','utf8'));
           if(manifest.id!=='./?channel=alpha' || manifest.name!=='Osakevahti Alpha' ||
@@ -114,7 +114,7 @@ jobs:
              !/const CACHE = "osakevahti-shell-[^"]+";/.test(sw) ||
              !sw.includes('caches.match(') ||
              sw.includes('await cache.put(') ||
-             !sw.includes('osakevahti-shell-v2.20.1-alpha-yield1') ||
+             !sw.includes('osakevahti-shell-v2.21.0-alpha-tax1') ||
              !sw.includes('k.startsWith("osakevahti-shell-")')) {
             throw Error('Missing Alpha release marker, live feed URL or service-worker safety guards');
           }

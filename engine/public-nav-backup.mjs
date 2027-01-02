@@ -128,27 +128,21 @@ export function shouldTryFundBackup(holding,now=Date.now()){
     return true;
   return days>MAX_AGE_DAYS||!info; // incl. yearless NAV source day
 }
-// Identity-only reference, from the issuer's official fund documents.
-// This is *not* a NAV quote or an accepted price feed. Never link this to the
-// public Rahastoraportti price provider, which lacks this share class.
-const EXTRA_IDENTITY_ONLY=Object.freeze([{
-  name:"Storebrand Japan A EUR",isin:"SE0013801479",shareClass:"A EUR",
-  currency:"EUR",issuerUrl:"https://storebrand.fondlista.se/details/SE0013801479/2",
-  note:"EUR-osuuslaji on tunnistettu, mutta päivätty automaattinen EUR-NAV-lähde puuttuu. "+
-    "Liikkeeseenlaskijan sivu näyttää SEK-merkityn hinnan; sitä ei käytetä EUR-arvostukseen."
+// Funds that Rahastoraportti lacks but Osakevahti's own feed (market-data.json)
+// publishes in the fund's own currency. Identity only: the price and its day come
+// from that feed when the user picks the fund, and feedKey names the feed row.
+// Nordnet shows this NAV in euros; the issuer's page labels the same number SEK.
+const OWN_FEED_FUNDS=Object.freeze([{
+  isin:"SE0013801479",names:["Storebrand Japan A EUR"],shareClass:"A",currency:"EUR",
+  feedKey:"STOREBRAND_JAPAN_A_EUR",source:"Nordnetin rahastosivu (Osakevahdin oma syöte)"
 }]);
-export function missingNavIdentityCandidate(holding){
-  if(holding?.assetType!=="fund")return null;
-  const existing=up(holding?.instrument?.isin||holding?.isin);
-  const name=searchNorm(holding.name);
-  const currency=up(holding.currency);
-  const row=EXTRA_IDENTITY_ONLY.find(x=>currency===x.currency&&
-    name===searchNorm(x.name)&&(!existing||existing===x.isin));
-  if(!row||!validIsin(row.isin))return null;
-  return {isin:row.isin,name:row.name,shareClass:row.shareClass,
-    currency:row.currency,issuerUrl:row.issuerUrl,
-    price:null,navDate:null,sourceStatus:"identity-only",score:100,
-    evidence:"issuer-share-class-identity-only",source:row.note};
+const ownFeedCandidate=(row,extra={})=>({isin:row.isin,name:row.names[0],currency:row.currency,
+  shareClass:row.shareClass,classEvidence:"published-name-suffix",price:null,navDate:null,
+  sourceStatus:"own-feed",feedKey:row.feedKey,source:row.source,...extra});
+function catalogRows(snapshot){
+  const catalog=snapshot?.catalog||{};
+  return [...Object.entries(catalog),
+    ...OWN_FEED_FUNDS.filter(row=>!Object.hasOwn(catalog,row.isin)).map(row=>[row.isin,row])];
 }
 // A *proposal* is never a user-accepted NAV binding. All matching happens
 // against the downloaded public catalog, never by sending holdings to a server.
@@ -162,7 +156,7 @@ export function proposeFundMatches(holding,snapshot,{limit=4}={}){
   const input=searchNorm(holding.name||"");
   const words=input.split(" ").filter(Boolean);
   const candidates=[];
-  for(const [isin,row] of Object.entries(snapshot.catalog)){
+  for(const [isin,row] of catalogRows(snapshot)){
     if(!row||row.currency!==currency||!Array.isArray(row.names))continue;
     // A saved, valid ISIN is a hard constraint — name similarity may never
     // silently override this instrument identity.
@@ -186,22 +180,19 @@ export function proposeFundMatches(holding,snapshot,{limit=4}={}){
       if(rank>score){score=rank;matched=name;}
     }
     if(score<55)continue; // Reject generic brand/region overlap without the actual fund identity.
+    const evidence=hasIsin?"existing-isin":score===100?"exact-name":"name-similarity";
+    if(row.feedKey){candidates.push(ownFeedCandidate(row,{score,evidence}));continue}
     const quote=snapshot.entries?.[isin]||null;
     candidates.push({isin,name:matched,currency,shareClass:row.shareClass||"",
       classEvidence:row.classEvidence||"not-specified",
       price:quote?.price??null,navDate:quote?.navDate??null,
-      score,evidence:hasIsin?"existing-isin":score===100?"exact-name":"name-similarity",
+      score,evidence,
       source:"Rahastoraportti (julkinen kokeilulähde)"});
   }
   candidates.sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,"fi")||
     a.isin.localeCompare(b.isin));
   const picked=candidates.slice(0,Math.max(1,Math.min(12,Number(limit)||4)));
-  if(!picked.length){
-    const known=missingNavIdentityCandidate(holding);
-    return known?{status:"no_nav_source",candidates:[known],ambiguous:false,
-      reason:"Tunnus ja osuuslaji löytyivät liikkeeseenlaskijan tiedoista, "+
-        "mutta turvallista automaattista EUR-NAV-lähdettä ei löytynyt"}:missing;
-  }
+  if(!picked.length)return missing;
   const exactIdentity=hasIsin&&picked[0].isin===existingIsin;
   const strongName=!hasIsin&&picked[0].score>=92&&
     (picked.length===1||picked[0].score-picked[1].score>=12);
@@ -286,14 +277,15 @@ export function createFundBackup({
   }
   async function search(query,{limit=12}={}){
     const text=String(query??"").trim();
-    const q=searchNorm(text);
+    const q=searchNorm(text),isinQuery=validIsin(up(text))?up(text):"";
     if(text.length<3||text.length>80||q.length<3)return [];
     const tokens=q.split(/\s+/).filter(x=>x.length>=2);
     if(!tokens.length)return [];
-    const data=await fetchOnce(),hits=[];
-    for(const [isin,row] of Object.entries(data.catalog||{})){
+    const hits=[];let data,failure=null;
+    try{data=await fetchOnce()}catch(err){failure=err;data={catalog:{},entries:{}}}
+    for(const [isin,row] of catalogRows(data)){
       if(!Array.isArray(row.names)||!row.names.length)continue;
-      const matched=row.names.find(name=>{
+      const matched=isinQuery?(isin===isinQuery?row.names[0]:undefined):row.names.find(name=>{
         const normalized=searchNorm(name);
         return normalized===q||normalized.includes(q)||
           tokens.every(token=>normalized.split(" ").some(word=>word.startsWith(token)));
@@ -301,6 +293,7 @@ export function createFundBackup({
       if(!matched)continue;
       const normName=searchNorm(matched);
       const score=normName===q?0:normName.startsWith(q)?1:normName.includes(q)?2:3;
+      if(row.feedKey){hits.push(ownFeedCandidate(row,{score}));continue}
       const quote=data.entries[isin];
       hits.push({isin,name:matched,currency:row.currency,shareClass:row.shareClass||"",
         classEvidence:row.classEvidence,
@@ -310,6 +303,7 @@ export function createFundBackup({
           (row.shareClass?"poimittu nimen lopusta, vahvista pankista":"ei ilmoitettu; vahvista pankista")+
           ". Ei riippumaton ISIN-/osuuslajivarmennus",score});
     }
+    if(failure&&!hits.length)throw failure;
     hits.sort((a,b)=>a.score-b.score||a.name.localeCompare(b.name,"fi")||
       a.isin.localeCompare(b.isin));
     return hits.slice(0,Math.max(1,Math.min(100,Number(limit)||12)))
