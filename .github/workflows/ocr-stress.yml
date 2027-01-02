@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   real-ocr:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright 1.57 has no Chromium for ubuntu-latest (26.04)
     timeout-minutes: 20
     steps:
       - name: Checkout
