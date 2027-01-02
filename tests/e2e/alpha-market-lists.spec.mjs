@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 
 // Synthetic data only: every external request is answered here.
 const NOW=Date.parse('2026-11-18T12:00:00Z');
-const row=(i,market,extra={})=>({ticker:`${market.slice(0,2).toUpperCase()}${i}`,name:`${market} Company ${i}`,market,score:90-i,label:'SEURAA',
+const row=(i,market,extra={})=>({ticker:`${market.slice(0,2).toUpperCase()}${i}${{Suomi:'.HE',Ruotsi:'.ST'}[market]}`,name:`${market} Company ${i}`,market,score:90-i,label:'SEURAA',
   yield_pct:5,dividend_years:5,return_12m:3,max_drawdown:-9,m1:1,m3:2,m6:3,volume_ratio:1,distance_high:-4,volatility:1,risk:'kohtalainen',reason:'x',listed_since:null,...extra});
 const all=Array.from({length:40},(_,i)=>row(i,i%4===3?'Suomi':'Ruotsi',i===2?{listed_since:new Date(NOW-86400000).toISOString()}:{}));
 const insights={generated_at:new Date(NOW).toISOString(),method_version:'3.0',dividends:all.slice(0,15),dividends_more:all.slice(15),rockets:all.slice(0,15),rockets_more:all.slice(15),
@@ -16,6 +16,7 @@ const LISTINGS={'NOKIA.HE':ok('NOKIA.HE','Nokia Oyj',10,.4,75.5),TSLA:ok('TSLA',
 const company=(symbol,longname,exchange,quote_type='EQUITY')=>({symbol,longname,exchange,quote_type,full_exchange_name:exchange});
 const SEARCH={nokia:[company('NOK','Nokia Oyj','NYQ'),company('NOKIA.HE','Nokia Oyj','HEL'),company('NOKX','Nokia Fund','NAS','MUTUALFUND')],
   'storebrand japan':[company('0P0001JD44.F','Storebrand Japan A EUR','FRA','MUTUALFUND')],
+  unilever:[company('UL','Unilever PLC','NYQ'),company('UNA.AS','Unilever PLC','AMS'),company('ULVR.L','Unilever PLC','LSE')],
   tesla:[company('TSLA','Tesla, Inc.','NMS'),company('TSLA.TO','Tesla, Inc.','TOR')]};
 
 test.beforeEach(async({page})=>{
@@ -82,7 +83,7 @@ test('a company is added by its name, Helsinki first, and lands in the ranking',
 
 test('adding a company that is already listed says so instead of doing nothing',async({page})=>{
   await openPanel(page,'rocketPanel');
-  await page.locator('#rocketWatchInput').fill('su3');
+  await page.locator('#rocketWatchInput').fill('su3.he');
   await page.locator('#rocketPanel [data-watch-add]').click();
   await expect(page.locator('#rocketWatchFeedback')).toHaveText('Suomi Company 3 on jo listalla sijalla 4.');
   await page.locator('#rocketWatchInput').fill('Zzyzx Unknown');
@@ -136,7 +137,7 @@ test('every dividend company shows the tax by its home country, not by its excha
   await expect(note('OTL.OL')).toContainText('Tarkista verotus');
   await page.locator('#taxGuide summary').click();
   await expect(page.locator('#taxGuideBody tr',{hasText:'Alankomaat'})).toHaveText('Alankomaat151525,540,5');
-  await expect(page.locator('#taxGuideSources a')).toHaveCount(4);
+  await expect(page.locator('#taxGuideSources a')).toHaveCount(6);
   for(const width of [360,390]){await page.setViewportSize({width,height:800});
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0)}
 });
@@ -145,4 +146,32 @@ test('searching a fund in a share list tells where funds belong',async({page})=>
   await page.locator('#dividendWatchInput').fill('Storebrand Japan');
   await page.locator('#dividendWatchInput').press('Enter');
   await expect(page.locator('#dividendWatchFeedback')).toContainText('Storebrand Japan A EUR on rahasto');
+});
+
+test('dividends are filtered by home country, and the easy countries have one button',async({page})=>{
+  const list=['LGEN.L Iso-Britannia','LAND.L Iso-Britannia','ENB.TO Kanada','PKN.WA Puola','MO USA','INGA.AS Alankomaat','TELIA1.HE Suomi','DANSKE.CO Tanska','GRLA.CO Tanska']
+    .map((x,i)=>{const [ticker,market]=x.split(' ');return row(i,market,{ticker,name:ticker})});
+  await page.route('**/insights.json*',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({...insights,dividends:list,dividends_more:[]})}));
+  await page.setViewportSize({width:360,height:800});await page.reload();
+  await openPanel(page,'dividendPanel');
+  const chips=page.locator('#dividendMarkets .marketChip'),cards=page.locator('#dividendList .card');
+  const tickers=()=>cards.evaluateAll(x=>x.map(y=>y.dataset.ticker));
+  await expect(chips).toHaveText(['Kaikki','Helpot maat','Alankomaat','Iso-Britannia','Kanada','Puola','Ruotsi','USA','Tanska','Muut maat']);
+  await chips.filter({hasText:'Helpot maat'}).click();
+  expect(await tickers()).toEqual(['LGEN.L','ENB.TO','PKN.WA','MO','INGA.AS','TELIA1.HE']);
+  await chips.filter({hasText:'Iso-Britannia'}).click();
+  expect(await tickers()).toEqual(['LGEN.L','LAND.L']);
+  await expect(cards.nth(1)).toContainText('peritään Britanniassa 20');
+  await chips.filter({hasText:'Ruotsi'}).click();
+  expect(await tickers()).toEqual(['TELIA1.HE']);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test('the dividend search offers the home listing before receipts and tells the home country',async({page})=>{
+  await openPanel(page,'dividendPanel');
+  await page.locator('#dividendWatchInput').fill('Unilever');
+  await page.locator('#dividendWatchInput').press('Enter');
+  const picks=page.locator('#dividendWatchResults .watchPick');
+  await expect(picks.first()).toContainText('ULVR.L');await expect(picks.first()).toContainText('Iso-Britannia');
+  await expect(picks.filter({hasText:'NYQ'})).toContainText('Kotimaa ei tiedossa');
 });
