@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {parseFundBackupSnapshot,proposeFundMatches,missingNavIdentityCandidate,createFundBackup,FUND_BACKUP_URL}
+import {parseFundBackupSnapshot,proposeFundMatches,createFundBackup,FUND_BACKUP_URL}
   from '../engine/public-nav-backup.mjs';
 const NOW=Date.parse('2026-11-06T12:00:00Z');
 const A='IE00B03HD191',B='SE0013801453',C='SE0005993102';
@@ -72,22 +72,23 @@ test('Nordea Pohjoismaat Indeksi Select A matches verified Nordic alias and not 
  assert.equal(old.navBinding,undefined);
 });
 
-test('Storebrand Japan A EUR is an identity-only candidate: NEVER a price or accepted NAV feed',()=>{
-  const original=h('Storebrand Japan A EUR');
-  const preserved=JSON.stringify(original);
+test('Storebrand Japan A EUR is found with its own feed, other classes and currencies are not',()=>{
+  const original=h('Storebrand Japan A EUR'),preserved=JSON.stringify(original);
   const result=proposeFundMatches(original,parsed);
-  assert.equal(result.status,'no_nav_source');
-  assert.equal(result.candidates.length,1);
+  assert.equal(result.status,'strong_name');assert.equal(result.candidates.length,1);
   const candidate=result.candidates[0];
-  assert.equal(candidate.isin,'SE0013801479');
-  assert.equal(candidate.currency,'EUR');
-  assert.equal(candidate.shareClass,'A EUR');
-  assert.equal(candidate.sourceStatus,'identity-only');
-  assert.equal(candidate.price,null);
-  assert.equal(candidate.navDate,null);
-  assert.equal(original.navBinding,undefined);
+  assert.equal(candidate.isin,'SE0013801479');assert.equal(candidate.currency,'EUR');
+  assert.equal(candidate.sourceStatus,'own-feed');assert.equal(candidate.feedKey,'STOREBRAND_JAPAN_A_EUR');
+  // The price is never invented here: it comes from the feed row after the user's choice.
+  assert.equal(candidate.price,null);assert.equal(candidate.navDate,null);
   assert.equal(JSON.stringify(original),preserved);
-  assert.equal(missingNavIdentityCandidate(h('Storebrand Japan C EUR')),null);
-  assert.equal(missingNavIdentityCandidate(h('Storebrand Japan A EUR',{currency:'SEK'})),null);
-  assert.equal(missingNavIdentityCandidate(h('Storebrand Japan A EUR',{instrument:{isin:'SE0013801487'}})),null);
+  for(const other of [h('Storebrand Japan C EUR'),h('Storebrand USA A EUR'),h('Storebrand Japan A EUR',{currency:'SEK'}),
+    h('Storebrand Japan A EUR',{instrument:{isin:'SE0013801487'}})])
+    assert.equal(proposeFundMatches(other,parsed).candidates.some(c=>c.feedKey),false);
+});
+test('name and ISIN search find the own-feed fund, also when Rahastoraportti is down',async()=>{
+  const down=createFundBackup({storage:null,fetchImpl:async()=>{throw Error('offline')}});
+  for(const q of ['Storebrand Japan','storebrand japan a eur','SE0013801479'])
+    assert.deepEqual((await down.search(q)).map(x=>x.feedKey),['STOREBRAND_JAPAN_A_EUR'],q);
+  await assert.rejects(down.search('Nordnet Suomi'));
 });

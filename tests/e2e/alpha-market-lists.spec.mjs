@@ -15,6 +15,7 @@ const LISTINGS={'NOKIA.HE':ok('NOKIA.HE','Nokia Oyj',10,.4,75.5),TSLA:ok('TSLA',
   'KNEBV.HE':ok('KNEBV.HE','KONE Oyj',60,1.2,50),'EUNL.DE':ok('EUNL.DE','World ETF',130,1.3,33)};
 const company=(symbol,longname,exchange,quote_type='EQUITY')=>({symbol,longname,exchange,quote_type,full_exchange_name:exchange});
 const SEARCH={nokia:[company('NOK','Nokia Oyj','NYQ'),company('NOKIA.HE','Nokia Oyj','HEL'),company('NOKX','Nokia Fund','NAS','MUTUALFUND')],
+  'storebrand japan':[company('0P0001JD44.F','Storebrand Japan A EUR','FRA','MUTUALFUND')],
   tesla:[company('TSLA','Tesla, Inc.','NMS'),company('TSLA.TO','Tesla, Inc.','TOR')]};
 
 test.beforeEach(async({page})=>{
@@ -119,4 +120,29 @@ test('an own company below the published list gets its points but no invented pl
   await expect(page.locator('#rocketWatchFeedback')).toHaveText('Tesla, Inc. lisätty listalle. Pisteet eivät riitä haun 75 parhaan joukkoon.');
   await expect(page.locator('#rocketList .card')).toHaveCount(16);
   await expect(page.locator('#rocketList .card[data-ticker="TSLA"] .score')).toContainText('20');
+});
+
+test('every dividend company shows the tax by its home country, not by its exchange',async({page})=>{
+  await page.route('**/insights.json*',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({...insights,
+    dividends:['KNEBV.HE','TELIA1.HE','DANSKE.CO','TRMD-A.CO','OTL.OL'].map((ticker,i)=>({...row(i,'Suomi'),ticker})),dividends_more:[]})}));
+  await page.reload();
+  await openPanel(page,'dividendPanel');
+  const note=t=>page.locator(`#dividendList .card[data-ticker="${t}"] .taxNote`);
+  await expect(note('KNEBV.HE')).toContainText('Molemmat tilit käyvät');
+  await expect(note('TELIA1.HE')).toContainText('AOT on parempi');
+  await expect(note('TELIA1.HE')).toContainText('AOT 25,5 %, OST 40,5 %');
+  await expect(note('DANSKE.CO')).toContainText('loput 12 % haetaan itse');
+  await expect(note('TRMD-A.CO')).toContainText('Iso-Britannia');
+  await expect(note('OTL.OL')).toContainText('Tarkista verotus');
+  await page.locator('#taxGuide summary').click();
+  await expect(page.locator('#taxGuideBody tr',{hasText:'Alankomaat'})).toHaveText('Alankomaat151525,540,5');
+  await expect(page.locator('#taxGuideSources a')).toHaveCount(4);
+  for(const width of [360,390]){await page.setViewportSize({width,height:800});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0)}
+});
+test('searching a fund in a share list tells where funds belong',async({page})=>{
+  await openPanel(page,'dividendPanel');
+  await page.locator('#dividendWatchInput').fill('Storebrand Japan');
+  await page.locator('#dividendWatchInput').press('Enter');
+  await expect(page.locator('#dividendWatchFeedback')).toContainText('Storebrand Japan A EUR on rahasto');
 });

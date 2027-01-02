@@ -173,8 +173,11 @@ function dividendScore(bars, events, currency, now) {
     return { status: "error", reason: "invalid-dividend-event" };
   const { amount, extra } = yearOfDividends(list, now);
   const yieldPct = (amount / closes.at(-1)) * 100;
-  const year = new Date(now).getUTCFullYear();
-  const years = new Set(list.map((e) => new Date(e.date * 1000).getUTCFullYear()).filter((y) => y >= year - 4 && y <= year)).size;
+  // Five calendar years. The current one counts only after its first dividend: otherwise every
+  // company would lose a year on 1 January and get it back when it pays.
+  const paid = new Set(list.map((e) => new Date(e.date * 1000).getUTCFullYear()));
+  const thisYear = new Date(now).getUTCFullYear(), last = paid.has(thisYear) ? thisYear : thisYear - 1;
+  const years = [...paid].filter((y) => y >= last - 4 && y <= last).length;
   const return12m = change(closes, closes.length > 253 ? 252 : Math.min(200, closes.length - 1));
   const drawdown = maxDrawdown(closes.slice(-252));
   let yieldScore = clamp(yieldPct / 7) * 35;
@@ -187,8 +190,23 @@ function dividendScore(bars, events, currency, now) {
   };
 }
 
+// London quotes in pence ("GBp"), dividends included. The app, its currency rates and the
+// user's own purchase price are in pounds, so the whole chart is converted once, here.
+function inPounds(result) {
+  if (result?.meta?.currency !== "GBp") return result;
+  const pounds = (x) => (isNumber(x) ? x / 100 : x), list = (xs) => (Array.isArray(xs) ? xs.map(pounds) : xs);
+  const quote = result.indicators?.quote?.[0], dividends = result.events?.dividends;
+  return {
+    ...result,
+    meta: { ...result.meta, currency: "GBP", regularMarketPrice: pounds(result.meta.regularMarketPrice) },
+    indicators: { ...result.indicators, quote: [quote && { ...quote, close: list(quote.close), high: list(quote.high), low: list(quote.low) }] },
+    events: dividends && typeof dividends === "object" ? { ...result.events, dividends: Object.fromEntries(Object.entries(dividends)
+      .map(([key, e]) => [key, !e?.currency || e.currency === "GBp" ? { ...e, amount: pounds(e?.amount), currency: "GBP" } : e])) } : result.events,
+  };
+}
+
 export function chartInstrumentData(symbol, payload, now = Date.now()) {
-  const result = payload?.chart?.result?.[0], meta = result?.meta;
+  const result = inPounds(payload?.chart?.result?.[0]), meta = result?.meta;
   const empty = (quote) => ({
     version: INSTRUMENT_DATA_VERSION, symbol, checkedAt: now, quote,
     risk: unavailable("quote-missing"), radar: unavailable("quote-missing"), dividends: unavailable("quote-missing"),
@@ -197,7 +215,7 @@ export function chartInstrumentData(symbol, payload, now = Date.now()) {
   if (meta.symbol !== symbol) return empty({ status: "error", reason: "symbol-mismatch" });
   if (!SUPPORTED_TYPES.includes(meta.instrumentType)) return empty(unavailable("unsupported-instrument-type"));
   const observedAt = isNumber(meta.regularMarketTime) ? meta.regularMarketTime * 1000 : null;
-  // London quotes in pence arrive as "GBp"; reading them as pounds would be 100x wrong.
+  // Other fractional units (such as "ZAc") are refused: reading them as whole units would be 100x wrong.
   if (!/^[A-Z]{3}$/.test(meta.currency || "")) return empty({ status: "error", reason: "unsupported-currency" });
   if (!positive(meta.regularMarketPrice) || !validTime(observedAt, now)) return empty({ status: "error", reason: "invalid-price-or-date" });
   const bars = dailyBars(result, now);

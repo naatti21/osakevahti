@@ -25,7 +25,7 @@ jos `worker/` muuttui, kurssipalvelun, jota molemmat kanavat käyttävät.
 - **Valuutat:** Frankfurter. Jos kurssia ei saada, viimeisin onnistunut säilyy ja luku merkitään arvioksi.
 - **Käsin syötetty kurssi** on voimassa, kunnes markkinadatasta saadaan sitä uudempi kauppa.
 
-Kurssi hylätään, jos sen valuutta ei ole sama kuin omistuksen. Pensseinä noteerattuja Lontoon osakkeita ei tueta.
+Kurssi hylätään, jos sen valuutta ei ole sama kuin omistuksen. Lontoon pennykurssit muutetaan punniksi.
 
 ## Suojatasot
 

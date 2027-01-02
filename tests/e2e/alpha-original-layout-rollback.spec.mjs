@@ -17,7 +17,7 @@ test('restored Alpha metric layout has no dotted underline and no newer flex/vie
       hasFullscreenClip:[...rules].some(x=>/overflow-x:\\s*(clip|hidden)/.test(x.cssText||''))
     };
   });
-  expect(props.header).toBe('ALPHA · v2.20.1');
+  expect(props.header).toBe('ALPHA · v2.21.0');
   expect(props.rule).toContain('min-height: 30px');
   expect(props.rule).not.toMatch(/dotted|border-bottom|inline-flex|gap:\\s*4px/);
   expect(props.hasViewportPatch).toBe(false);
@@ -26,7 +26,7 @@ test('restored Alpha metric layout has no dotted underline and no newer flex/vie
   await page.locator('.insightTab[data-panel="dividendPanel"]').click();
   // Explanations remain available in their original accordion even without
   // an active public-feed response.
-  const help=page.locator('#dividendPanel details.learnHelp:not(.universeManager)');
+  const help=page.locator('#dividendPanel details.learnHelp:not(.universeManager):not(#taxGuide)');
   await help.locator('summary').click();
   await expect(help).toHaveAttribute('open','');
   await expect(help.locator('.detailsBody')).toContainText('TTM');
